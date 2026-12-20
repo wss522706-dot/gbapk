@@ -46,7 +46,7 @@
   #gameOver .stats{font-size:clamp(13px,2vh,16px);color:#f5dfc0;line-height:1.8}
   .go-btns{display:flex;gap:14px;margin-top:8px}
 
-  #hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+  #hud{position:fixed;inset:0;pointer-events:none;z-index:10;display:none}
   #crosshair{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:20px;height:20px;pointer-events:none;opacity:.92}
   #crosshair::before,#crosshair::after{content:"";position:absolute;background:rgba(255,255,255,.95);box-shadow:0 0 3px rgba(0,0,0,.95)}
   #crosshair::before{left:50%;top:0;width:2px;height:100%;transform:translateX(-50%)}
@@ -887,7 +887,7 @@ function createZombieMesh(kind) {
   setShadow(g);
   return { group: g, legL, legR, armL, armR };
 }
-function spawnEnemy(kind, x, z) {
+function spawnEnemyImpl(kind, x, z) {
   let hp = 52, speed = 1.75, dmg = 8, isBoss = false;
   if (kind === 'runner') { hp = 40; speed = 3.4; dmg = 7; }
   else if (kind === 'bomber') { hp = 46; speed = 1.9; dmg = 24; }
@@ -903,6 +903,13 @@ function spawnEnemy(kind, x, z) {
     growlCd: 1.5 + Math.random() * 3, exploded: false, targetRef: null, targetType: 'player', retargetCd: 0
   };
   enemies.push(e); return e;
+}
+let __lanEnemySeq = 0;
+function spawnEnemy(kind, x, z) {
+  if (LAN.isClient) return null;
+  const e = spawnEnemyImpl(kind, x, z);
+  if (e) e.netId = ++__lanEnemySeq;
+  return e;
 }
 function removeEnemyAt(i) { const e = enemies[i]; if (!e) return; scene.remove(e.group); enemies.splice(i, 1); }
 
@@ -1568,32 +1575,13 @@ window.addEventListener('keydown', e => {
 });
 window.addEventListener('keyup', e => { keys[e.code] = false; });
 
-/* ============ 14. 局域网联机核心（完整内置） ============ */
+/* ============ 14. 局域网联机核心 ============ */
 const LAN = {
   ws: null, id: null, hostId: null,
   isHost: false, isClient: false, connected: false,
   name: '民兵', peers: new Map(), ghosts: new Map(),
-  lastStateSend: 0, lastWorldSend: 0, enemySeq: 0,
+  lastStateSend: 0, lastWorldSend: 0,
   started: false
-};
-
-const __origSpawnEnemy = spawnEnemy;
-const __origUpdateCampaign = updateCampaign;
-const __origUpdateDefense = updateDefense;
-
-spawnEnemy = function(kind, x, z) {
-  if (LAN.isClient) return null;
-  const e = __origSpawnEnemy(kind, x, z);
-  if (e) e.netId = ++LAN.enemySeq;
-  return e;
-};
-updateCampaign = function(dt) {
-  if (LAN.isClient) return;
-  return __origUpdateCampaign(dt);
-};
-updateDefense = function(dt) {
-  if (LAN.isClient) return;
-  return __origUpdateDefense(dt);
 };
 
 LAN.sendRaw = function(obj) {
@@ -1977,7 +1965,7 @@ function lanLoop(now) {
 }
 requestAnimationFrame(lanLoop);
 
-/* 绑定主菜单和联机按钮（双重事件 + 明确状态反馈） */
+/* 绑定主菜单和联机按钮 */
 bindTap(el('btnStartCampaign'), e => startGame('campaign', e));
 bindTap(el('btnStartDefense'), e => startGame('defense', e));
 bindTap(el('btnRetry'), e => startGame(gameMode, e));
@@ -2182,15 +2170,14 @@ function updateDefenseImpl(dt) {
     }
   }
 }
-
-updateCampaign = function(dt) {
+function updateCampaign(dt) {
   if (LAN.isClient) return;
   return updateCampaignImpl(dt);
-};
-updateDefense = function(dt) {
+}
+function updateDefense(dt) {
   if (LAN.isClient) return;
   return updateDefenseImpl(dt);
-};
+}
 
 function resize() { const w = window.innerWidth || 800, h = window.innerHeight || 400; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w > h ? 68 : 76; camera.updateProjectionMatrix(); }
 window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => setTimeout(resize, 120)); resize(); applyQuality();
@@ -2298,7 +2285,6 @@ function animate() {
   if (gameMode === 'campaign') updateCampaign(dt); else updateDefense(dt);
   if (gameState !== 'playing') { renderer.render(scene, camera); return; }
 
-  // 防守火炮
   if (gameMode === 'defense' && !LAN.isClient) {
     cannons.forEach(c => {
       c.cooldown -= dt;
@@ -2318,7 +2304,6 @@ function animate() {
     });
   }
 
-  // 敌人 AI
   for (let i = enemies.length - 1; i >= 0; i--) {
     const e = enemies[i];
     if (e.isGhost) continue;
@@ -2401,7 +2386,6 @@ function animate() {
     e.group.position.set(e.x, 0, e.z);
   }
 
-  // 智能友军 AI（仅房主/单机运行）
   if (!LAN.isClient) {
     for (let ai = 0; ai < allies.length; ai++) {
       const a = allies[ai];
@@ -2522,7 +2506,6 @@ function animate() {
     }
   }
 
-  // 投射物
   for (let i = projectiles.length - 1; i >= 0; i--) {
     const b = projectiles[i];
     if (b.gravity) { b.vy = (b.vy || 0) - b.gravity * dt; b.mesh.position.y += b.vy * dt; b.mesh.position.x += b.dir.x * b.speed * dt; b.mesh.position.z += b.dir.z * b.speed * dt; }
@@ -2570,7 +2553,6 @@ function animate() {
     for (let j = enemies.length - 1; j >= 0; j--) { const e = enemies[j]; if (e.isGhost) continue; const d = Math.hypot(e.x - x, e.z - z); if (d < 4.4) __origDamageEnemy(e, 150 * (1 - d / 6.2)); }
   }
 
-  // 燃烧区
   for (let i = fireZones.length - 1; i >= 0; i--) {
     const fz = fireZones[i]; fz.life -= dt; fz.tick -= dt;
     fz.flames.forEach((f, idx) => { const s = .9 + Math.sin(elapsed * 12 + idx) * .2; f.scale.set(s, .9 + Math.cos(elapsed * 9 + idx) * .2, s); });
@@ -2583,7 +2565,6 @@ function animate() {
     if (fz.life <= 0) { scene.remove(fz.group); fireZones.splice(i, 1); }
   }
 
-  // 掉落
   for (let i = pickups.length - 1; i >= 0; i--) {
     const p = pickups[i]; p.life -= dt; p.phase += dt * 3;
     p.group.position.y = .1 + Math.sin(p.phase) * .1; p.group.rotation.y += dt * 1.6;
@@ -2597,7 +2578,6 @@ function animate() {
     if (p.life <= 0) { scene.remove(p.group); pickups.splice(i, 1); }
   }
 
-  // 粒子
   for (let i = particles.length - 1; i >= 0; i--) {
     const p = particles[i]; p.life -= dt;
     if (p.life <= 0) { scene.remove(p.mesh); particles.splice(i, 1); particleCount = Math.max(0, particleCount - 1); continue; }
