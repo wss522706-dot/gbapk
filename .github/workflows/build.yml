@@ -1,0 +1,422 @@
+name: Build LAN APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 8.2
+
+      - name: Prepare project files
+        run: |
+          mkdir -p app/src/main/java/com/example/gblan app/src/main/assets
+          cp index.html app/src/main/assets/index.html
+          curl -L -o app/src/main/assets/three.min.js https://cdn.bootcdn.net/ajax/libs/three.js/r128/three.min.js
+          sed -i 's|https://cdn.bootcdn.net/ajax/libs/three.js/r128/three.min.js|./three.min.js|g' app/src/main/assets/index.html
+          sed -i 's|https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js|./three.min.js|g' app/src/main/assets/index.html
+
+          cat << 'EOF' > settings.gradle
+          pluginManagement {
+              repositories { google(); mavenCentral(); gradlePluginPortal() }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories { google(); mavenCentral() }
+          }
+          rootProject.name = "gb-lan"
+          include ":app"
+          EOF
+
+          cat << 'EOF' > build.gradle
+          plugins {
+              id 'com.android.application' version '8.1.4' apply false
+          }
+          EOF
+
+          cat << 'EOF' > app/build.gradle
+          plugins { id 'com.android.application' }
+          android {
+              namespace 'com.example.gblan'
+              compileSdk 33
+              defaultConfig {
+                  applicationId "com.example.gblan"
+                  minSdk 24
+                  targetSdk 33
+                  versionCode 1
+                  versionName "1.0"
+              }
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_1_8
+                  targetCompatibility JavaVersion.VERSION_1_8
+              }
+          }
+          EOF
+
+          cat << 'EOF' > app/src/main/AndroidManifest.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET"/>
+              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+              <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+              <application
+                  android:allowBackup="true"
+                  android:label="内脏与黑火药"
+                  android:usesCleartextTraffic="true"
+                  android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:screenOrientation="landscape"
+                      android:configChanges="orientation|keyboardHidden|screenSize|screenLayout">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN"/>
+                          <category android:name="android.intent.category.LAUNCHER"/>
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/example/gblan/MainActivity.java
+          package com.example.gblan;
+
+          import android.app.Activity;
+          import android.content.pm.ActivityInfo;
+          import android.content.res.AssetManager;
+          import android.os.Bundle;
+          import android.util.Base64;
+          import android.view.Window;
+          import android.view.WindowManager;
+          import android.webkit.JavascriptInterface;
+          import android.webkit.WebChromeClient;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+
+          import org.json.JSONArray;
+          import org.json.JSONObject;
+
+          import java.io.ByteArrayOutputStream;
+          import java.io.IOException;
+          import java.io.InputStream;
+          import java.io.OutputStream;
+          import java.net.Inet4Address;
+          import java.net.InetAddress;
+          import java.net.NetworkInterface;
+          import java.net.ServerSocket;
+          import java.net.Socket;
+          import java.nio.charset.StandardCharsets;
+          import java.security.MessageDigest;
+          import java.util.Enumeration;
+          import java.util.Map;
+          import java.util.concurrent.ConcurrentHashMap;
+          import java.util.concurrent.ExecutorService;
+          import java.util.concurrent.Executors;
+          import java.util.concurrent.atomic.AtomicInteger;
+
+          public class MainActivity extends Activity {
+              private WebView webView;
+              private LanServer lanServer;
+
+              @Override
+              protected void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  requestWindowFeature(Window.FEATURE_NO_TITLE);
+                  getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
+                  getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                  setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
+
+                  webView = new WebView(this);
+                  WebSettings s = webView.getSettings();
+                  s.setJavaScriptEnabled(true);
+                  s.setDomStorageEnabled(true);
+                  s.setAllowFileAccess(true);
+                  s.setAllowContentAccess(true);
+                  s.setMediaPlaybackRequiresUserGesture(false);
+                  webView.setWebChromeClient(new WebChromeClient());
+                  webView.addJavascriptInterface(new Bridge(), "Android");
+                  setContentView(webView);
+                  webView.loadUrl("file:///android_asset/index.html");
+              }
+
+              class Bridge {
+                  @JavascriptInterface
+                  public String startLanServer() {
+                      try {
+                          if (lanServer == null) lanServer = new LanServer(getAssets());
+                          int p = lanServer.start();
+                          String ip = LanServer.findLocalIp();
+                          return "{\"ok\":true,\"port\":" + p + ",\"ip\":\"" + ip + "\"}";
+                      } catch (Exception e) {
+                          return "{\"ok\":false,\"error\":\"" + String.valueOf(e.getMessage()).replace("\"", "'") + "\"}";
+                      }
+                  }
+                  @JavascriptInterface
+                  public void stopLanServer() {
+                      if (lanServer != null) { lanServer.stop(); lanServer = null; }
+                  }
+              }
+
+              @Override
+              protected void onDestroy() {
+                  if (lanServer != null) { lanServer.stop(); lanServer = null; }
+                  super.onDestroy();
+              }
+
+              static class LanServer {
+                  final AssetManager assets;
+                  int port = 8080;
+                  ServerSocket serverSocket;
+                  volatile boolean running = false;
+                  final ExecutorService pool = Executors.newCachedThreadPool();
+                  final Map<String, Client> clients = new ConcurrentHashMap<>();
+                  volatile String hostId = null;
+                  final AtomicInteger seq = new AtomicInteger(0);
+
+                  LanServer(AssetManager assets) { this.assets = assets; }
+
+                  int start() throws IOException {
+                      if (running) return port;
+                      IOException last = null;
+                      for (int p = 8080; p <= 8090; p++) {
+                          try {
+                              serverSocket = new ServerSocket(p);
+                              serverSocket.setReuseAddress(true);
+                              port = p;
+                              break;
+                          } catch (IOException e) { last = e; }
+                      }
+                      if (serverSocket == null) throw last != null ? last : new IOException("no port");
+                      running = true;
+                      pool.execute(() -> {
+                          while (running) {
+                              try {
+                                  Socket sock = serverSocket.accept();
+                                  pool.execute(() -> handleSocket(sock));
+                              } catch (IOException e) { if (running) e.printStackTrace(); }
+                          }
+                      });
+                      return port;
+                  }
+
+                  void stop() {
+                      running = false;
+                      try { if (serverSocket != null) serverSocket.close(); } catch (Exception ignored) {}
+                      for (Client c : clients.values()) c.close();
+                      clients.clear();
+                      pool.shutdownNow();
+                  }
+
+                  void handleSocket(Socket sock) {
+                      try {
+                          sock.setTcpNoDelay(true);
+                          InputStream in = sock.getInputStream();
+                          OutputStream out = sock.getOutputStream();
+
+                          ByteArrayOutputStream headerBuf = new ByteArrayOutputStream();
+                          int b, ls = 0;
+                          while ((b = in.read()) != -1) {
+                              headerBuf.write(b);
+                              if (b == '\r') ls++;
+                              else if (b == '\n') { if (ls == 2) break; ls++; }
+                              else ls = 0;
+                              if (headerBuf.size() > 8192) break;
+                          }
+                          String headers = headerBuf.toString("UTF-8");
+                          if (headers.toLowerCase().contains("upgrade: websocket")) {
+                              handleWebSocket(sock, in, out, headers);
+                          } else {
+                              handleHttp(out, headers);
+                              sock.close();
+                          }
+                      } catch (Exception e) {
+                          try { sock.close(); } catch (Exception ignored) {}
+                      }
+                  }
+
+                  void handleHttp(OutputStream out, String headers) throws IOException {
+                      String first = headers.split("\r\n")[0];
+                      String path = "/";
+                      try {
+                          String[] parts = first.split(" ");
+                          if (parts.length >= 2) path = parts[1];
+                      } catch (Exception ignored) {}
+                      int q = path.indexOf('?');
+                      if (q >= 0) path = path.substring(0, q);
+                      if (path.equals("/")) path = "/index.html";
+                      String name = path.substring(1);
+                      if (name.contains("..") || name.isEmpty()) name = "index.html";
+
+                      byte[] data;
+                      try {
+                          InputStream is = assets.open(name);
+                          ByteArrayOutputStream bos = new ByteArrayOutputStream();
+                          byte[] buf = new byte[4096];
+                          int n;
+                          while ((n = is.read(buf)) != -1) bos.write(buf, 0, n);
+                          is.close();
+                          data = bos.toByteArray();
+                      } catch (Exception e) {
+                          data = "404".getBytes(StandardCharsets.UTF_8);
+                      }
+
+                      String mime = "application/octet-stream";
+                      if (name.endsWith(".html")) mime = "text/html; charset=utf-8";
+                      else if (name.endsWith(".js")) mime = "application/javascript; charset=utf-8";
+                      else if (name.endsWith(".css")) mime = "text/css; charset=utf-8";
+
+                      String resp = "HTTP/1.1 200 OK\r\nContent-Type: " + mime +
+                              "\r\nContent-Length: " + data.length + "\r\nConnection: close\r\n\r\n";
+                      out.write(resp.getBytes(StandardCharsets.UTF_8));
+                      out.write(data);
+                      out.flush();
+                  }
+
+                  void handleWebSocket(Socket sock, InputStream in, OutputStream out, String headers) throws Exception {
+                      String key = null;
+                      for (String line : headers.split("\r\n")) {
+                          if (line.toLowerCase().startsWith("sec-websocket-key:")) {
+                              key = line.substring(line.indexOf(':') + 1).trim();
+                          }
+                      }
+                      if (key == null) { sock.close(); return; }
+
+                      String accept = Base64.encodeToString(
+                              MessageDigest.getInstance("SHA-1")
+                                      .digest((key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").getBytes(StandardCharsets.UTF_8)),
+                              Base64.NO_WRAP
+                      );
+                      String resp = "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n" +
+                              "Sec-WebSocket-Accept: " + accept + "\r\n\r\n";
+                      out.write(resp.getBytes(StandardCharsets.UTF_8));
+                      out.flush();
+
+                      String id = "p" + seq.incrementAndGet();
+                      boolean isHost = clients.isEmpty();
+                      Client client = new Client(id, sock, in, out, isHost);
+                      clients.put(id, client);
+                      if (isHost) hostId = id;
+
+                      JSONObject welcome = new JSONObject();
+                      welcome.put("type", "welcome");
+                      welcome.put("id", id);
+                      welcome.put("isHost", isHost);
+                      welcome.put("hostId", hostId == null ? JSONObject.NULL : hostId);
+                      welcome.put("players", buildPlayersArray());
+                      send(client, welcome.toString());
+
+                      JSONObject joined = new JSONObject();
+                      joined.put("type", "playerJoined");
+                      joined.put("id", id);
+                      joined.put("name", client.name);
+                      joined.put("players", buildPlayersArray());
+                      broadcast(joined.toString(), id);
+
+                      try {
+                          while (running && client.alive) {
+                              String msg = readTextMessage(client);
+                              if (msg == null) break;
+                              handleMessage(client, msg);
+                          }
+                      } catch (Exception ignored) {}
+
+                      clients.remove(id);
+                      JSONObject left = new JSONObject();
+                      left.put("type", "playerLeft");
+                      left.put("id", id);
+                      left.put("players", buildPlayersArray());
+                      broadcast(left.toString(), null);
+
+                      if (id.equals(hostId)) {
+                          hostId = null;
+                          for (Client c : clients.values()) { hostId = c.id; break; }
+                          if (hostId != null) {
+                              JSONObject hc = new JSONObject();
+                              hc.put("type", "hostChanged");
+                              hc.put("hostId", hostId);
+                              hc.put("players", buildPlayersArray());
+                              broadcast(hc.toString(), null);
+                          }
+                      }
+                      client.close();
+                  }
+
+                  void handleMessage(Client from, String raw) {
+                      try {
+                          JSONObject obj = new JSONObject(raw);
+                          String type = obj.optString("type", "");
+                          if ("hello".equals(type)) {
+                              String name = obj.optString("name", "");
+                              if (!name.isEmpty()) from.name = name.substring(0, Math.min(12, name.length()));
+                              JSONObject p = new JSONObject();
+                              p.put("type", "players");
+                              p.put("players", buildPlayersArray());
+                              broadcast(p.toString(), null);
+                          } else if ("state".equals(type)) {
+                              if (!obj.has("data")) return;
+                              JSONObject f = new JSONObject();
+                              f.put("type", "state");
+                              f.put("id", from.id);
+                              f.put("data", obj.get("data"));
+                              broadcast(f.toString(), from.id);
+                          } else if ("world".equals(type)) {
+                              if (!from.id.equals(hostId) || !obj.has("data")) return;
+                              JSONObject f = new JSONObject();
+                              f.put("type", "world");
+                              f.put("data", obj.get("data"));
+                              broadcast(f.toString(), from.id);
+                          } else if ("hitEnemy".equals(type) || "hitBarricade".equals(type) || "hitNest".equals(type)) {
+                              if (hostId == null || from.id.equals(hostId)) return;
+                              Client host = clients.get(hostId);
+                              if (host != null && obj.has("data")) {
+                                  JSONObject f = new JSONObject();
+                                  f.put("type", type);
+                                  f.put("from", from.id);
+                                  f.put("data", obj.get("data"));
+                                  send(host, f.toString());
+                              }
+                          } else if ("startGame".equals(type)) {
+                              if (!from.id.equals(hostId)) return;
+                              JSONObject f = new JSONObject();
+                              f.put("type", "startGame");
+                              f.put("mode", obj.optString("mode", "campaign"));
+                              broadcast(f.toString(), from.id);
+                          } else if ("leaveGame".equals(type)) {
+                              if (!from.id.equals(hostId)) return;
+                              JSONObject f = new JSONObject();
+                              f.put("type", "forceMenu");
+                              broadcast(f.toString(), from.id);
+                          }
+                      } catch (Exception ignored) {}
+                  }
+
+                  JSONArray buildPlayersArray() {
+                      JSONArray arr = new JSONArray();
+                      for (Client c : clients.values()) {
+                          try {
+                              JSONObject p = new JSONObject();
+                              p.put("id", c.id);
+                              p.put("name", c.name);
+                              p.put("isHost", c.id.equals(hostId));
+                              arr.put(p);
+                          } catch (Exception ignored) {}
+                      }
+                      return arr;
+                  }
+
+                  void broadcast(String msg, String exceptId) {
+                      for (Client c : clients.values()) {
+                          if (exceptId != null && exceptId.equals(c.id)) continue;
+                          send(c, msg);
+                     
