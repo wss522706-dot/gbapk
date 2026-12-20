@@ -15,13 +15,10 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: gradle/actions/setup-gradle@v3
-        with:
-          gradle-version: 8.2
-
       - name: Prepare project files
         run: |
           mkdir -p app/src/main/java/com/example/gblan app/src/main/assets
+          if [ ! -f index.html ]; then echo "ERROR: index.html not found in repo root"; exit 1; fi
           cp index.html app/src/main/assets/index.html
           curl -L -o app/src/main/assets/three.min.js https://cdn.bootcdn.net/ajax/libs/three.js/r128/three.min.js
           sed -i 's|https://cdn.bootcdn.net/ajax/libs/three.js/r128/three.min.js|./three.min.js|g' app/src/main/assets/index.html
@@ -419,15 +416,133 @@ jobs:
                       for (Client c : clients.values()) {
                           if (exceptId != null && exceptId.equals(c.id)) continue;
                           send(c, msg);
-- name: Build APK
-  run: |
-    wget -q https://services.gradle.org/distributions/gradle-8.2-bin.zip
-    unzip -q gradle-8.2-bin.zip
-    ./gradle-8.2/bin/gradle assembleDebug --no-daemon
+                      }
+                  }
 
-- name: Upload APK
-  uses: actions/upload-artifact@v4
-  with:
-    name: gb-lan-apk
-    path: app/build/outputs/apk/debug/app-debug.apk
-                     
+                  void send(Client c, String text) {
+                      if (c == null || !c.alive) return;
+                      try { c.sendText(text); } catch (Exception e) { c.close(); }
+                  }
+
+                  String readTextMessage(Client c) throws IOException {
+                      ByteArrayOutputStream full = new ByteArrayOutputStream();
+                      while (true) {
+                          int b1 = c.in.read(), b2 = c.in.read();
+                          if (b1 == -1 || b2 == -1) return null;
+                          int fin = (b1 & 0x80) != 0 ? 1 : 0;
+                          int opcode = b1 & 0x0F;
+                          boolean masked = (b2 & 0x80) != 0;
+                          long len = b2 & 0x7F;
+                          if (len == 126) {
+                              int hi = c.in.read(), lo = c.in.read();
+                              if (hi == -1 || lo == -1) return null;
+                              len = ((long) hi << 8) | lo;
+                          } else if (len == 127) {
+                              long v = 0;
+                              for (int i = 0; i < 8; i++) {
+                                  int x = c.in.read(); if (x == -1) return null;
+                                  v = (v << 8) | x;
+                              }
+                              len = v;
+                          }
+                          if (len > 1024 * 1024) return null;
+                          byte[] mask = new byte[4];
+                          if (masked) {
+                              int got = 0;
+                              while (got < 4) { int r = c.in.read(mask, got, 4 - got); if (r == -1) return null; got += r; }
+                          }
+                          byte[] payload = new byte[(int) len];
+                          int got = 0;
+                          while (got < len) { int r = c.in.read(payload, got, (int) len - got); if (r == -1) return null; got += r; }
+                          if (masked) for (int i = 0; i < payload.length; i++) payload[i] ^= mask[i % 4];
+
+                          if (opcode == 0x8) return null;
+                          if (opcode == 0x9) { c.sendFrame(0xA, payload); continue; }
+                          if (opcode == 0xA) continue;
+                          if (opcode == 0x1 || opcode == 0x0) {
+                              full.write(payload);
+                              if (fin == 1) return full.toString("UTF-8");
+                          }
+                      }
+                  }
+
+                  static String findLocalIp() {
+                      try {
+                          Enumeration<NetworkInterface> ifs = NetworkInterface.getNetworkInterfaces();
+                          String fallback = null;
+                          while (ifs.hasMoreElements()) {
+                              NetworkInterface ni = ifs.nextElement();
+                              if (!ni.isUp() || ni.isLoopback()) continue;
+                              String name = ni.getName().toLowerCase();
+                              for (Enumeration<InetAddress> addrs = ni.getInetAddresses(); addrs.hasMoreElements(); ) {
+                                  InetAddress a = addrs.nextElement();
+                                  if (a instanceof Inet4Address && !a.isLoopbackAddress()) {
+                                      String ip = a.getHostAddress();
+                                      if (name.startsWith("wlan") || name.startsWith("ap") ||
+                                              name.startsWith("zt") || name.startsWith("tun") || name.startsWith("eth")) return ip;
+                                      if (fallback == null) fallback = ip;
+                                  }
+                              }
+                          }
+                          return fallback == null ? "127.0.0.1" : fallback;
+                      } catch (Exception e) { return "127.0.0.1"; }
+                  }
+
+                  static class Client {
+                      final String id;
+                      final Socket sock;
+                      final InputStream in;
+                      final OutputStream out;
+                      volatile boolean alive = true;
+                      volatile String name;
+                      final Object writeLock = new Object();
+
+                      Client(String id, Socket sock, InputStream in, OutputStream out, boolean isHost) {
+                          this.id = id; this.sock = sock; this.in = in; this.out = out;
+                          this.name = isHost ? "房主" : ("民兵" + id);
+                      }
+
+                      void sendText(String text) throws IOException {
+                          sendFrame(0x1, text.getBytes(StandardCharsets.UTF_8));
+                      }
+
+                      void sendFrame(int opcode, byte[] payload) throws IOException {
+                          synchronized (writeLock) {
+                              out.write(0x80 | opcode);
+                              if (payload.length < 126) out.write(payload.length);
+                              else if (payload.length < 65536) {
+                                  out.write(126);
+                                  out.write((payload.length >> 8) & 0xFF);
+                                  out.write(payload.length & 0xFF);
+                              } else {
+                                  out.write(127);
+                                  long len = payload.length;
+                                  for (int i = 7; i >= 0; i--) out.write((int) ((len >> (8 * i)) & 0xFF));
+                              }
+                              out.write(payload);
+                              out.flush();
+                          }
+                      }
+
+                      void close() {
+                          alive = false;
+                          try { sock.close(); } catch (Exception ignored) {}
+                      }
+                  }
+              }
+          }
+          EOF
+
+          sed -i 's/^[[:space:]]*//' settings.gradle build.gradle app/build.gradle app/src/main/AndroidManifest.xml app/src/main/java/com/example/gblan/MainActivity.java
+
+      - name: Build APK
+        run: |
+          curl -L -o gradle-8.2-bin.zip https://services.gradle.org/distributions/gradle-8.2-bin.zip
+          unzip -q gradle-8.2-bin.zip
+          sh gradle-8.2/bin/gradle assembleDebug --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: gb-lan-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
