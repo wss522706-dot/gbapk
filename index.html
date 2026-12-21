@@ -31,12 +31,12 @@
   .help-box .close-help{margin-top:10px;padding:8px 18px;border-radius:8px;border:none;background:#a32d24;color:#fff;font-weight:bold;float:right;cursor:pointer}
 
   #lanPanel{position:fixed;inset:0;z-index:1500;display:none;background:rgba(8,10,14,.93);color:#f2e8d5;align-items:center;justify-content:center;padding:16px}
-  .lan-box{width:min(560px,92vw);background:#1b2029;border:2px solid #6da8e8;border-radius:14px;padding:14px 16px;box-shadow:0 12px 30px rgba(0,0,0,.7)}
+  .lan-box{width:min(580px,94vw);background:#1b2029;border:2px solid #6da8e8;border-radius:14px;padding:14px 16px;box-shadow:0 12px 30px rgba(0,0,0,.7)}
   .lan-box h2{color:#8cc8ff;font-size:18px;margin-bottom:6px}
   .lan-box p{font-size:12px;color:#c9d4e3;margin-bottom:8px;line-height:1.5}
   .lan-box label{display:block;font-size:12px;margin-bottom:3px;color:#dce7f7}
-  .lan-input{width:100%;padding:8px;border-radius:8px;border:1px solid #55657a;background:#11161d;color:#fff;font-size:14px;margin-bottom:7px;outline:none}
-  #lanStatus{font-size:12px;color:#ffcf70;margin-bottom:6px;min-height:18px;line-height:1.4}
+  .lan-input{width:100%;padding:8px;border-radius:8px;border:1px solid #55657a;background:#11161d;color:#fff;font-size:14px;margin-bottom:7px;outline:none;user-select:text}
+  #lanStatus{font-size:12px;color:#ffcf70;margin-bottom:6px;min-height:18px;line-height:1.45;word-break:break-all;user-select:text}
   #lanPlayers{font-size:12px;color:#cfe3ff;line-height:1.6;margin-bottom:8px;min-height:18px}
   #lanHostButtons{display:none;gap:8px;flex-wrap:wrap;margin-bottom:8px}
   .lan-row{display:flex;gap:8px;flex-wrap:wrap}
@@ -140,7 +140,7 @@
     <p><b>要塞防守：</b>守住木路障撑过 12 波尸潮，第 6 波精英军官、第 12 波瘟疫尸王；后方火炮自动支援。</p>
     <p><b>武器：</b>军刀、滑膛枪、手枪、工兵锤（修/破路障、拆感染源、重击）。</p>
     <p><b>友军民兵：</b>自动切军刀/火枪/工兵锤，帮拆路障、拆感染源、守点修障；近身会退步反击；倒地靠近救起。</p>
-    <p><b>联机：</b>房主点「局域网联机」→「开房间（本机）」，把显示的 ws://地址发给队友；队友填地址点「加入房间」；房主点开始合作战役/防守。</p>
+    <p><b>联机：</b>房主点「局域网联机」→「开房间（本机）」，界面会列出本机 Wi-Fi/热点/像素联机虚拟IP，队友填对应地址加入（只填IP也会自动补 ws:// 和 :8080）。</p>
     <button class="close-help" id="btnCloseHelp" type="button">知道了</button>
   </div>
 </div>
@@ -148,10 +148,10 @@
 <div id="lanPanel">
   <div class="lan-box">
     <h2>局域网联机</h2>
-    <p>房主点“开房间（本机）”后把显示的地址发给队友；客机输入地址后点“加入房间”。</p>
+    <p>房主点“开房间（本机）”，把下方显示的虚拟局域网/像素联机地址发给队友；客机填 IP 或完整 ws 地址后点“加入房间”。</p>
     <label>昵称</label>
     <input class="lan-input" id="lanName" type="text" value="民兵" maxlength="12">
-    <label>服务器地址</label>
+    <label>服务器地址（可只填 IP，例如 10.8.1.126）</label>
     <input class="lan-input" id="lanAddr" type="text" value="ws://127.0.0.1:8080">
     <div id="lanStatus">未连接</div>
     <div id="lanPlayers"></div>
@@ -1317,6 +1317,7 @@ function endGame(win, reason) {
 function backToMenu(e) {
   if (e) { e.preventDefault(); e.stopPropagation(); }
   gameState = 'menu'; objectiveMarker.visible = false;
+  if (typeof LAN !== 'undefined' && LAN.disconnect) LAN.disconnect(true);
   el('gameOver').style.display = 'none'; el('hud').style.display = 'none'; el('helpPanel').style.display = 'none'; el('lanPanel').style.display = 'none'; el('mainMenu').style.display = 'flex';
 }
 
@@ -1532,7 +1533,7 @@ function bindTap(n, fn) {
   let last = 0;
   function run(e) {
     const now = Date.now();
-    if (now - last < 220) return;
+    if (now - last < 200) return;
     last = now;
     if (e && e.preventDefault) e.preventDefault();
     if (e && e.stopPropagation) e.stopPropagation();
@@ -1575,13 +1576,63 @@ window.addEventListener('keydown', e => {
 });
 window.addEventListener('keyup', e => { keys[e.code] = false; });
 
-/* ============ 14. 局域网联机核心 ============ */
+/* ============ 14. 局域网联机核心（修复版） ============ */
 const LAN = {
   ws: null, id: null, hostId: null,
   isHost: false, isClient: false, connected: false,
   name: '民兵', peers: new Map(), ghosts: new Map(),
   lastStateSend: 0, lastWorldSend: 0,
-  started: false
+  started: false,
+  connectTimer: null
+};
+
+function normalizeWsAddr(raw) {
+  let s = String(raw || '').trim();
+  if (!s) return '';
+  if (!/^wss?:\/\//i.test(s)) s = 'ws://' + s;
+  const m = s.match(/^(wss?:\/\/)([^\/]+)(.*)$/i);
+  if (!m) return s;
+  let hostPort = m[2].trim();
+  if (!/:\d+$/.test(hostPort)) hostPort += ':8080';
+  return m[1] + hostPort;
+}
+
+LAN.setStatus = function(text) {
+  const st = el('lanStatus');
+  if (st) st.textContent = text;
+};
+
+LAN.disconnect = function(stopLocalServer) {
+  if (LAN.connectTimer) { clearTimeout(LAN.connectTimer); LAN.connectTimer = null; }
+  const old = LAN.ws;
+  LAN.ws = null;
+  if (old) {
+    try { old.onopen = null; old.onmessage = null; old.onclose = null; old.onerror = null; old.close(); } catch (e) {}
+  }
+  LAN.connected = false;
+  LAN.isHost = false;
+  LAN.isClient = false;
+  LAN.id = null;
+  LAN.hostId = null;
+
+  for (const [id, p] of LAN.peers) {
+    if (p.mesh && p.mesh.group) scene.remove(p.mesh.group);
+  }
+  LAN.peers.clear();
+
+  for (const [id, g] of LAN.ghosts) {
+    if (g && g.group) scene.remove(g.group);
+  }
+  LAN.ghosts.clear();
+  for (let i = enemies.length - 1; i >= 0; i--) {
+    if (enemies[i].isGhost) enemies.splice(i, 1);
+  }
+
+  if (el('lanHostButtons')) el('lanHostButtons').style.display = 'none';
+
+  if (stopLocalServer && window.Android && typeof window.Android.stopLanServer === 'function') {
+    try { window.Android.stopLanServer(); } catch (e) {}
+  }
 };
 
 LAN.sendRaw = function(obj) {
@@ -1593,40 +1644,56 @@ LAN.sendData = function(type, data) {
   LAN.sendRaw({ type, data });
 };
 
-LAN.setStatus = function(text) {
-  const st = el('lanStatus');
-  if (st) st.textContent = text;
-};
-
 LAN.connect = function(addr, name) {
-  if (LAN.ws) { try { LAN.ws.close(); } catch (e) {} }
-  LAN.name = name || '民兵';
-  LAN.setStatus('连接中：' + addr);
+  const cleanAddr = normalizeWsAddr(addr);
+  if (!cleanAddr) { LAN.setStatus('地址不能为空'); return; }
+  LAN.name = (name || '民兵').trim() || '民兵';
+  LAN.setStatus('连接中：' + cleanAddr);
+
   let ws;
   try {
-    ws = new WebSocket(addr);
+    ws = new WebSocket(cleanAddr);
   } catch (err) {
-    LAN.setStatus('地址格式错误：' + addr);
+    LAN.setStatus('地址格式错误：' + cleanAddr);
     return;
   }
   LAN.ws = ws;
 
+  // 8 秒连接超时，避免卡住
+  if (LAN.connectTimer) clearTimeout(LAN.connectTimer);
+  LAN.connectTimer = setTimeout(() => {
+    if (LAN.ws === ws && !LAN.connected) {
+      LAN.setStatus('连接超时：检查IP/端口/虚拟局域网');
+      try { ws.close(); } catch (e) {}
+    }
+  }, 8000);
+
   ws.onopen = () => {
+    if (LAN.ws !== ws) return;
+    if (LAN.connectTimer) { clearTimeout(LAN.connectTimer); LAN.connectTimer = null; }
     LAN.connected = true;
     LAN.setStatus('已连接，等待房间分配身份...');
     LAN.sendRaw({ type: 'hello', name: LAN.name });
   };
   ws.onmessage = ev => {
+    if (LAN.ws !== ws) return;
     let msg; try { msg = JSON.parse(ev.data); } catch (e) { return; }
     handleLanMessage(msg);
   };
   ws.onclose = () => {
+    if (LAN.ws !== ws) return;
+    if (LAN.connectTimer) { clearTimeout(LAN.connectTimer); LAN.connectTimer = null; }
     LAN.connected = false;
-    if (LAN.isClient) LAN.setStatus('连接已断开');
-    else LAN.setStatus('连接已关闭');
+    LAN.ws = null;
+    if (LAN.isClient) LAN.setStatus('连接已断开（可重新加入）');
+    else LAN.setStatus('房间已关闭（可重新开房/加入）');
+    LAN.isHost = false;
+    LAN.isClient = false;
+    el('lanHostButtons').style.display = 'none';
   };
   ws.onerror = () => {
-    LAN.setStatus('连接失败，检查IP/端口/是否同一局域网');
+    if (LAN.ws !== ws) return;
+    LAN.setStatus('连接失败：检查IP、端口、是否同一虚拟局域网，或房主未开房');
   };
 };
 
@@ -1637,7 +1704,7 @@ function handleLanMessage(msg) {
     LAN.isHost = !!msg.isHost;
     LAN.hostId = msg.hostId;
     LAN.isClient = !LAN.isHost;
-    LAN.setStatus(LAN.isHost ? '已连接（你是房主）' : '已连接（你是客机）');
+    LAN.setStatus(LAN.isHost ? '已连接（你是房主），可点下方开始合作' : '已连接（你是客机），等待房主开始');
     el('lanHostButtons').style.display = LAN.isHost ? 'flex' : 'none';
     updateLanPlayers(msg.players || []);
     LAN.sendRaw({ type: 'hello', name: LAN.name });
@@ -1676,6 +1743,7 @@ function handleLanMessage(msg) {
     startClientGame(msg.mode || 'campaign');
   }
   else if (msg.type === 'forceMenu' && LAN.isClient) {
+    LAN.setStatus('房主已关闭房间');
     backToMenu();
   }
 }
@@ -2019,14 +2087,22 @@ bindTap(el('btnLanMenu'), () => {
   el('lanPanel').style.display = 'flex';
 });
 bindTap(el('lanCloseBtn'), () => {
+  if (gameState === 'playing' && LAN.isHost) {
+    LAN.disconnect(true);
+  } else {
+    LAN.disconnect(false);
+  }
   el('lanPanel').style.display = 'none';
   el('mainMenu').style.display = 'flex';
 });
+
 bindTap(el('lanHostBtn'), () => {
   const name = (el('lanName').value || '房主').trim() || '房主';
+  LAN.disconnect(false); // 先清空旧状态，不关旧服务器（Android 端会重启）
   LAN.setStatus('正在启动本机服务器...');
+
   if (typeof window.Android === 'undefined' || typeof window.Android.startLanServer !== 'function') {
-    LAN.setStatus('开房失败：当前 APK 未内置服务器桥接（window.Android 缺失）');
+    LAN.setStatus('开房失败：当前 APK 未内置服务器桥接（请安装最新编译APK）');
     return;
   }
   let raw;
@@ -2047,19 +2123,38 @@ bindTap(el('lanHostBtn'), () => {
     LAN.setStatus('开房失败：' + ((res && res.error) || '未知错误'));
     return;
   }
+
+  const ips = (Array.isArray(res.ips) && res.ips.length) ? res.ips : (res.ip ? [res.ip] : []);
+  // 优先展示 10.x / 26.x / 25.x / 172.x 等虚拟局域网/像素联机 IP
+  const sorted = ips.slice().sort((a, b) => {
+    const score = ip => {
+      if (/^(10\.|26\.|25\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.)/.test(ip)) return 0;
+      if (/^192\.168\./.test(ip)) return 1;
+      return 2;
+    };
+    return score(a) - score(b);
+  });
+
+  const lines = sorted.map(ip => 'ws://' + ip + ':' + res.port).join('  或  ');
   el('lanAddr').value = 'ws://127.0.0.1:' + res.port;
-  LAN.setStatus('本机已开房：ws://' + res.ip + ':' + res.port + '（把这个地址发给队友）');
+  LAN.setStatus('本机已开房！队友可填：' + (lines || ('ws://127.0.0.1:' + res.port)) + '（像素联机/虚拟局域网用 10.x 那个IP）');
   LAN.connect('ws://127.0.0.1:' + res.port, name);
 });
+
 bindTap(el('lanJoinBtn'), () => {
-  const addr = (el('lanAddr').value || '').trim();
+  const rawAddr = (el('lanAddr').value || '').trim();
   const name = (el('lanName').value || '民兵').trim() || '民兵';
-  if (!/^ws:\/\//i.test(addr)) {
-    LAN.setStatus('地址需以 ws:// 开头，例如 ws://10.8.1.126:8080');
+  const addr = normalizeWsAddr(rawAddr);
+  if (!addr) {
+    LAN.setStatus('请输入房主IP或完整 ws:// 地址');
     return;
   }
+  // 如果是房主身份要转客机，先关本机服务器和旧连接
+  LAN.disconnect(true);
+  LAN.setStatus('正在加入：' + addr);
   LAN.connect(addr, name);
 });
+
 bindTap(el('lanStartCampaign'), () => startHostLanGame('campaign'));
 bindTap(el('lanStartDefense'), () => startHostLanGame('defense'));
 
