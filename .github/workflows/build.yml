@@ -113,12 +113,16 @@ jobs:
           import java.io.OutputStream;
           import java.net.Inet4Address;
           import java.net.InetAddress;
+          import java.net.InetSocketAddress;
           import java.net.NetworkInterface;
           import java.net.ServerSocket;
           import java.net.Socket;
           import java.nio.charset.StandardCharsets;
           import java.security.MessageDigest;
+          import java.util.ArrayList;
           import java.util.Enumeration;
+          import java.util.LinkedHashSet;
+          import java.util.List;
           import java.util.Map;
           import java.util.concurrent.ConcurrentHashMap;
           import java.util.concurrent.ExecutorService;
@@ -154,17 +158,30 @@ jobs:
                   @JavascriptInterface
                   public String startLanServer() {
                       try {
-                          if (lanServer == null) lanServer = new LanServer(getAssets());
+                          if (lanServer != null) {
+                              lanServer.stop();
+                              lanServer = null;
+                          }
+                          lanServer = new LanServer(getAssets());
                           int p = lanServer.start();
-                          String ip = LanServer.findLocalIp();
-                          return "{\"ok\":true,\"port\":" + p + ",\"ip\":\"" + ip + "\"}";
+                          JSONArray ips = LanServer.findAllIps();
+                          String first = ips.length() > 0 ? ips.optString(0) : "127.0.0.1";
+                          JSONObject res = new JSONObject();
+                          res.put("ok", true);
+                          res.put("port", p);
+                          res.put("ip", first);
+                          res.put("ips", ips);
+                          return res.toString();
                       } catch (Exception e) {
                           return "{\"ok\":false,\"error\":\"" + String.valueOf(e.getMessage()).replace("\"", "'") + "\"}";
                       }
                   }
                   @JavascriptInterface
                   public void stopLanServer() {
-                      if (lanServer != null) { lanServer.stop(); lanServer = null; }
+                      if (lanServer != null) {
+                          lanServer.stop();
+                          lanServer = null;
+                      }
                   }
               }
 
@@ -179,7 +196,7 @@ jobs:
                   int port = 8080;
                   ServerSocket serverSocket;
                   volatile boolean running = false;
-                  final ExecutorService pool = Executors.newCachedThreadPool();
+                  ExecutorService pool;
                   final Map<String, Client> clients = new ConcurrentHashMap<>();
                   volatile String hostId = null;
                   final AtomicInteger seq = new AtomicInteger(0);
@@ -188,11 +205,14 @@ jobs:
 
                   int start() throws IOException {
                       if (running) return port;
+                      pool = Executors.newCachedThreadPool();
                       IOException last = null;
                       for (int p = 8080; p <= 8090; p++) {
                           try {
-                              serverSocket = new ServerSocket(p);
-                              serverSocket.setReuseAddress(true);
+                              ServerSocket ss = new ServerSocket();
+                              ss.setReuseAddress(true);
+                              ss.bind(new InetSocketAddress("0.0.0.0", p));
+                              serverSocket = ss;
                               port = p;
                               break;
                           } catch (IOException e) { last = e; }
@@ -213,9 +233,12 @@ jobs:
                   void stop() {
                       running = false;
                       try { if (serverSocket != null) serverSocket.close(); } catch (Exception ignored) {}
+                      serverSocket = null;
                       for (Client c : clients.values()) c.close();
                       clients.clear();
-                      pool.shutdownNow();
+                      hostId = null;
+                      if (pool != null) pool.shutdownNow();
+                      pool = null;
                   }
 
                   void handleSocket(Socket sock) {
@@ -302,11 +325,18 @@ jobs:
                       out.write(resp.getBytes(StandardCharsets.UTF_8));
                       out.flush();
 
+                      boolean fromLoopback = sock.getInetAddress() != null && sock.getInetAddress().isLoopbackAddress();
                       String id = "p" + seq.incrementAndGet();
-                      boolean isHost = clients.isEmpty();
-                      Client client = new Client(id, sock, in, out, isHost);
+                      boolean isHost = false;
+                      if (fromLoopback) {
+                          isHost = true;
+                          hostId = id;
+                      } else if (hostId == null && clients.isEmpty()) {
+                          isHost = true;
+                          hostId = id;
+                      }
+                      Client client = new Client(id, sock, in, out, isHost, fromLoopback);
                       clients.put(id, client);
-                      if (isHost) hostId = id;
 
                       JSONObject welcome = new JSONObject();
                       welcome.put("type", "welcome");
@@ -315,6 +345,14 @@ jobs:
                       welcome.put("hostId", hostId == null ? JSONObject.NULL : hostId);
                       welcome.put("players", buildPlayersArray());
                       send(client, welcome.toString());
+
+                      if (fromLoopback) {
+                          JSONObject hc = new JSONObject();
+                          hc.put("type", "hostChanged");
+                          hc.put("hostId", hostId);
+                          hc.put("players", buildPlayersArray());
+                          broadcast(hc.toString(), id);
+                      }
 
                       JSONObject joined = new JSONObject();
                       joined.put("type", "playerJoined");
@@ -340,13 +378,21 @@ jobs:
 
                       if (id.equals(hostId)) {
                           hostId = null;
-                          for (Client c : clients.values()) { hostId = c.id; break; }
-                          if (hostId != null) {
-                              JSONObject hc = new JSONObject();
-                              hc.put("type", "hostChanged");
-                              hc.put("hostId", hostId);
-                              hc.put("players", buildPlayersArray());
-                              broadcast(hc.toString(), null);
+                          if (fromLoopback) {
+                              JSONObject fm = new JSONObject();
+                              fm.put("type", "forceMenu");
+                              broadcast(fm.toString(), null);
+                          } else {
+                              for (Client c : clients.values()) {
+                                  if (c.isLocal) { hostId = c.id; break; }
+                              }
+                              if (hostId != null) {
+                                  JSONObject hc = new JSONObject();
+                                  hc.put("type", "hostChanged");
+                                  hc.put("hostId", hostId);
+                                  hc.put("players", buildPlayersArray());
+                                  broadcast(hc.toString(), null);
+                              }
                           }
                       }
                       client.close();
@@ -469,26 +515,41 @@ jobs:
                       }
                   }
 
-                  static String findLocalIp() {
+                  static JSONArray findAllIps() {
+                      List<String> vpn = new ArrayList<>();
+                      List<String> lan = new ArrayList<>();
+                      List<String> other = new ArrayList<>();
                       try {
                           Enumeration<NetworkInterface> ifs = NetworkInterface.getNetworkInterfaces();
-                          String fallback = null;
-                          while (ifs.hasMoreElements()) {
+                          while (ifs != null && ifs.hasMoreElements()) {
                               NetworkInterface ni = ifs.nextElement();
                               if (!ni.isUp() || ni.isLoopback()) continue;
                               String name = ni.getName().toLowerCase();
+                              if (name.startsWith("rmnet") || name.startsWith("ccmni") || name.startsWith("pdp") || name.startsWith("wwan") || name.startsWith("clat") || name.startsWith("dummy")) continue;
+                              boolean isVpn = name.startsWith("tun") || name.startsWith("ppp") || name.startsWith("zt") || name.startsWith("wg") || name.startsWith("tap") || name.startsWith("p2p") || name.contains("vpn");
+                              boolean isLan = name.startsWith("wlan") || name.startsWith("ap") || name.startsWith("swlan") || name.startsWith("softap") || name.startsWith("eth") || name.startsWith("en");
                               for (Enumeration<InetAddress> addrs = ni.getInetAddresses(); addrs.hasMoreElements(); ) {
                                   InetAddress a = addrs.nextElement();
                                   if (a instanceof Inet4Address && !a.isLoopbackAddress()) {
                                       String ip = a.getHostAddress();
-                                      if (name.startsWith("wlan") || name.startsWith("ap") ||
-                                              name.startsWith("zt") || name.startsWith("tun") || name.startsWith("eth")) return ip;
-                                      if (fallback == null) fallback = ip;
+                                      if (ip.startsWith("169.254.")) continue;
+                                      if (isVpn) vpn.add(ip);
+                                      else if (isLan) lan.add(ip);
+                                      else other.add(ip);
                                   }
                               }
                           }
-                          return fallback == null ? "127.0.0.1" : fallback;
-                      } catch (Exception e) { return "127.0.0.1"; }
+                      } catch (Exception ignored) {}
+                      LinkedHashSet<String> all = new LinkedHashSet<>();
+                      all.addAll(vpn);
+                      for (String ip : other) {
+                          if (ip.startsWith("10.") || ip.startsWith("26.") || ip.startsWith("25.") || ip.startsWith("172.")) all.add(ip);
+                      }
+                      all.addAll(other);
+                      all.addAll(lan);
+                      JSONArray arr = new JSONArray();
+                      for (String s : all) arr.put(s);
+                      return arr;
                   }
 
                   static class Client {
@@ -498,10 +559,11 @@ jobs:
                       final OutputStream out;
                       volatile boolean alive = true;
                       volatile String name;
+                      final boolean isLocal;
                       final Object writeLock = new Object();
 
-                      Client(String id, Socket sock, InputStream in, OutputStream out, boolean isHost) {
-                          this.id = id; this.sock = sock; this.in = in; this.out = out;
+                      Client(String id, Socket sock, InputStream in, OutputStream out, boolean isHost, boolean isLocal) {
+                          this.id = id; this.sock = sock; this.in = in; this.out = out; this.isLocal = isLocal;
                           this.name = isHost ? "房主" : ("民兵" + id);
                       }
 
