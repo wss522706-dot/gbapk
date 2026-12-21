@@ -2098,13 +2098,17 @@ bindTap(el('lanCloseBtn'), () => {
 
 bindTap(el('lanHostBtn'), () => {
   const name = (el('lanName').value || '房主').trim() || '房主';
-  LAN.disconnect(false); // 先清空旧状态，不关旧服务器（Android 端会重启）
+  // 保留用户自己填的 IP（像素联机 IP），不要覆盖它
+  const userAddr = (el('lanAddr').value || '').trim();
+
+  LAN.disconnect(false);
   LAN.setStatus('正在启动本机服务器...');
 
   if (typeof window.Android === 'undefined' || typeof window.Android.startLanServer !== 'function') {
-    LAN.setStatus('开房失败：当前 APK 未内置服务器桥接（请安装最新编译APK）');
+    LAN.setStatus('开房失败：当前 APK 未内置服务器桥接（请安装最新编译 APK）');
     return;
   }
+
   let raw;
   try {
     raw = window.Android.startLanServer();
@@ -2112,6 +2116,7 @@ bindTap(el('lanHostBtn'), () => {
     LAN.setStatus('调用内置服务器异常：' + err.message);
     return;
   }
+
   let res;
   try {
     res = JSON.parse(raw);
@@ -2119,26 +2124,41 @@ bindTap(el('lanHostBtn'), () => {
     LAN.setStatus('服务器返回异常：' + raw);
     return;
   }
+
   if (!res || !res.ok) {
     LAN.setStatus('开房失败：' + ((res && res.error) || '未知错误'));
     return;
   }
 
-  const ips = (Array.isArray(res.ips) && res.ips.length) ? res.ips : (res.ip ? [res.ip] : []);
-  // 优先展示 10.x / 26.x / 25.x / 172.x 等虚拟局域网/像素联机 IP
+  const port = res.port;
+
+  // 把本机所有可用 IP 列出来，优先显示 10.x / 26.x / 25.x 像素联机虚拟 IP
+  const ips = (Array.isArray(res.ips) && res.ips.length)
+    ? res.ips
+    : (res.ip ? [res.ip] : []);
+
   const sorted = ips.slice().sort((a, b) => {
     const score = ip => {
-      if (/^(10\.|26\.|25\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.)/.test(ip)) return 0;
+      if (/^(10\.|26\.|25\.|172\.|100\.)/.test(ip)) return 0;
       if (/^192\.168\./.test(ip)) return 1;
       return 2;
     };
     return score(a) - score(b);
   });
 
-  const lines = sorted.map(ip => 'ws://' + ip + ':' + res.port).join('  或  ');
-  el('lanAddr').value = 'ws://127.0.0.1:' + res.port;
-  LAN.setStatus('本机已开房！队友可填：' + (lines || ('ws://127.0.0.1:' + res.port)) + '（像素联机/虚拟局域网用 10.x 那个IP）');
-  LAN.connect('ws://127.0.0.1:' + res.port, name);
+  const listText = sorted.map(ip => ip + ':' + port).join('  或  ');
+  LAN.setStatus('本机已开房！队友填：' + (listText || ('127.0.0.1:' + port)) + '（像素联机/虚拟局域网用 10.x 那个）');
+
+  // 如果用户已经填了非 127.0.0.1 的地址，保留在框里方便复制
+  if (userAddr && !/^ws:\/\/127\.0\.0\.1/i.test(userAddr)) {
+    el('lanAddr').value = normalizeWsAddr(userAddr);
+  } else {
+    const first = sorted.find(ip => /^(10\.|26\.|25\.|172\.)/.test(ip)) || sorted[0];
+    el('lanAddr').value = first ? ('ws://' + first + ':' + port) : ('ws://127.0.0.1:' + port);
+  }
+
+  // 房主自己的 WebSocket 仍然连回环地址
+  LAN.connect('ws://127.0.0.1:' + port, name);
 });
 
 bindTap(el('lanJoinBtn'), () => {
