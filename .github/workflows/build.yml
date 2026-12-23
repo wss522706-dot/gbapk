@@ -54,8 +54,8 @@ jobs:
                   applicationId "com.example.gblan"
                   minSdk 24
                   targetSdk 33
-                  versionCode 1
-                  versionName "1.0"
+                  versionCode 2
+                  versionName "2.0"
               }
               compileOptions {
                   sourceCompatibility JavaVersion.VERSION_1_8
@@ -196,10 +196,12 @@ jobs:
                   int port = 8080;
                   ServerSocket serverSocket;
                   volatile boolean running = false;
+                  volatile boolean inGame = false;
                   ExecutorService pool;
                   final Map<String, Client> clients = new ConcurrentHashMap<>();
                   volatile String hostId = null;
                   final AtomicInteger seq = new AtomicInteger(0);
+                  static final int MAX_CLIENTS = 10;
 
                   LanServer(AssetManager assets) { this.assets = assets; }
 
@@ -232,6 +234,7 @@ jobs:
 
                   void stop() {
                       running = false;
+                      inGame = false;
                       try { if (serverSocket != null) serverSocket.close(); } catch (Exception ignored) {}
                       serverSocket = null;
                       for (Client c : clients.values()) c.close();
@@ -315,6 +318,45 @@ jobs:
                       }
                       if (key == null) { sock.close(); return; }
 
+                      if (clients.size() >= MAX_CLIENTS) {
+                          JSONObject full = new JSONObject();
+                          full.put("type", "roomFull");
+                          String payload = full.toString();
+                          String accept = Base64.encodeToString(
+                                  MessageDigest.getInstance("SHA-1")
+                                          .digest((key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").getBytes(StandardCharsets.UTF_8)),
+                                  Base64.NO_WRAP
+                          );
+                          String resp = "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n" +
+                                  "Sec-WebSocket-Accept: " + accept + "\r\n\r\n";
+                          out.write(resp.getBytes(StandardCharsets.UTF_8));
+                          out.flush();
+                          Client tmp = new Client("tmp", sock, in, out, false, false);
+                          tmp.sendText(payload);
+                          tmp.close();
+                          return;
+                      }
+
+                      if (inGame) {
+                          JSONObject notice = new JSONObject();
+                          notice.put("type", "notice");
+                          notice.put("text", "游戏已开始，请等待下一局");
+                          String payload = notice.toString();
+                          String accept = Base64.encodeToString(
+                                  MessageDigest.getInstance("SHA-1")
+                                          .digest((key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").getBytes(StandardCharsets.UTF_8)),
+                                  Base64.NO_WRAP
+                          );
+                          String resp = "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n" +
+                                  "Sec-WebSocket-Accept: " + accept + "\r\n\r\n";
+                          out.write(resp.getBytes(StandardCharsets.UTF_8));
+                          out.flush();
+                          Client tmp = new Client("tmp", sock, in, out, false, false);
+                          tmp.sendText(payload);
+                          tmp.close();
+                          return;
+                      }
+
                       String accept = Base64.encodeToString(
                               MessageDigest.getInstance("SHA-1")
                                       .digest((key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").getBytes(StandardCharsets.UTF_8)),
@@ -355,11 +397,9 @@ jobs:
                       }
 
                       JSONObject joined = new JSONObject();
-                      joined.put("type", "playerJoined");
-                      joined.put("id", id);
-                      joined.put("name", client.name);
+                      joined.put("type", "players");
                       joined.put("players", buildPlayersArray());
-                      broadcast(joined.toString(), id);
+                      broadcast(joined.toString(), null);
 
                       try {
                           while (running && client.alive) {
@@ -371,14 +411,14 @@ jobs:
 
                       clients.remove(id);
                       JSONObject left = new JSONObject();
-                      left.put("type", "playerLeft");
-                      left.put("id", id);
+                      left.put("type", "players");
                       left.put("players", buildPlayersArray());
                       broadcast(left.toString(), null);
 
                       if (id.equals(hostId)) {
                           hostId = null;
                           if (fromLoopback) {
+                              inGame = false;
                               JSONObject fm = new JSONObject();
                               fm.put("type", "forceMenu");
                               broadcast(fm.toString(), null);
@@ -409,6 +449,50 @@ jobs:
                               p.put("type", "players");
                               p.put("players", buildPlayersArray());
                               broadcast(p.toString(), null);
+                          } else if ("ready".equals(type)) {
+                              from.ready = obj.optBoolean("ready", !from.ready);
+                              JSONObject p = new JSONObject();
+                              p.put("type", "players");
+                              p.put("players", buildPlayersArray());
+                              broadcast(p.toString(), null);
+                          } else if ("chat".equals(type)) {
+                              String text = obj.optString("text", "");
+                              if (!text.isEmpty()) {
+                                  text = text.substring(0, Math.min(80, text.length()));
+                                  JSONObject f = new JSONObject();
+                                  f.put("type", "chat");
+                                  f.put("from", from.id);
+                                  f.put("name", from.name);
+                                  f.put("text", text);
+                                  broadcast(f.toString(), null);
+                              }
+                          } else if ("lobby".equals(type)) {
+                              if (!from.id.equals(hostId)) return;
+                              if (obj.has("data")) {
+                                  JSONObject f = new JSONObject();
+                                  f.put("type", "lobby");
+                                  f.put("data", obj.get("data"));
+                                  broadcast(f.toString(), from.id);
+                              }
+                          } else if ("lobbyReq".equals(type)) {
+                              if (from.id.equals(hostId)) return;
+                              Client host = clients.get(hostId);
+                              if (host != null) {
+                                  JSONObject f = new JSONObject();
+                                  f.put("type", "lobbyReq");
+                                  send(host, f.toString());
+                              }
+                          } else if ("kick".equals(type)) {
+                              if (!from.id.equals(hostId)) return;
+                              JSONObject d = obj.optJSONObject("data");
+                              String targetId = d != null ? d.optString("id", "") : "";
+                              Client target = clients.get(targetId);
+                              if (target != null && !targetId.equals(hostId)) {
+                                  JSONObject kickMsg = new JSONObject();
+                                  kickMsg.put("type", "kicked");
+                                  send(target, kickMsg.toString());
+                                  target.close();
+                              }
                           } else if ("state".equals(type)) {
                               if (!obj.has("data")) return;
                               JSONObject f = new JSONObject();
@@ -434,15 +518,31 @@ jobs:
                               }
                           } else if ("startGame".equals(type)) {
                               if (!from.id.equals(hostId)) return;
+                              boolean allReady = true;
+                              for (Client c : clients.values()) {
+                                  if (!c.id.equals(hostId) && !c.ready) { allReady = false; break; }
+                              }
+                              if (!allReady) {
+                                  JSONObject err = new JSONObject();
+                                  err.put("type", "notice");
+                                  err.put("text", "还有房员未准备");
+                                  send(from, err.toString());
+                                  return;
+                              }
+                              inGame = true;
                               JSONObject f = new JSONObject();
                               f.put("type", "startGame");
                               f.put("mode", obj.optString("mode", "campaign"));
+                              f.put("map", obj.optString("map", "plague_front"));
+                              f.put("expanded", obj.optBoolean("expanded", true));
                               broadcast(f.toString(), from.id);
                           } else if ("leaveGame".equals(type)) {
                               if (!from.id.equals(hostId)) return;
+                              inGame = false;
+                              for (Client c : clients.values()) c.ready = false;
                               JSONObject f = new JSONObject();
                               f.put("type", "forceMenu");
-                              broadcast(f.toString(), from.id);
+                              broadcast(f.toString(), null);
                           }
                       } catch (Exception ignored) {}
                   }
@@ -455,6 +555,7 @@ jobs:
                               p.put("id", c.id);
                               p.put("name", c.name);
                               p.put("isHost", c.id.equals(hostId));
+                              p.put("ready", c.ready);
                               arr.put(p);
                           } catch (Exception ignored) {}
                       }
@@ -517,8 +618,8 @@ jobs:
 
                   static JSONArray findAllIps() {
                       List<String> vpn = new ArrayList<>();
-                      List<String> lan = new ArrayList<>();
                       List<String> other = new ArrayList<>();
+                      List<String> lan = new ArrayList<>();
                       try {
                           Enumeration<NetworkInterface> ifs = NetworkInterface.getNetworkInterfaces();
                           while (ifs != null && ifs.hasMoreElements()) {
@@ -559,6 +660,7 @@ jobs:
                       final OutputStream out;
                       volatile boolean alive = true;
                       volatile String name;
+                      volatile boolean ready = false;
                       final boolean isLocal;
                       final Object writeLock = new Object();
 
@@ -615,8 +717,8 @@ jobs:
       - name: Create Release
         uses: softprops/action-gh-release@v1
         with:
-          tag_name: v1.0
-          name: gb-lan-apk
+          tag_name: v2.0
+          name: gb-lan-apk v2.0 (10人房间大厅)
           files: app/build/outputs/apk/debug/app-debug.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
