@@ -23,6 +23,7 @@
   .menu-btn.advance{background:linear-gradient(180deg,#2f6c4f,#17402d);border-color:#63c08c;box-shadow:0 4px 0 #0c2418}
   .menu-btn.secondary{background:linear-gradient(180deg,#3f4a5c,#232934);border-color:#718198;box-shadow:0 4px 0 #12161c;font-size:clamp(12px,1.8vh,15px)}
   .menu-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #35100c}
+  .menu-btn[disabled]{opacity:.45;filter:grayscale(.4);pointer-events:none}
 
   #helpPanel{position:fixed;inset:0;z-index:1200;display:none;background:rgba(8,10,14,.92);color:#f2e8d5;align-items:center;justify-content:center;padding:18px}
   .help-box{width:min(640px,90vw);background:#1b2029;border:2px solid #b07a3c;border-radius:14px;padding:16px 20px;box-shadow:0 12px 30px rgba(0,0,0,.7);text-align:left;max-height:84vh;overflow:auto}
@@ -31,15 +32,40 @@
   .help-box .close-help{margin-top:10px;padding:8px 18px;border-radius:8px;border:none;background:#a32d24;color:#fff;font-weight:bold;float:right;cursor:pointer}
 
   #lanPanel{position:fixed;inset:0;z-index:1500;display:none;background:rgba(8,10,14,.93);color:#f2e8d5;align-items:center;justify-content:center;padding:16px}
-  .lan-box{width:min(580px,94vw);background:#1b2029;border:2px solid #6da8e8;border-radius:14px;padding:14px 16px;box-shadow:0 12px 30px rgba(0,0,0,.7)}
+  .lan-box{width:min(560px,94vw);background:#1b2029;border:2px solid #6da8e8;border-radius:14px;padding:14px 16px;box-shadow:0 12px 30px rgba(0,0,0,.7)}
   .lan-box h2{color:#8cc8ff;font-size:18px;margin-bottom:6px}
   .lan-box p{font-size:12px;color:#c9d4e3;margin-bottom:8px;line-height:1.5}
   .lan-box label{display:block;font-size:12px;margin-bottom:3px;color:#dce7f7}
   .lan-input{width:100%;padding:8px;border-radius:8px;border:1px solid #55657a;background:#11161d;color:#fff;font-size:14px;margin-bottom:7px;outline:none;user-select:text}
   #lanStatus{font-size:12px;color:#ffcf70;margin-bottom:6px;min-height:18px;line-height:1.45;word-break:break-all;user-select:text}
-  #lanPlayers{font-size:12px;color:#cfe3ff;line-height:1.6;margin-bottom:8px;min-height:18px}
-  #lanHostButtons{display:none;gap:8px;flex-wrap:wrap;margin-bottom:8px}
   .lan-row{display:flex;gap:8px;flex-wrap:wrap}
+
+  /* 房间大厅 */
+  #lobbyPanel{position:fixed;inset:0;z-index:1600;display:none;background:rgba(6,9,14,.95);color:#f2e8d5;align-items:center;justify-content:center;padding:10px}
+  .lobby-box{width:min(900px,97vw);height:min(450px,94vh);background:#141a22;border:2px solid #6da8e8;border-radius:14px;padding:10px 12px;display:flex;gap:10px;box-shadow:0 14px 40px rgba(0,0,0,.75)}
+  .lobby-left{flex:1.25;display:flex;flex-direction:column;min-width:0;gap:6px}
+  .lobby-right{flex:1;display:flex;flex-direction:column;min-width:0;background:#0d1218;border:1px solid #2b3644;border-radius:10px;padding:8px}
+  .lobby-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .lobby-title h2{color:#8cc8ff;font-size:17px}
+  .lobby-sub{font-size:11.5px;color:#ffcf70;line-height:1.4;word-break:break-all;user-select:text;background:#10161e;border:1px solid #293545;border-radius:8px;padding:5px 8px}
+  .lobby-settings{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .lobby-select{background:#10161e;color:#fff;border:1px solid #4b6078;border-radius:7px;padding:5px 7px;font-size:12px;outline:none}
+  .lobby-players{flex:1;overflow:auto;background:#10161e;border:1px solid #293545;border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:4px}
+  .lobby-player{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 7px;border-radius:6px;background:#18212c;font-size:12.5px}
+  .lobby-player.me{outline:1px solid #6da8e8}
+  .lobby-tag{font-size:10.5px;padding:2px 6px;border-radius:10px;background:#2c3b4d;color:#cfe3ff}
+  .lobby-tag.host{background:#5a2f14;color:#ffcf70}
+  .lobby-tag.ready{background:#1e5636;color:#9dffc4}
+  .lobby-tag.wait{background:#4a2424;color:#ffb3a6}
+  .lobby-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .lobby-actions .menu-btn{padding:7px 12px;font-size:13px;letter-spacing:1px}
+  .kick-btn{background:#7c1f19;border:1px solid #ff7a6a;color:#fff;border-radius:6px;font-size:11px;padding:3px 8px;cursor:pointer}
+  .chat-list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:4px;margin-bottom:6px}
+  .chat-msg{font-size:12px;line-height:1.4;word-break:break-word;background:#161e28;border-radius:6px;padding:4px 6px}
+  .chat-msg b{color:#8cc8ff}
+  .chat-row{display:flex;gap:6px}
+  .chat-input{flex:1;padding:6px 8px;border-radius:7px;border:1px solid #4b6078;background:#0b1016;color:#fff;font-size:12.5px;outline:none;user-select:text}
+  .chat-send{padding:6px 10px;border-radius:7px;border:1px solid #63c08c;background:#245c3f;color:#fff;font-size:12.5px;font-weight:bold;cursor:pointer}
 
   #gameOver{position:fixed;inset:0;z-index:1100;display:none;background:rgba(10,6,6,.88);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:16px}
   #gameOver h2{font-size:clamp(24px,5.4vh,38px);color:#ff5b4d;letter-spacing:4px;text-shadow:0 3px 0 #3c0b08}
@@ -117,7 +143,7 @@
 <div class="rotate-tip">
   <div class="icon">📱</div>
   <div style="font-size:16px;font-weight:bold;">请横屏游玩</div>
-  <div style="font-size:13px;opacity:.75;">战役推进 / 12波防守 / 局域网联机</div>
+  <div style="font-size:13px;opacity:.75;">战役推进 / 12波防守 / 10人联机大厅</div>
 </div>
 
 <div id="mainMenu">
@@ -126,7 +152,7 @@
   <div class="menu-btns">
     <button class="menu-btn advance" id="btnStartCampaign" type="button">战役推进 · 全流程约20分钟</button>
     <button class="menu-btn" id="btnStartDefense" type="button">要塞防守 · 12波尸潮</button>
-    <button class="menu-btn secondary" id="btnLanMenu" type="button">局域网联机</button>
+    <button class="menu-btn secondary" id="btnLanMenu" type="button">局域网联机（最多10人）</button>
     <button class="menu-btn secondary" id="btnQuality" type="button">画质：高</button>
     <button class="menu-btn secondary" id="btnHelp" type="button">玩法与操作说明</button>
     <button class="menu-btn secondary" id="btnMenuSound" type="button">音效：开</button>
@@ -135,34 +161,68 @@
 
 <div id="helpPanel">
   <div class="help-box">
-    <h2>玩法说明（G&B 双模式 + 局域网联机）</h2>
-    <p><b>战役推进：</b>从营地推进到教堂，突破 6 道路障、摧毁 7 个感染源、石桥守点、墓园、军营、教堂前守点，击败瘟疫主教 Boss。阵亡在阶段检查点复活。</p>
-    <p><b>要塞防守：</b>守住木路障撑过 12 波尸潮，第 6 波精英军官、第 12 波瘟疫尸王；后方火炮自动支援。</p>
+    <h2>玩法说明（G&B 双模式 + 10人联机大厅）</h2>
+    <p><b>联机大厅：</b>房主点「开房间（本机）」进入大厅，界面会列出本机虚拟局域网/像素联机IP；客机填该IP加入。房主可改模式/地图、看玩家列表、踢人、聊天；房员点准备，所有房员准备后房主才能开始。</p>
+    <p><b>地图：</b>已扩展到左右 ±49 米，支持最多 10 名玩家合作；可选瘟疫战线、要塞、扩大战场。</p>
     <p><b>武器：</b>军刀、滑膛枪、手枪、工兵锤（修/破路障、拆感染源、重击）。</p>
-    <p><b>友军民兵：</b>自动切军刀/火枪/工兵锤，帮拆路障、拆感染源、守点修障；近身会退步反击；倒地靠近救起。</p>
-    <p><b>联机：</b>房主点「局域网联机」→「开房间（本机）」，界面会列出本机 Wi-Fi/热点/像素联机虚拟IP，队友填对应地址加入（只填IP也会自动补 ws:// 和 :8080）。</p>
+    <p><b>友军民兵：</b>单人模式自动跟随、切枪/刀/锤、帮拆路障与感染源；多人房间（超过1人）自动改为真人替代。</p>
     <button class="close-help" id="btnCloseHelp" type="button">知道了</button>
   </div>
 </div>
 
 <div id="lanPanel">
   <div class="lan-box">
-    <h2>局域网联机</h2>
-    <p>房主点“开房间（本机）”，把下方显示的虚拟局域网/像素联机地址发给队友；客机填 IP 或完整 ws 地址后点“加入房间”。</p>
+    <h2>局域网联机入口</h2>
+    <p>房主点“开房间（本机）”；客机输入房主大厅里显示的 IP（如 10.8.0.86 或 ws://10.8.0.86:8080）后点“加入房间”。</p>
     <label>昵称</label>
     <input class="lan-input" id="lanName" type="text" value="民兵" maxlength="12">
-    <label>服务器地址（可只填 IP，例如 10.8.1.126）</label>
-    <input class="lan-input" id="lanAddr" type="text" value="ws://127.0.0.1:8080">
+    <label>客机填房主 IP 或完整 ws 地址</label>
+    <input class="lan-input" id="lanAddr" type="text" value="ws://10.8.0.86:8080">
     <div id="lanStatus">未连接</div>
-    <div id="lanPlayers"></div>
-    <div id="lanHostButtons">
-      <button class="menu-btn advance" id="lanStartCampaign" type="button" style="padding:7px 12px;font-size:13px;">开始合作战役</button>
-      <button class="menu-btn" id="lanStartDefense" type="button" style="padding:7px 12px;font-size:13px;">开始合作防守</button>
-    </div>
     <div class="lan-row">
       <button class="menu-btn advance" id="lanHostBtn" type="button" style="flex:1;padding:8px 10px;font-size:14px;">开房间（本机）</button>
       <button class="menu-btn" id="lanJoinBtn" type="button" style="flex:1;padding:8px 10px;font-size:14px;">加入房间</button>
       <button class="menu-btn secondary" id="lanCloseBtn" type="button" style="padding:8px 14px;font-size:14px;">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div id="lobbyPanel">
+  <div class="lobby-box">
+    <div class="lobby-left">
+      <div class="lobby-title">
+        <h2>房间大厅 <span id="lobbyCount">1/10</span></h2>
+        <span id="lobbyRole" class="lobby-tag host">房主</span>
+      </div>
+      <div class="lobby-sub" id="lobbyAddr">等待开房...</div>
+      <div class="lobby-settings">
+        <label style="font-size:12px;color:#dce7f7;">模式</label>
+        <select class="lobby-select" id="lobbyMode">
+          <option value="campaign">战役推进（约20分钟）</option>
+          <option value="defense">要塞防守（12波尸潮）</option>
+          <option value="horde">无尽尸潮（大战场生存）</option>
+        </select>
+        <label style="font-size:12px;color:#dce7f7;">地图</label>
+        <select class="lobby-select" id="lobbyMap">
+          <option value="plague_front">瘟疫战线（扩大版）</option>
+          <option value="fortress">要塞广场（扩大版）</option>
+          <option value="expanded">10人扩展大战场</option>
+        </select>
+      </div>
+      <div class="lobby-players" id="lobbyPlayers"></div>
+      <div class="lobby-actions">
+        <button class="menu-btn advance" id="lobbyReadyBtn" type="button" style="display:none;">准备</button>
+        <button class="menu-btn advance" id="lobbyStartBtn" type="button">开始游戏</button>
+        <button class="menu-btn secondary" id="lobbyLeaveBtn" type="button">退出房间</button>
+      </div>
+    </div>
+    <div class="lobby-right">
+      <div style="font-size:13px;font-weight:bold;color:#8cc8ff;margin-bottom:5px;">房间聊天</div>
+      <div class="chat-list" id="lobbyChatList"></div>
+      <div class="chat-row">
+        <input class="chat-input" id="lobbyChatInput" type="text" maxlength="60" placeholder="输入消息...">
+        <button class="chat-send" id="lobbyChatSend" type="button">发送</button>
+      </div>
     </div>
   </div>
 </div>
@@ -185,7 +245,7 @@
     <div class="hud-tag">击杀 <b id="hudKills">0</b></div>
     <div class="hud-tag">剩余感染 <b id="hudEnemies">0</b></div>
     <div class="barricade-tag">目标 <b id="hudObjective">100%</b></div>
-    <div class="ally-tag">民兵 <b id="hudAllies">3/3</b></div>
+    <div class="ally-tag">玩家/民兵 <b id="hudAllies">3/3</b></div>
   </div>
 
   <div class="wave-banner advance" id="waveBanner">战役推进</div>
@@ -347,16 +407,16 @@ function makeSkyTexture() {
   const t = new THREE.CanvasTexture(c); if (THREE.sRGBEncoding) t.encoding = THREE.sRGBEncoding; return t;
 }
 scene.background = makeSkyTexture();
-scene.fog = new THREE.Fog(0x343c46, 34, 108);
+scene.fog = new THREE.Fog(0x343c46, 44, 138);
 
-const camera = new THREE.PerspectiveCamera(68, 1, .04, 260);
+const camera = new THREE.PerspectiveCamera(68, 1, .04, 320);
 camera.rotation.order = 'YXZ'; scene.add(camera);
 
 scene.add(new THREE.HemisphereLight(0xaac2dc, 0x33261d, .58));
 const sun = new THREE.DirectionalLight(0xffd6a2, 1.0);
 sun.position.set(20, 28, 18); sun.castShadow = true;
-sun.shadow.camera.near = 2; sun.shadow.camera.far = 95;
-sun.shadow.camera.left = -26; sun.shadow.camera.right = 26; sun.shadow.camera.top = 26; sun.shadow.camera.bottom = -26;
+sun.shadow.camera.near = 2; sun.shadow.camera.far = 105;
+sun.shadow.camera.left = -34; sun.shadow.camera.right = 34; sun.shadow.camera.top = 34; sun.shadow.camera.bottom = -34;
 sun.shadow.bias = -.0008; scene.add(sun, sun.target);
 const rim = new THREE.DirectionalLight(0x7da2d6, .32); rim.position.set(-18, 12, -16); scene.add(rim);
 
@@ -376,7 +436,7 @@ function makeGroundTexture() {
   for (let i = 0; i < 18; i++) { g.fillStyle = 'rgba(88,16,12,.16)'; g.beginPath(); g.ellipse(Math.random() * 512, Math.random() * 512, 10 + Math.random() * 20, 5 + Math.random() * 9, Math.random() * 3, 0, Math.PI * 2); g.fill(); }
   g.strokeStyle = 'rgba(32,28,24,.48)'; g.lineWidth = 3;
   for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 128, 0); g.lineTo(i * 128, 512); g.stroke(); g.beginPath(); g.moveTo(0, i * 128); g.lineTo(512, i * 128); g.stroke(); }
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(26, 26);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(44, 44);
   if (THREE.sRGBEncoding) t.encoding = THREE.sRGBEncoding; return t;
 }
 function makeWoodTexture(base) {
@@ -449,16 +509,16 @@ function coneGeo(r, h, s = 8) { const k = 'k' + r + '_' + h + '_' + s; return ge
 function setShadow(o) { o.traverse(c => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } }); }
 function addShadowDisc(parent, r = .44) { const d = new THREE.Mesh(new THREE.CircleGeometry(r, 12), MAT.shadowDisc); d.rotation.x = -Math.PI / 2; d.position.y = .025; parent.add(d); }
 
-/* ============ 3. 地图 ============ */
-const worldBound = { xMin: -20.8, xMax: 20.8, zMinCampaign: -166, zMax: 14.2 };
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), MAT.ground);
+/* ============ 3. 扩大地图（±49m 支持10人） ============ */
+const worldBound = { xMin: -46.5, xMax: 46.5, zMinCampaign: -166, zMax: 14.2 };
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), MAT.ground);
 ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0, -78); ground.receiveShadow = true; scene.add(ground);
 
 function addWallSeg(x, z, w, h, d, rot = 0, crenels = false) {
   const g = new THREE.Group();
   const m = new THREE.Mesh(boxGeo(w, h, d), MAT.stone); m.position.y = h / 2; g.add(m);
   if (crenels) {
-    const cnt = Math.max(3, Math.floor(w / 1.5)), step = w / cnt;
+    const cnt = Math.max(3, Math.floor(w / 1.6)), step = w / cnt;
     for (let i = 0; i < cnt; i += 2) {
       const c = new THREE.Mesh(boxGeo(step * .55, .55, d * .9), MAT.stone);
       c.position.set(-w / 2 + (i + .5) * step, h + .27, 0); g.add(c);
@@ -466,21 +526,39 @@ function addWallSeg(x, z, w, h, d, rot = 0, crenels = false) {
   }
   g.position.set(x, 0, z); g.rotation.y = rot; setShadow(g); scene.add(g);
 }
-for (let z = 12; z >= -166; z -= 18) { addWallSeg(-23, z, 1.5, 4.8, 18, 0, true); addWallSeg(23, z, 1.5, 4.8, 18, 0, true); }
-addWallSeg(0, 16.5, 44, 5.4, 1.8, 0, true);
+// 左右扩到 ±49
+for (let z = 12; z >= -166; z -= 18) {
+  addWallSeg(-49, z, 1.5, 5.2, 18, 0, true);
+  addWallSeg(49, z, 1.5, 5.2, 18, 0, true);
+}
+addWallSeg(0, 16.5, 98, 5.6, 1.8, 0, true);
 
-for (let z = 14; z >= -168; z -= 3.8) { const slab = new THREE.Mesh(boxGeo(4.6, .06, 3.4), MAT.stone); slab.position.set(0, .03, z); slab.receiveShadow = true; scene.add(slab); }
+for (let z = 14; z >= -168; z -= 3.8) {
+  const slab = new THREE.Mesh(boxGeo(5.2, .06, 3.4), MAT.stone); slab.position.set(0, .03, z); slab.receiveShadow = true; scene.add(slab);
+  // 两侧辅助石板
+  if (z < 2 && z > -150) {
+    [-26, 26].forEach(sx => {
+      const sideSlab = new THREE.Mesh(boxGeo(3.4, .05, 3.4), MAT.stone);
+      sideSlab.position.set(sx, .025, z); sideSlab.receiveShadow = true; scene.add(sideSlab);
+    });
+  }
+}
 
 function addGroundPatch(x, z, w, d, color, opacity = .35, rot = 0) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false }));
   m.rotation.x = -Math.PI / 2; m.rotation.z = rot; m.position.set(x, .02, z); scene.add(m);
 }
-addGroundPatch(0, 2, 38, 26, 0x4e5a3e, .16); addGroundPatch(0, -24, 36, 30, 0x4a3a2c, .28);
-addGroundPatch(-14, -28, 10, 16, 0x3d2f23, .25); addGroundPatch(14, -24, 10, 18, 0x3d2f23, .25);
-addGroundPatch(0, -56, 30, 20, 0x26323c, .18); addGroundPatch(0, -88, 36, 36, 0x35402e, .2);
-addGroundPatch(0, -122, 36, 32, 0x3c3328, .22); addGroundPatch(0, -154, 38, 32, 0x413b38, .26);
+addGroundPatch(0, 2, 94, 28, 0x4e5a3e, .16);
+addGroundPatch(0, -24, 92, 34, 0x4a3a2c, .24);
+addGroundPatch(0, -56, 90, 22, 0x26323c, .14);
+addGroundPatch(0, -88, 92, 38, 0x35402e, .18);
+addGroundPatch(0, -122, 92, 34, 0x3c3328, .20);
+addGroundPatch(0, -154, 92, 34, 0x413b38, .22);
 
-for (const sx of [-9, 9]) { const water = new THREE.Mesh(new THREE.PlaneGeometry(10, 20), MAT.water); water.rotation.x = -Math.PI / 2; water.position.set(sx, .015, -56); scene.add(water); }
+for (const sx of [-9, 9, -27, 27]) {
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(10, 20), MAT.water);
+  water.rotation.x = -Math.PI / 2; water.position.set(sx, .015, -56); scene.add(water);
+}
 
 const braziers = [];
 function addBrazier(x, z) {
@@ -492,7 +570,10 @@ function addBrazier(x, z) {
   const core = new THREE.Mesh(coneGeo(.1, .34, 6), MAT.fireCore); core.position.y = 1.5;
   g.add(base, stand, bowl, flame, core); g.position.set(x, 0, z); setShadow(g); scene.add(g); braziers.push({ flame, core });
 }
-[[-6, 10], [6, 10], [-8, -10], [8, -10], [-7, -42], [7, -42], [-11, -60], [11, -60], [-10, -74], [10, -74], [-12, -104], [12, -104], [-9, -140], [9, -140], [-5, -152], [5, -152]].forEach(([x, z]) => addBrazier(x, z));
+[[-6, 10], [6, 10], [-24, 8], [24, 8], [-8, -10], [8, -10], [-26, -18], [26, -18],
+ [-7, -42], [7, -42], [-24, -40], [24, -40], [-11, -60], [11, -60], [-28, -62], [28, -62],
+ [-10, -74], [10, -74], [-26, -82], [26, -82], [-12, -104], [12, -104], [-28, -108], [28, -108],
+ [-9, -140], [9, -140], [-24, -136], [24, -136], [-5, -152], [5, -152]].forEach(([x, z]) => addBrazier(x, z));
 
 const flags = [];
 function addFlag(x, z, poleH = 5.2) {
@@ -504,8 +585,10 @@ function addFlag(x, z, poleH = 5.2) {
   g.add(pole, finial, fm); g.position.set(x, 0, z); setShadow(g); scene.add(g);
   flags.push({ mesh: fm, base: fg.attributes.position.array.slice(), phase: Math.random() * 6 });
 }
-addFlag(-7, 13, 5.4); addFlag(7, 13, 5.4); addFlag(-12, -22, 4.8); addFlag(12, -30, 4.8);
-addFlag(-14, -90, 4.8); addFlag(14, -110, 4.8); addFlag(-12, -142, 5); addFlag(12, -142, 5);
+addFlag(-7, 13, 5.4); addFlag(7, 13, 5.4); addFlag(-30, 12, 5); addFlag(30, 12, 5);
+addFlag(-12, -22, 4.8); addFlag(12, -30, 4.8); addFlag(-32, -28, 4.6); addFlag(32, -34, 4.6);
+addFlag(-14, -90, 4.8); addFlag(14, -110, 4.8); addFlag(-32, -92, 4.6); addFlag(32, -98, 4.6);
+addFlag(-12, -142, 5); addFlag(12, -142, 5); addFlag(-30, -145, 4.8); addFlag(30, -145, 4.8);
 
 function addTent(x, z, rot = 0) {
   const g = new THREE.Group();
@@ -517,8 +600,9 @@ function addTent(x, z, rot = 0) {
   g.add(p1, p2, rl, rr, back); g.position.set(x, 0, z); g.rotation.y = rot; setShadow(g); scene.add(g);
 }
 addTent(-10, 8, .25); addTent(10, 8, -.25); addTent(-11, 2, .1); addTent(11, 2, -.1);
+addTent(-30, 5, .2); addTent(30, 5, -.2); addTent(-33, -2, .1); addTent(33, -2, -.1);
 addTent(-15, -112, .2); addTent(-15, -120, .15); addTent(15, -112, -.2); addTent(15, -120, -.15);
-addTent(-15, -128, .18); addTent(15, -128, -.18);
+addTent(-34, -115, .2); addTent(34, -115, -.2); addTent(-15, -128, .18); addTent(15, -128, -.18);
 
 function addHouse(x, z, w = 7, d = 6, h = 3.6, rot = 0) {
   const g = new THREE.Group();
@@ -531,7 +615,9 @@ function addHouse(x, z, w = 7, d = 6, h = 3.6, rot = 0) {
   g.position.set(x, 0, z); g.rotation.y = rot; setShadow(g); scene.add(g);
 }
 addHouse(-13, -19, 7, 6, 3.6, .12); addHouse(13, -24, 7, 6, 3.8, -.15);
+addHouse(-30, -22, 7, 6, 3.6, .15); addHouse(30, -22, 7, 6, 3.8, -.12);
 addHouse(-14, -33, 8, 6, 3.5, .05); addHouse(14, -35, 8, 6, 3.7, -.1);
+addHouse(-32, -36, 8, 6, 3.5, .08); addHouse(32, -36, 8, 6, 3.6, -.08);
 
 function addBridgeRail(side) {
   const g = new THREE.Group();
@@ -540,7 +626,7 @@ function addBridgeRail(side) {
   g.position.x = side * 5.4; setShadow(g); scene.add(g);
 }
 addBridgeRail(-1); addBridgeRail(1);
-for (const sx of [-6.4, 6.4]) {
+for (const sx of [-6.4, 6.4, -18, 18, -28, 28]) {
   const g = new THREE.Group();
   const base = new THREE.Mesh(boxGeo(1.4, 1.1, 1.4), MAT.stone); base.position.y = .55;
   const body = new THREE.Mesh(boxGeo(.8, 1.8, .6), MAT.stone); body.position.y = 2;
@@ -555,7 +641,13 @@ function addGrave(x, z, rot = 0, scale = 1) {
   const dirt = new THREE.Mesh(boxGeo(.88, .12, 1.35), MAT.darkWood); dirt.position.set(0, .06, .8);
   g.add(stone, top, dirt); g.position.set(x, 0, z); g.rotation.y = rot; g.scale.setScalar(scale); setShadow(g); scene.add(g);
 }
-for (let ix = -15; ix <= 15; ix += 3.2) { for (let iz = -76; iz >= -100; iz -= 4.2) { if (Math.abs(ix) < 3.5 || Math.random() < .2) continue; addGrave(ix + (Math.random() - .5), iz + (Math.random() - .5), (Math.random() - .5) * .4, .85 + Math.random() * .25); } }
+for (let ix = -38; ix <= 38; ix += 4.2) {
+  if (Math.abs(ix) < 3.5) continue;
+  for (let iz = -76; iz >= -100; iz -= 4.8) {
+    if (Math.random() < .3) continue;
+    addGrave(ix + (Math.random() - .5), iz + (Math.random() - .5), (Math.random() - .5) * .4, .85 + Math.random() * .25);
+  }
+}
 
 function addMausoleum(x, z, rot = 0) {
   const g = new THREE.Group();
@@ -566,14 +658,16 @@ function addMausoleum(x, z, rot = 0) {
   g.add(base, roof, ped, door); g.position.set(x, 0, z); g.rotation.y = rot; setShadow(g); scene.add(g);
 }
 addMausoleum(-15, -88, .12); addMausoleum(15, -92, -.15);
+addMausoleum(-32, -88, .1); addMausoleum(32, -92, -.1);
 
 function addIronFence(x, z, w, rot = 0) {
-  const g = new THREE.Group(); const count = Math.floor(w / 1.2), step = w / count;
+  const g = new THREE.Group(); const count = Math.floor(w / 1.3), step = w / count;
   for (let i = 0; i <= count; i++) { const bar = new THREE.Mesh(boxGeo(.08, 2, .08), MAT.darkSteel); bar.position.set(-w / 2 + i * step, 1, 0); g.add(bar); const tip = new THREE.Mesh(coneGeo(.07, .24, 4), MAT.steel); tip.position.set(-w / 2 + i * step, 2.14, 0); g.add(tip); }
   const top = new THREE.Mesh(boxGeo(w, .09, .1), MAT.darkSteel); top.position.y = 1.85; const mid = top.clone(); mid.position.y = .9;
   g.add(top, mid); g.position.set(x, 0, z); g.rotation.y = rot; setShadow(g); scene.add(g);
 }
 addIronFence(-15, -70, 16, 0); addIronFence(15, -70, 16, 0);
+addIronFence(-36, -70, 14, 0); addIronFence(36, -70, 14, 0);
 
 function addWatchTower(x, z) {
   const g = new THREE.Group();
@@ -587,25 +681,24 @@ function addWatchTower(x, z) {
   g.add(plat, rail1, rail2, rail3, rail4, roof); g.position.set(x, 0, z); setShadow(g); scene.add(g);
 }
 addWatchTower(-17, -114); addWatchTower(17, -124);
+addWatchTower(-36, -114); addWatchTower(36, -124);
 
 function addCathedral(x, z) {
   const g = new THREE.Group();
-  const facade = new THREE.Mesh(boxGeo(26, 13, 2.4), MAT.stone); facade.position.y = 6.5;
-  const step1 = new THREE.Mesh(boxGeo(30, .6, 6), MAT.stone); step1.position.set(0, .3, 3);
-  const step2 = new THREE.Mesh(boxGeo(32, .4, 8), MAT.stone); step2.position.set(0, .2, 5);
+  const facade = new THREE.Mesh(boxGeo(34, 14, 2.4), MAT.stone); facade.position.y = 7;
+  const step1 = new THREE.Mesh(boxGeo(38, .6, 6), MAT.stone); step1.position.set(0, .3, 3);
+  const step2 = new THREE.Mesh(boxGeo(40, .4, 8), MAT.stone); step2.position.set(0, .2, 5);
   const door = new THREE.Mesh(boxGeo(4.6, 6.4, .3), MAT.darkWood); door.position.set(0, 3.2, 1.32);
   const doorArch = new THREE.Mesh(cylGeo(2.4, 2.4, .3, 14), MAT.darkWood); doorArch.rotation.x = Math.PI / 2; doorArch.position.set(0, 6.4, 1.32);
-  const rose = new THREE.Mesh(cylGeo(1.9, 1.9, .25, 16), MAT.black); rose.rotation.x = Math.PI / 2; rose.position.set(0, 9.4, 1.3);
-  const roseRing = new THREE.Mesh(new THREE.TorusGeometry(1.95, .16, 8, 20), MAT.brass); roseRing.position.set(0, 9.4, 1.45);
+  const rose = new THREE.Mesh(cylGeo(1.9, 1.9, .25, 16), MAT.black); rose.rotation.x = Math.PI / 2; rose.position.set(0, 9.8, 1.3);
+  const roseRing = new THREE.Mesh(new THREE.TorusGeometry(1.95, .16, 8, 20), MAT.brass); roseRing.position.set(0, 9.8, 1.45);
   g.add(facade, step1, step2, door, doorArch, rose, roseRing);
-  for (const sx of [-9.5, 9.5]) {
+  for (const sx of [-13, 13]) {
     const tower = new THREE.Mesh(boxGeo(5.2, 18, 5.2), MAT.stone); tower.position.set(sx, 9, 0);
     const belfry = new THREE.Mesh(boxGeo(5.8, 2.4, 5.8), MAT.stone); belfry.position.set(sx, 18.6, 0);
     const roof = new THREE.Mesh(coneGeo(3.9, 6, 4), MAT.roof); roof.position.set(sx, 22.8, 0); roof.rotation.y = Math.PI / 4;
     g.add(tower, belfry, roof);
   }
-  const wingL = new THREE.Mesh(boxGeo(9, 7, 6), MAT.stone); wingL.position.set(-15, 3.5, 0);
-  const wingR = wingL.clone(); wingR.position.x = 15; g.add(wingL, wingR);
   g.position.set(x, 0, z); setShadow(g); scene.add(g);
 }
 addCathedral(0, -171);
@@ -618,14 +711,22 @@ function addWagon(x, z, rot = 0) {
   const cargo = new THREE.Mesh(boxGeo(1.6, .9, 1.6), MAT.tent); cargo.position.set(0, 1.95, 0);
   g.add(body, cargo); g.position.set(x, 0, z); g.rotation.y = rot; setShadow(g); scene.add(g);
 }
-addWagon(-8, 4, .2); addWagon(9, -8, -.4); addWagon(-11, -110, .3); addWagon(12, -132, -.2);
+addWagon(-8, 4, .2); addWagon(9, -8, -.4); addWagon(-30, 2, .2); addWagon(30, -6, -.3);
+addWagon(-11, -110, .3); addWagon(12, -132, -.2); addWagon(-32, -130, .25); addWagon(32, -138, -.25);
 
 function addCrate(x, z, size = 1.1, rot = .2) {
   const g = new THREE.Group(); const body = new THREE.Mesh(boxGeo(size, size, size), MAT.wood); body.position.y = size / 2; g.add(body);
   const t = .08; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => { const p = new THREE.Mesh(boxGeo(t, size, t), MAT.darkWood); p.position.set(sx * size / 2, size / 2, sz * size / 2); g.add(p); });
   g.position.set(x, 0, z); g.rotation.y = rot; setShadow(g); scene.add(g);
 }
-[[-9, 5, 1.15, .3], [9.5, 4.5, 1.2, -.25], [-13, -14, 1.1, .5], [13.5, -16, 1.15, -.4], [-15, -32, 1.1, .2], [15, -34, 1.15, .35], [-12, -84, 1.1, .3], [12, -90, 1.15, -.2], [-15, -116, 1.2, .3], [15, -122, 1.1, -.2], [-8, -146, 1.1, .2], [8, -148, 1.15, -.3]].forEach(([x, z, s, r]) => addCrate(x, z, s, r));
+[
+ [-9, 5, 1.15, .3], [9.5, 4.5, 1.2, -.25], [-27, 4, 1.2, .4], [27, 3.5, 1.2, -.3],
+ [-13, -14, 1.1, .5], [13.5, -16, 1.15, -.4], [-27, -15, 1.25, .2], [28, -16, 1.25, -.25],
+ [-15, -32, 1.1, .2], [15, -34, 1.15, .35], [-33, -31, 1.2, .3], [33, -32, 1.2, -.3],
+ [-12, -84, 1.1, .3], [12, -90, 1.15, -.2], [-28, -85, 1.2, .2], [28, -88, 1.2, -.2],
+ [-15, -116, 1.2, .3], [15, -122, 1.1, -.2], [-33, -118, 1.2, .3], [33, -120, 1.2, -.3],
+ [-8, -146, 1.1, .2], [8, -148, 1.15, -.3], [-27, -146, 1.2, .2], [27, -146, 1.2, -.2]
+].forEach(([x, z, s, r]) => addCrate(x, z, s, r));
 
 function addBarrel(x, z) {
   const g = new THREE.Group();
@@ -637,7 +738,12 @@ function addBarrel(x, z) {
   [.22, .5, .78].forEach(y => { const h = new THREE.Mesh(hg, MAT.darkSteel); h.rotation.x = Math.PI / 2; h.position.y = y; g.add(h); });
   g.position.set(x, 0, z); setShadow(g); scene.add(g);
 }
-[[-4, 8], [-5, 8.6], [4, 8.4], [-16, -20], [-17, -21], [15, -30], [16, -31], [-13, -100], [13, -101], [-14, -118], [-15, -119], [14, -126], [15, -127], [-6, -146], [6, -147]].forEach(([x, z]) => addBarrel(x, z));
+[
+ [-4, 8], [-5, 8.6], [4, 8.4], [-24, 7], [-25, 7.6], [24, 7], [25, 7.6],
+ [-16, -20], [-17, -21], [15, -30], [16, -31], [-30, -26], [30, -28],
+ [-13, -100], [13, -101], [-14, -118], [-15, -119], [14, -126], [15, -127], [-30, -112], [30, -114],
+ [-6, -146], [6, -147], [-24, -142], [24, -143]
+].forEach(([x, z]) => addBarrel(x, z));
 
 function addBarricadeDeco(x, z, rot = 0) {
   const g = new THREE.Group();
@@ -649,7 +755,12 @@ function addBarricadeDeco(x, z, rot = 0) {
   });
   g.position.set(x, 0, z); g.rotation.y = rot; setShadow(g); scene.add(g);
 }
-[[-17, -18, .3], [17, -22, -.3], [-16, -94, .2], [16, -96, -.2], [-17, -118, .3], [17, -128, -.2], [-12, -144, .2], [12, -145, -.2]].forEach(([x, z, r]) => addBarricadeDeco(x, z, r));
+[
+ [-17, -18, .3], [17, -22, -.3], [-34, -19, .3], [34, -22, -.3],
+ [-16, -94, .2], [16, -96, -.2], [-34, -96, .2], [34, -96, -.2],
+ [-17, -118, .3], [17, -128, -.2], [-34, -120, .3], [34, -128, -.2],
+ [-12, -144, .2], [12, -145, -.2], [-27, -143, .2], [27, -145, -.2]
+].forEach(([x, z, r]) => addBarricadeDeco(x, z, r));
 
 function addDeadTree(x, z) {
   const g = new THREE.Group();
@@ -659,7 +770,11 @@ function addDeadTree(x, z) {
   });
   g.position.set(x, 0, z); setShadow(g); scene.add(g);
 }
-[[-18, -8], [18, -14], [-18, -40], [18, -44], [-18, -66], [18, -68], [-18, -102], [18, -106], [-18, -136], [18, -142], [-18, -160], [18, -162]].forEach(([x, z]) => addDeadTree(x, z));
+[
+ [-18, -8], [18, -14], [-36, -10], [36, -14], [-18, -40], [18, -44], [-38, -40], [38, -44],
+ [-18, -66], [18, -68], [-36, -66], [36, -68], [-18, -102], [18, -106], [-38, -102], [38, -106],
+ [-18, -136], [18, -142], [-36, -136], [36, -142], [-18, -160], [18, -162], [-36, -160], [36, -162]
+].forEach(([x, z]) => addDeadTree(x, z));
 
 /* ============ 4. 路障/感染源/补给/火炮/标记 ============ */
 const barricades = [];
@@ -678,14 +793,14 @@ function createBarricade(x, z, width, hpMax, modeTag) {
   barricades.push(b); return b;
 }
 const campBars = [
-  createBarricade(0, -6, 20, 170, 'b0'),
-  createBarricade(0, -36, 22, 210, 'b1'),
-  createBarricade(0, -56, 14, 250, 'b2'),
-  createBarricade(0, -104, 20, 260, 'b3'),
-  createBarricade(0, -137, 22, 300, 'b4'),
-  createBarricade(0, -151, 14, 320, 'b5')
+  createBarricade(0, -6, 36, 320, 'b0'),
+  createBarricade(0, -36, 38, 360, 'b1'),
+  createBarricade(0, -56, 22, 400, 'b2'),
+  createBarricade(0, -104, 36, 440, 'b3'),
+  createBarricade(0, -137, 38, 480, 'b4'),
+  createBarricade(0, -151, 22, 520, 'b5')
 ];
-const defenseBarricade = createBarricade(0, -6.5, 26, 280, 'def');
+const defenseBarricade = createBarricade(0, -6.5, 44, 520, 'def');
 defenseBarricade.group.visible = false;
 
 const nests = [];
@@ -700,10 +815,13 @@ function createNest(x, z, hp = 240, tag = 'n') {
   const n = { id: nests.length, group: g, x, z, hp, maxHp: hp, active: true, tag, glow, core, ring };
   nests.push(n); return n;
 }
-const nestVillage0 = createNest(-8, -22, 240, 'v0'), nestVillage1 = createNest(8, -28, 240, 'v1');
-const nestGrave0 = createNest(-8, -84, 280, 'g0'), nestGrave1 = createNest(8, -96, 280, 'g1');
-const nestCamp0 = createNest(-9, -116, 300, 'c0'), nestCamp1 = createNest(9, -126, 300, 'c1');
-const nestFinal = createNest(0, -158, 380, 'final');
+const nestVillage0 = createNest(-8, -22, 260, 'v0'), nestVillage1 = createNest(8, -28, 260, 'v1');
+const nestSideV0 = createNest(-30, -24, 280, 'vs0'), nestSideV1 = createNest(30, -26, 280, 'vs1');
+const nestGrave0 = createNest(-8, -84, 300, 'g0'), nestGrave1 = createNest(8, -96, 300, 'g1');
+const nestSideG0 = createNest(-30, -90, 320, 'gs0'), nestSideG1 = createNest(30, -92, 320, 'gs1');
+const nestCamp0 = createNest(-9, -116, 320, 'c0'), nestCamp1 = createNest(9, -126, 320, 'c1');
+const nestSideC0 = createNest(-30, -120, 340, 'cs0'), nestSideC1 = createNest(30, -122, 340, 'cs1');
+const nestFinal = createNest(0, -158, 420, 'final');
 
 const supplyPoints = [];
 function addSupply(x, z) {
@@ -716,7 +834,11 @@ function addSupply(x, z) {
   g.add(box, lid, b1, b2, ring); g.position.set(x, 0, z); setShadow(g); scene.add(g);
   supplyPoints.push({ x, z, radius: 2.5 });
 }
-addSupply(0, 10); addSupply(0, -40); addSupply(0, -106); addSupply(-7, -144); addSupply(7, -144); addSupply(0, -70);
+addSupply(0, 10); addSupply(-24, 9); addSupply(24, 9);
+addSupply(0, -40); addSupply(-26, -40); addSupply(26, -40);
+addSupply(0, -70); addSupply(-26, -70); addSupply(26, -70);
+addSupply(0, -106); addSupply(-27, -106); addSupply(27, -106);
+addSupply(-7, -144); addSupply(7, -144); addSupply(-24, -144); addSupply(24, -144);
 
 const cannons = [];
 function createCannon(x, z, rot = 0) {
@@ -735,8 +857,10 @@ function createCannon(x, z, rot = 0) {
   g.position.set(x, 0, z); g.rotation.y = rot; setShadow(g); scene.add(g);
   cannons.push({ group: g, x, z, muzzlePoint, cooldown: 2.5 + Math.random() * 2 });
 }
-createCannon(-13.5, 3.5, 0); createCannon(13.5, 3.5, 0);
+createCannon(-16, 3.5, 0); createCannon(16, 3.5, 0);
+createCannon(-30, 3.5, 0); createCannon(30, 3.5, 0);
 createCannon(-17, -110, 0); createCannon(17, -124, 0);
+createCannon(-33, -110, 0); createCannon(33, -124, 0);
 
 const objectiveMarker = new THREE.Group();
 {
@@ -895,7 +1019,7 @@ function spawnEnemyImpl(kind, x, z) {
   else if (kind === 'sapper') { hp = 135; speed = 1.25; dmg = 15; }
   else if (kind === 'elite') { hp = 420; speed = 1.45; dmg = 20; }
   else if (kind === 'boss') { hp = 2400; speed = 1.25; dmg = 26; isBoss = true; }
-  x = Math.max(-20, Math.min(20, x)); z = Math.max(-166, Math.min(12, z));
+  x = Math.max(-44, Math.min(44, x)); z = Math.max(-166, Math.min(12, z));
   const m = createZombieMesh(kind); m.group.position.set(x, 0, z); scene.add(m.group);
   const e = {
     kind, group: m.group, parts: m, x, z, hp, maxHp: hp, speed, dmg, isBoss, isRanged: kind === 'igniter',
@@ -913,7 +1037,7 @@ function spawnEnemy(kind, x, z) {
 }
 function removeEnemyAt(i) { const e = enemies[i]; if (!e) return; scene.remove(e.group); enemies.splice(i, 1); }
 
-/* ============ 7. 智能友军民兵 ============ */
+/* ============ 7. 智能友军民兵（单人用；多人房间关闭） ============ */
 const allies = [];
 function buildAllyMusket() {
   const g = new THREE.Group();
@@ -1068,7 +1192,7 @@ function repositionAlliesToCheckpoint() {
 /* ============ 8. 投射物、粒子、燃烧区、掉落 ============ */
 const projectiles = [], particles = [], fireZones = [], pickups = []; let particleCount = 0;
 function spawnParticles(x, y, z, color, count = 6, speed = 3.5) {
-  const cap = qualityLevel === 'low' ? 40 : 85; if (particleCount > cap) count = Math.min(count, 2);
+  const cap = qualityLevel === 'low' ? 45 : 95; if (particleCount > cap) count = Math.min(count, 2);
   const geo = boxGeo(.07, .07, .07);
   for (let i = 0; i < count; i++) {
     const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color })); m.position.set(x, y, z); scene.add(m);
@@ -1077,7 +1201,7 @@ function spawnParticles(x, y, z, color, count = 6, speed = 3.5) {
   }
 }
 function spawnSmoke(x, y, z, count = 4) {
-  const cap = qualityLevel === 'low' ? 40 : 85; if (particleCount > cap) count = Math.min(count, 1);
+  const cap = qualityLevel === 'low' ? 45 : 95; if (particleCount > cap) count = Math.min(count, 1);
   const geo = sphGeo(.11, 6, 5);
   for (let i = 0; i < count; i++) {
     const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xeaeaea, transparent: true, opacity: .55 })); m.position.set(x, y, z); scene.add(m);
@@ -1120,17 +1244,19 @@ function spawnPickup(x, z, type) {
 
 /* ============ 9. 阶段与状态 ============ */
 const stages = [
-  { name: '突破前哨路障', desc: '摧毁营地外的木路障', type: 'targets', targets: () => [campBars[0]], checkpoint: { x: 0, z: 10 }, spawnRate: 2.2, maxE: 8 },
-  { name: '清理破败村庄', desc: '摧毁村庄 2 个感染源并突破村口路障', type: 'targets', targets: () => [nestVillage0, nestVillage1, campBars[1]], checkpoint: { x: 0, z: -10 }, spawnRate: 2.0, maxE: 10 },
-  { name: '死守石桥', desc: '在桥头坚守 55 秒，掩护工兵破障', type: 'hold', holdTime: 55, holdPos: { x: 0, z: -43 }, nextTarget: campBars[2], checkpoint: { x: 0, z: -41 }, spawnRate: 1.45, maxE: 13 },
-  { name: '肃清墓园', desc: '摧毁墓园感染源并突破出口路障', type: 'targets', targets: () => [nestGrave0, nestGrave1, campBars[3]], checkpoint: { x: 0, z: -71 }, spawnRate: 1.9, maxE: 11 },
-  { name: '攻破军营', desc: '摧毁军营感染源并突破大门', type: 'targets', targets: () => [nestCamp0, nestCamp1, campBars[4]], checkpoint: { x: 0, z: -108 }, spawnRate: 1.8, maxE: 12 },
-  { name: '教堂前守点', desc: '坚守 50 秒，随后摧毁最终感染源', type: 'holdThenDestroy', holdTime: 50, holdPos: { x: 0, z: -144 }, target: nestFinal, checkpoint: { x: 0, z: -142 }, spawnRate: 1.45, maxE: 13 },
-  { name: '击败瘟疫主教', desc: '击杀最终 Boss 瘟疫主教', type: 'boss', bossPos: { x: 0, z: -163 }, checkpoint: { x: 0, z: -148 }, spawnRate: 2.0, maxE: 10 }
+  { name: '突破前哨路障', desc: '摧毁营地外的木路障', type: 'targets', targets: () => [campBars[0]], checkpoint: { x: 0, z: 10 }, spawnRate: 2.2, maxE: 10 },
+  { name: '清理破败村庄', desc: '摧毁村庄感染源并突破村口路障', type: 'targets', targets: () => [nestVillage0, nestVillage1, nestSideV0, nestSideV1, campBars[1]], checkpoint: { x: 0, z: -10 }, spawnRate: 2.0, maxE: 12 },
+  { name: '死守石桥', desc: '在桥头坚守 55 秒，掩护工兵破障', type: 'hold', holdTime: 55, holdPos: { x: 0, z: -43 }, nextTarget: campBars[2], checkpoint: { x: 0, z: -41 }, spawnRate: 1.5, maxE: 15 },
+  { name: '肃清墓园', desc: '摧毁墓园感染源并突破出口路障', type: 'targets', targets: () => [nestGrave0, nestGrave1, nestSideG0, nestSideG1, campBars[3]], checkpoint: { x: 0, z: -71 }, spawnRate: 1.9, maxE: 13 },
+  { name: '攻破军营', desc: '摧毁军营感染源并突破大门', type: 'targets', targets: () => [nestCamp0, nestCamp1, nestSideC0, nestSideC1, campBars[4]], checkpoint: { x: 0, z: -108 }, spawnRate: 1.8, maxE: 14 },
+  { name: '教堂前守点', desc: '坚守 50 秒，随后摧毁最终感染源', type: 'holdThenDestroy', holdTime: 50, holdPos: { x: 0, z: -144 }, target: nestFinal, checkpoint: { x: 0, z: -142 }, spawnRate: 1.5, maxE: 15 },
+  { name: '击败瘟疫主教', desc: '击杀最终 Boss 瘟疫主教', type: 'boss', bossPos: { x: 0, z: -163 }, checkpoint: { x: 0, z: -148 }, spawnRate: 2.0, maxE: 12 }
 ];
-const MAX_WAVES = 12;
+let MAX_WAVES = 12;
 
 let gameState = 'menu', gameMode = 'campaign', weapon = 2, hp = 100, medkits = 3, kills = 0, deaths = 0;
+let selectedMap = 'plague_front';
+let hordeMode = false;
 let campaignStage = 0, stageHoldStarted = false, stageHoldTimer = 0, stageHoldDone = false;
 let activeBoss = null, bossDefeated = false;
 let wave = 1, waveState = 'prepare', prepareTimer = 8, waveRemaining = 0, spawnCooldown = 0, waveEliteSpawned = false;
@@ -1172,12 +1298,14 @@ function updateHUD(force = false) {
   if (force || cachedHud.kills !== kills) { el('hudKills').textContent = kills; cachedHud.kills = kills; }
   if (force || cachedHud.a2 !== ammo[2]) { el('ammoMusket').textContent = ammo[2] + '/1'; cachedHud.a2 = ammo[2]; }
   if (force || cachedHud.a3 !== ammo[3]) { el('ammoPistol').textContent = ammo[3] + '/2'; cachedHud.a3 = ammo[3]; }
-  if (force || cachedHud.allies !== aliveAllies) { el('hudAllies').textContent = aliveAllies + '/' + allies.length; cachedHud.allies = aliveAllies; }
+  const allyText = LAN.connected && LAN.started ? (Room.players.length + '人') : (aliveAllies + '/' + allies.length);
+  if (force || cachedHud.allies !== allyText) { el('hudAllies').textContent = allyText; cachedHud.allies = allyText; }
   const totalE = enemies.filter(e => !e.isGhost).length + waveRemaining;
   if (force || cachedHud.enemies !== totalE) { el('hudEnemies').textContent = totalE; cachedHud.enemies = totalE; }
 
   let label = '阶段', primary = '';
   if (gameMode === 'campaign') { label = '阶段'; primary = (campaignStage + 1) + '/' + stages.length; }
+  else if (hordeMode) { label = '尸潮'; primary = '第 ' + wave + ' 波'; }
   else { label = '波次'; primary = wave + '/' + MAX_WAVES; }
   if (force || cachedHud.primary !== primary || cachedHud.primaryLabel !== label) {
     el('tagPrimaryLabel').textContent = label; el('hudPrimary').textContent = primary;
@@ -1239,7 +1367,7 @@ function updateHUD(force = false) {
     if (stageHoldStarted && (cur.type === 'hold' || cur.type === 'holdThenDestroy') && !stageHoldDone) {
       sub = '⚠ 坚守中！剩余 ' + Math.ceil(Math.max(0, cur.holdTime - stageHoldTimer)) + ' 秒';
     }
-  } else sub = '守住路障 · 后方补给箱可补弹 · 火炮自动支援';
+  } else sub = hordeMode ? '无尽尸潮 · 大战场协同生存 · 侧翼有补给箱' : '守住路障 · 后方补给箱可补弹 · 火炮自动支援';
   const sb = el('subBanner');
   if (force || cachedHud.sub !== sub) { sb.textContent = sub; cachedHud.sub = sub; }
 }
@@ -1287,18 +1415,26 @@ function resetGame(mode) {
   fpMusket.visible = true; fpSaber.visible = false; fpPistol.visible = false; fpHammer.visible = false;
   el('w1').classList.remove('active'); el('w2').classList.add('active'); el('w3').classList.remove('active'); el('w4').classList.remove('active');
 
-  spawnAllies();
+  // 多人房间时由真人替代民兵
+  if (!(LAN.connected && Room.players.length > 1)) {
+    spawnAllies();
+  }
   cachedHud = {}; updateHUD(true);
 }
 
-function startGame(mode, e) {
-  if (e) { e.preventDefault(); e.stopPropagation(); }
+function startGame(mode, e, opts) {
+  if (e && e.preventDefault) e.preventDefault();
+  if (e && e.stopPropagation) e.stopPropagation();
   Sound.unlock();
-  el('mainMenu').style.display = 'none'; el('lanPanel').style.display = 'none';
+  hordeMode = !!(opts && opts.horde);
+  selectedMap = (opts && opts.map) || 'plague_front';
+  if (hordeMode) MAX_WAVES = 999; else MAX_WAVES = 12;
+
+  el('mainMenu').style.display = 'none'; el('lanPanel').style.display = 'none'; el('lobbyPanel').style.display = 'none';
   el('gameOver').style.display = 'none'; el('helpPanel').style.display = 'none'; el('hud').style.display = 'block';
   gameState = 'playing'; resetGame(mode);
   if (mode === 'campaign') { showToast('战役开始：突破前哨路障'); Sound.horn(); }
-  else showToast('防守开始：准备第1波'); Sound.horn();
+  else showToast(hordeMode ? '无尽尸潮开始：准备迎战！' : '防守开始：准备第1波'); Sound.horn();
 }
 
 function endGame(win, reason) {
@@ -1309,16 +1445,27 @@ function endGame(win, reason) {
   el('goTitle').textContent = win ? '胜利！' : '任务失败';
   let extra = '';
   if (gameMode === 'campaign') { const cur = stages[campaignStage]; extra = '到达阶段：<b>' + (campaignStage + 1) + '/' + stages.length + ' · ' + cur.name + '</b><br>'; }
+  else if (hordeMode) extra = '到达尸潮：<b>第 ' + wave + ' 波</b><br>';
   else extra = '到达波次：<b>' + wave + '/' + MAX_WAVES + '</b><br>';
-  el('goStats').innerHTML = extra + '用时：<b>' + mm + ':' + ss + '</b><br>击杀感染者：<b>' + kills + '</b> · 阵亡次数：<b>' + deaths + '</b><br>友军民兵存活：<b>' + allies.filter(a => !a.down).length + '/' + allies.length + '</b>' + (reason ? '<br><span style="color:#ffb3a6">' + reason + '</span>' : '');
+  el('goStats').innerHTML = extra + '用时：<b>' + mm + ':' + ss + '</b><br>击杀感染者：<b>' + kills + '</b> · 阵亡次数：<b>' + deaths + '</b><br>玩家/民兵：<b>' + (LAN.connected && LAN.started ? Room.players.length + '人' : allies.filter(a => !a.down).length + '/' + allies.length) + '</b>' + (reason ? '<br><span style="color:#ffb3a6">' + reason + '</span>' : '');
   el('gameOver').style.display = 'flex';
 }
 
 function backToMenu(e) {
   if (e) { e.preventDefault(); e.stopPropagation(); }
   gameState = 'menu'; objectiveMarker.visible = false;
+  if (LAN.connected && LAN.started) {
+    // 多人游戏结束：返回大厅而不是直接断线
+    LAN.sendRaw({ type: 'leaveGame' });
+    Room.inGame = false;
+    Room.chat.length = 0;
+    el('gameOver').style.display = 'none'; el('hud').style.display = 'none';
+    el('lobbyPanel').style.display = 'flex';
+    renderLobby();
+    return;
+  }
   if (typeof LAN !== 'undefined' && LAN.disconnect) LAN.disconnect(true);
-  el('gameOver').style.display = 'none'; el('hud').style.display = 'none'; el('helpPanel').style.display = 'none'; el('lanPanel').style.display = 'none'; el('mainMenu').style.display = 'flex';
+  el('gameOver').style.display = 'none'; el('hud').style.display = 'none'; el('helpPanel').style.display = 'none'; el('lanPanel').style.display = 'none'; el('lobbyPanel').style.display = 'none'; el('mainMenu').style.display = 'flex';
 }
 
 function respawnAtCheckpoint() {
@@ -1327,7 +1474,7 @@ function respawnAtCheckpoint() {
   player.pos.set(cp.x, 0, cp.z);
   hp = 100; medkits = Math.max(medkits, 2); vy = 0; onGround = true;
   ammo[2] = 1; ammo[3] = 2; isReloading = false; reloadTimer = 0;
-  for (let i = enemies.length - 1; i >= 0; i--) { const e = enemies[i]; if (!e.isGhost && Math.hypot(e.x - cp.x, e.z - cp.z) < 10) removeEnemyAt(i); }
+  for (let i = enemies.length - 1; i >= 0; i--) { const e = enemies[i]; if (!e.isGhost && Math.hypot(e.x - cp.x, e.z - cp.z) < 12) removeEnemyAt(i); }
   repositionAlliesToCheckpoint();
   updateHUD(true); showToast('在检查点复活（阵亡 ' + deaths + ' 次）');
 }
@@ -1452,14 +1599,14 @@ function acquireAimDir(coneDot) {
   for (const e of enemies) {
     if (e.isGhost) continue;
     const target = new THREE.Vector3(e.x, 1.4 * (e.group.scale.x > 1 ? 1.15 : 1), e.z);
-    const to = target.clone().sub(eye); const dist = to.length(); if (dist < .6 || dist > 38) continue; to.normalize();
+    const to = target.clone().sub(eye); const dist = to.length(); if (dist < .6 || dist > 42) continue; to.normalize();
     const dot = to.dot(fwd); if (dot > bestDot) { bestDot = dot; best = { to }; }
   }
   if (gameMode === 'campaign') {
     const objPos = getCurrentTargetPos();
     if (objPos) {
       const target = new THREE.Vector3(objPos.x, 1.35, objPos.z); const to = target.clone().sub(eye); const dist = to.length();
-      if (dist > .8 && dist < 36) { to.normalize(); const dot = to.dot(fwd); if (dot > bestDot) { bestDot = dot; best = { to }; } }
+      if (dist > .8 && dist < 40) { to.normalize(); const dot = to.dot(fwd); if (dot > bestDot) { bestDot = dot; best = { to }; } }
     }
   }
   if (best) {
@@ -1533,7 +1680,7 @@ function bindTap(n, fn) {
   let last = 0;
   function run(e) {
     const now = Date.now();
-    if (now - last < 200) return;
+    if (now - last < 180) return;
     last = now;
     if (e && e.preventDefault) e.preventDefault();
     if (e && e.stopPropagation) e.stopPropagation();
@@ -1576,14 +1723,25 @@ window.addEventListener('keydown', e => {
 });
 window.addEventListener('keyup', e => { keys[e.code] = false; });
 
-/* ============ 14. 局域网联机核心（修复版） ============ */
+/* ============ 14. 局域网联机 + 房间大厅（最多10人） ============ */
+const Room = {
+  mode: 'campaign',
+  map: 'plague_front',
+  expanded: true,
+  players: [],
+  inGame: false,
+  chat: [],
+  maxPlayers: 10
+};
+
 const LAN = {
   ws: null, id: null, hostId: null,
   isHost: false, isClient: false, connected: false,
   name: '民兵', peers: new Map(), ghosts: new Map(),
   lastStateSend: 0, lastWorldSend: 0,
   started: false,
-  connectTimer: null
+  connectTimer: null,
+  serverIps: []
 };
 
 function normalizeWsAddr(raw) {
@@ -1628,7 +1786,9 @@ LAN.disconnect = function(stopLocalServer) {
     if (enemies[i].isGhost) enemies.splice(i, 1);
   }
 
-  if (el('lanHostButtons')) el('lanHostButtons').style.display = 'none';
+  Room.players = [];
+  Room.chat = [];
+  Room.inGame = false;
 
   if (stopLocalServer && window.Android && typeof window.Android.stopLanServer === 'function') {
     try { window.Android.stopLanServer(); } catch (e) {}
@@ -1659,7 +1819,6 @@ LAN.connect = function(addr, name) {
   }
   LAN.ws = ws;
 
-  // 8 秒连接超时，避免卡住
   if (LAN.connectTimer) clearTimeout(LAN.connectTimer);
   LAN.connectTimer = setTimeout(() => {
     if (LAN.ws === ws && !LAN.connected) {
@@ -1685,17 +1844,139 @@ LAN.connect = function(addr, name) {
     if (LAN.connectTimer) { clearTimeout(LAN.connectTimer); LAN.connectTimer = null; }
     LAN.connected = false;
     LAN.ws = null;
-    if (LAN.isClient) LAN.setStatus('连接已断开（可重新加入）');
-    else LAN.setStatus('房间已关闭（可重新开房/加入）');
+    if (gameState === 'playing' && LAN.started) {
+      showToast('与房主断开连接');
+      gameState = 'menu'; el('hud').style.display = 'none'; el('mainMenu').style.display = 'flex';
+    }
     LAN.isHost = false;
     LAN.isClient = false;
-    el('lanHostButtons').style.display = 'none';
+    LAN.started = false;
+    LAN.setStatus('连接已断开（可重新开房/加入）');
   };
   ws.onerror = () => {
     if (LAN.ws !== ws) return;
     LAN.setStatus('连接失败：检查IP、端口、是否同一虚拟局域网，或房主未开房');
   };
 };
+
+function enterLobbyView() {
+  el('mainMenu').style.display = 'none';
+  el('lanPanel').style.display = 'none';
+  el('helpPanel').style.display = 'none';
+  el('gameOver').style.display = 'none';
+  el('hud').style.display = 'none';
+  el('lobbyPanel').style.display = 'flex';
+  renderLobby();
+}
+
+function broadcastLobbyState() {
+  if (!LAN.isHost) return;
+  Room.expanded = true;
+  LAN.sendRaw({ type: 'lobby', data: { mode: Room.mode, map: Room.map, expanded: Room.expanded } });
+}
+
+function renderLobby() {
+  const countEl = el('lobbyCount');
+  const roleEl = el('lobbyRole');
+  const addrEl = el('lobbyAddr');
+  const listEl = el('lobbyPlayers');
+  const modeSel = el('lobbyMode');
+  const mapSel = el('lobbyMap');
+  const readyBtn = el('lobbyReadyBtn');
+  const startBtn = el('lobbyStartBtn');
+  const chatList = el('lobbyChatList');
+
+  if (!countEl) return;
+  countEl.textContent = Math.min(Room.maxPlayers, Room.players.length) + '/' + Room.maxPlayers;
+  roleEl.textContent = LAN.isHost ? '房主' : '房员';
+  roleEl.className = 'lobby-tag ' + (LAN.isHost ? 'host' : '');
+
+  if (LAN.isHost) {
+    const ips = LAN.serverIps || [];
+    const ports = ips.map(ip => 'ws://' + ip + ':' + (LAN.serverPort || 8080));
+    addrEl.textContent = '房主已开房，队友填以下地址加入：' + (ports.join('  或  ') || '请让队友连本机局域网IP');
+  } else {
+    addrEl.textContent = '已加入房主房间（' + (LAN.hostId || '房主') + '）。当前模式：' + modeSel.options[modeSel.selectedIndex].text + ' · 地图：' + mapSel.options[mapSel.selectedIndex].text;
+  }
+
+  modeSel.disabled = !LAN.isHost;
+  mapSel.disabled = !LAN.isHost;
+  modeSel.value = Room.mode;
+  mapSel.value = Room.map;
+
+  // 玩家列表
+  listEl.innerHTML = '';
+  Room.players.slice(0, Room.maxPlayers).forEach(p => {
+    const row = document.createElement('div');
+    row.className = 'lobby-player' + (p.id === LAN.id ? ' me' : '');
+    const left = document.createElement('div');
+    left.style.display = 'flex';
+    left.style.alignItems = 'center';
+    left.style.gap = '6px';
+    const nameSpan = document.createElement('span');
+    nameSpan.textContent = p.name + (p.id === LAN.id ? '（你）' : '');
+    left.appendChild(nameSpan);
+    if (p.isHost) {
+      const tag = document.createElement('span'); tag.className = 'lobby-tag host'; tag.textContent = '房主';
+      left.appendChild(tag);
+    } else {
+      const tag = document.createElement('span');
+      tag.className = 'lobby-tag ' + (p.ready ? 'ready' : 'wait');
+      tag.textContent = p.ready ? '已准备' : '未准备';
+      left.appendChild(tag);
+    }
+    row.appendChild(left);
+
+    if (LAN.isHost && !p.isHost && p.id !== LAN.id) {
+      const kick = document.createElement('button');
+      kick.className = 'kick-btn';
+      kick.textContent = '踢出';
+      kick.addEventListener('pointerdown', ev => {
+        ev.preventDefault();
+        LAN.sendRaw({ type: 'kick', data: { id: p.id } });
+      });
+      row.appendChild(kick);
+    }
+    listEl.appendChild(row);
+  });
+
+  // 按钮显示
+  if (LAN.isHost) {
+    readyBtn.style.display = 'none';
+    startBtn.style.display = 'inline-block';
+    const guests = Room.players.filter(p => !p.isHost);
+    const allReady = guests.every(p => p.ready);
+    startBtn.disabled = !allReady;
+    startBtn.textContent = allReady ? '开始游戏' : '等待全员准备...';
+  } else {
+    readyBtn.style.display = 'inline-block';
+    startBtn.style.display = 'none';
+    const me = Room.players.find(p => p.id === LAN.id);
+    const isReady = !!(me && me.ready);
+    readyBtn.textContent = isReady ? '取消准备' : '准备';
+    readyBtn.classList.toggle('advance', !isReady);
+    readyBtn.classList.toggle('secondary', isReady);
+  }
+
+  // 聊天记录
+  chatList.innerHTML = '';
+  Room.chat.forEach(m => {
+    const div = document.createElement('div');
+    div.className = 'chat-msg';
+    const b = document.createElement('b');
+    b.textContent = m.name + '：';
+    div.appendChild(b);
+    div.appendChild(document.createTextNode(m.text));
+    chatList.appendChild(div);
+  });
+  chatList.scrollTop = chatList.scrollHeight;
+}
+
+function appendChat(name, text) {
+  Room.chat.push({ name: name || '玩家', text: String(text || '').slice(0, 80) });
+  if (Room.chat.length > 80) Room.chat.shift();
+  if (el('lobbyPanel').style.display === 'flex') renderLobby();
+}
 
 function handleLanMessage(msg) {
   if (!msg || !msg.type) return;
@@ -1704,20 +1985,53 @@ function handleLanMessage(msg) {
     LAN.isHost = !!msg.isHost;
     LAN.hostId = msg.hostId;
     LAN.isClient = !LAN.isHost;
-    LAN.setStatus(LAN.isHost ? '已连接（你是房主），可点下方开始合作' : '已连接（你是客机），等待房主开始');
-    el('lanHostButtons').style.display = LAN.isHost ? 'flex' : 'none';
-    updateLanPlayers(msg.players || []);
+    LAN.setStatus(LAN.isHost ? '已连接（你是房主）' : '已连接（你是客机）');
+    if (msg.players) Room.players = msg.players;
     LAN.sendRaw({ type: 'hello', name: LAN.name });
+    if (LAN.isHost) {
+      Room.mode = el('lobbyMode').value || 'campaign';
+      Room.map = el('lobbyMap').value || 'plague_front';
+      Room.expanded = true;
+    } else {
+      LAN.sendRaw({ type: 'lobbyReq' });
+    }
+    enterLobbyView();
+    broadcastLobbyState();
   }
-  else if (msg.type === 'players' || msg.type === 'playerJoined' || msg.type === 'playerLeft') {
-    if (msg.players) updateLanPlayers(msg.players);
+  else if (msg.type === 'players') {
+    if (msg.players) Room.players = msg.players;
+    if (LAN.isHost) broadcastLobbyState();
+    if (el('lobbyPanel').style.display === 'flex') renderLobby();
+  }
+  else if (msg.type === 'lobby' && msg.data) {
+    Room.mode = msg.data.mode || Room.mode;
+    Room.map = msg.data.map || Room.map;
+    Room.expanded = msg.data.expanded !== false;
+    if (el('lobbyPanel').style.display === 'flex') renderLobby();
+  }
+  else if (msg.type === 'lobbyReq' && LAN.isHost) {
+    broadcastLobbyState();
+    LAN.sendRaw({ type: 'players', players: Room.players });
+  }
+  else if (msg.type === 'chat') {
+    appendChat(msg.name || '玩家', msg.text || '');
+  }
+  else if (msg.type === 'kicked' && LAN.isClient) {
+    showToast('你已被房主踢出房间');
+    LAN.disconnect(false);
+    el('lobbyPanel').style.display = 'none';
+    el('lanPanel').style.display = 'flex';
+    LAN.setStatus('已被房主踢出，可重新加入或自己开房');
+  }
+  else if (msg.type === 'notice') {
+    showToast(msg.text || '提示');
   }
   else if (msg.type === 'hostChanged') {
     LAN.hostId = msg.hostId;
     LAN.isHost = (LAN.hostId === LAN.id);
     LAN.isClient = !LAN.isHost;
-    el('lanHostButtons').style.display = LAN.isHost ? 'flex' : 'none';
-    updateLanPlayers(msg.players || []);
+    if (msg.players) Room.players = msg.players;
+    if (el('lobbyPanel').style.display === 'flex') renderLobby();
     showToast(LAN.isHost ? '你已成为新房主' : '房主已变更');
   }
   else if (msg.type === 'state') {
@@ -1740,41 +2054,31 @@ function handleLanMessage(msg) {
     if (n) __origDamageNest(n, msg.data.dmg);
   }
   else if (msg.type === 'startGame' && LAN.isClient) {
-    startClientGame(msg.mode || 'campaign');
+    startMultiplayerGame(msg.mode || 'campaign', msg.map || 'plague_front', msg.expanded !== false);
   }
   else if (msg.type === 'forceMenu' && LAN.isClient) {
-    LAN.setStatus('房主已关闭房间');
-    backToMenu();
+    if (gameState === 'playing') {
+      gameState = 'menu'; el('hud').style.display = 'none';
+      showToast('房主已结束本局，等待大厅');
+    }
+    Room.inGame = false;
+    Room.players.forEach(p => p.ready = false);
+    el('gameOver').style.display = 'none';
+    el('mainMenu').style.display = 'none';
+    el('lobbyPanel').style.display = 'flex';
+    renderLobby();
   }
 }
 
-function updateLanPlayers(list) {
-  const box = el('lanPlayers');
-  if (!box) return;
-  box.innerHTML = '<b>房间玩家：</b><br>' + list.map(p =>
-    (p.isHost ? '★ ' : '· ') + p.name + (p.id === LAN.id ? '（你）' : '')
-  ).join('<br>');
-
-  const ids = new Set(list.map(p => p.id));
-  list.forEach(p => {
-    if (p.id === LAN.id) return;
-    if (!LAN.peers.has(p.id)) {
-      LAN.peers.set(p.id, {
-        id: p.id, name: p.name,
-        x: player.pos.x, z: player.pos.z, rot: 0,
-        hp: 100, weapon: 2, moving: false,
-        mesh: createNetAvatar(p.name)
-      });
-    } else {
-      LAN.peers.get(p.id).name = p.name;
-    }
-  });
-  for (const [id, peer] of LAN.peers) {
-    if (!ids.has(id)) {
-      if (peer.mesh) scene.remove(peer.mesh.group);
-      LAN.peers.delete(id);
-    }
+function upsertRemotePeer(id, d) {
+  if (!d) return;
+  let p = LAN.peers.get(id);
+  if (!p) {
+    p = { id, name: 'Player', x: d.x, z: d.z, rot: d.rot || 0, hp: d.hp || 100, weapon: d.weapon || 2, moving: false, mesh: createNetAvatar('Player') };
+    LAN.peers.set(id, p);
   }
+  p.targetX = d.x; p.targetZ = d.z; p.targetRot = d.rot || 0;
+  p.hp = d.hp; p.weapon = d.weapon || 2; p.moving = !!d.moving;
 }
 
 function makeNameSprite(text) {
@@ -1836,17 +2140,6 @@ function createNetAvatar(name) {
   return { group: g, legL, legR, musket, saber, hammer, pistol };
 }
 
-function upsertRemotePeer(id, d) {
-  if (!d) return;
-  let p = LAN.peers.get(id);
-  if (!p) {
-    p = { id, name: 'Player', x: d.x, z: d.z, rot: d.rot || 0, hp: d.hp || 100, weapon: d.weapon || 2, moving: false, mesh: createNetAvatar('Player') };
-    LAN.peers.set(id, p);
-  }
-  p.targetX = d.x; p.targetZ = d.z; p.targetRot = d.rot || 0;
-  p.hp = d.hp; p.weapon = d.weapon || 2; p.moving = !!d.moving;
-}
-
 function buildWorldSnapshot() {
   return {
     enemies: enemies.filter(e => !e.isGhost).map(e => ({
@@ -1860,7 +2153,7 @@ function buildWorldSnapshot() {
     nests: nests.map(n => ({ hp: Math.max(0, n.hp), active: n.active })),
     mode: gameMode, wave, waveState, prepareTimer, waveRemaining,
     campaignStage, stageHoldStarted, stageHoldTimer, stageHoldDone,
-    kills, bossNetId: activeBoss ? activeBoss.netId : null, elapsedPlay
+    kills, bossNetId: activeBoss ? activeBoss.netId : null, elapsedPlay, hordeMode, selectedMap
   };
 }
 
@@ -1877,6 +2170,7 @@ function applyWorldSnapshot(s) {
   stageHoldDone = s.stageHoldDone || false;
   kills = s.kills || 0;
   elapsedPlay = s.elapsedPlay || elapsedPlay;
+  if (typeof s.hordeMode === 'boolean') hordeMode = s.hordeMode;
 
   if (s.campBars) s.campBars.forEach((sb, i) => {
     const b = campBars[i]; if (!b) return;
@@ -1930,34 +2224,32 @@ function applyWorldSnapshot(s) {
   updateHUD(true);
 }
 
-function startClientGame(mode) {
-  LAN.isClient = true;
-  el('mainMenu').style.display = 'none';
-  el('lanPanel').style.display = 'none';
-  el('gameOver').style.display = 'none';
-  el('helpPanel').style.display = 'none';
-  el('hud').style.display = 'block';
-  gameState = 'playing';
-  resetGame(mode);
+function startMultiplayerGame(mode, map, expanded) {
+  selectedMap = map || 'plague_front';
+  const isHorde = (mode === 'horde');
+  const gm = (mode === 'campaign') ? 'campaign' : 'defense';
+  Room.inGame = true;
+  LAN.started = true;
 
-  while (enemies.length) { scene.remove(enemies[0].group); enemies.shift(); }
-  while (allies.length) { scene.remove(allies[0].mesh.group); allies.shift(); }
-  LAN.ghosts.clear();
-  activeBoss = null;
-  showToast('已加入联机：' + (mode === 'campaign' ? '合作战役' : '合作防守'));
-}
-
-function startHostLanGame(mode) {
-  if (!LAN.isHost) {
-    LAN.setStatus('只有房主可以开始游戏');
-    return;
+  if (LAN.isClient) {
+    el('lobbyPanel').style.display = 'none';
+    el('mainMenu').style.display = 'none';
+    el('gameOver').style.display = 'none';
+    el('hud').style.display = 'block';
+    gameState = 'playing';
+    resetGame(gm);
+    while (enemies.length) { scene.remove(enemies[0].group); enemies.shift(); }
+    while (allies.length) { scene.remove(allies[0].mesh.group); allies.shift(); }
+    LAN.ghosts.clear();
+    activeBoss = null;
+    hordeMode = isHorde;
+    if (hordeMode) MAX_WAVES = 999; else MAX_WAVES = 12;
+    showToast('已加入联机：' + (mode === 'campaign' ? '合作战役' : (hordeMode ? '无尽尸潮' : '合作防守')));
+  } else {
+    // 房主本地开始
+    startGame(gm, null, { map: selectedMap, horde: isHorde });
+    while (allies.length) { scene.remove(allies[0].mesh.group); allies.shift(); }
   }
-  LAN.isClient = false;
-  el('lanPanel').style.display = 'none';
-  startGame(mode);
-  while (allies.length) { scene.remove(allies[0].mesh.group); allies.shift(); }
-  LAN.sendRaw({ type: 'startGame', mode });
-  showToast('联机开始：' + (mode === 'campaign' ? '合作战役' : '合作防守'));
 }
 
 let __lanLast = performance.now();
@@ -2033,10 +2325,23 @@ function lanLoop(now) {
 }
 requestAnimationFrame(lanLoop);
 
-/* 绑定主菜单和联机按钮 */
-bindTap(el('btnStartCampaign'), e => startGame('campaign', e));
-bindTap(el('btnStartDefense'), e => startGame('defense', e));
-bindTap(el('btnRetry'), e => startGame(gameMode, e));
+/* 主菜单按钮 */
+bindTap(el('btnStartCampaign'), e => startGame('campaign', e, { map: 'plague_front', horde: false }));
+bindTap(el('btnStartDefense'), e => startGame('defense', e, { map: 'fortress', horde: false }));
+bindTap(el('btnRetry'), e => {
+  if (LAN.connected) {
+    if (LAN.isHost) {
+      LAN.sendRaw({ type: 'leaveGame' });
+      Room.inGame = false;
+      Room.players.forEach(p => p.ready = false);
+      el('gameOver').style.display = 'none'; el('hud').style.display = 'none';
+      el('lobbyPanel').style.display = 'flex';
+      renderLobby();
+    }
+    return;
+  }
+  startGame(gameMode, e, { map: selectedMap, horde: hordeMode });
+});
 bindTap(el('btnBackMenu'), backToMenu);
 bindTap(el('btnHelp'), () => { el('helpPanel').style.display = 'flex'; });
 bindTap(el('btnCloseHelp'), () => { el('helpPanel').style.display = 'none'; });
@@ -2082,33 +2387,27 @@ bindTap(el('w3'), () => selectWeapon(3));
 bindTap(el('w4'), () => selectWeapon(4));
 bindTap(el('btnMed'), useMed);
 
+/* 联机入口 */
 bindTap(el('btnLanMenu'), () => {
   el('mainMenu').style.display = 'none';
+  el('lobbyPanel').style.display = 'none';
   el('lanPanel').style.display = 'flex';
 });
 bindTap(el('lanCloseBtn'), () => {
-  if (gameState === 'playing' && LAN.isHost) {
-    LAN.disconnect(true);
-  } else {
-    LAN.disconnect(false);
-  }
+  LAN.disconnect(false);
   el('lanPanel').style.display = 'none';
   el('mainMenu').style.display = 'flex';
 });
 
 bindTap(el('lanHostBtn'), () => {
   const name = (el('lanName').value || '房主').trim() || '房主';
-  // 保留用户自己填的 IP（像素联机 IP），不要覆盖它
-  const userAddr = (el('lanAddr').value || '').trim();
-
   LAN.disconnect(false);
   LAN.setStatus('正在启动本机服务器...');
 
   if (typeof window.Android === 'undefined' || typeof window.Android.startLanServer !== 'function') {
-    LAN.setStatus('开房失败：当前 APK 未内置服务器桥接（请安装最新编译 APK）');
+    LAN.setStatus('开房失败：当前 APK 未内置服务器桥接（请安装最新编译APK）');
     return;
   }
-
   let raw;
   try {
     raw = window.Android.startLanServer();
@@ -2116,7 +2415,6 @@ bindTap(el('lanHostBtn'), () => {
     LAN.setStatus('调用内置服务器异常：' + err.message);
     return;
   }
-
   let res;
   try {
     res = JSON.parse(raw);
@@ -2124,19 +2422,13 @@ bindTap(el('lanHostBtn'), () => {
     LAN.setStatus('服务器返回异常：' + raw);
     return;
   }
-
   if (!res || !res.ok) {
     LAN.setStatus('开房失败：' + ((res && res.error) || '未知错误'));
     return;
   }
 
   const port = res.port;
-
-  // 把本机所有可用 IP 列出来，优先显示 10.x / 26.x / 25.x 像素联机虚拟 IP
-  const ips = (Array.isArray(res.ips) && res.ips.length)
-    ? res.ips
-    : (res.ip ? [res.ip] : []);
-
+  const ips = (Array.isArray(res.ips) && res.ips.length) ? res.ips : (res.ip ? [res.ip] : []);
   const sorted = ips.slice().sort((a, b) => {
     const score = ip => {
       if (/^(10\.|26\.|25\.|172\.|100\.)/.test(ip)) return 0;
@@ -2145,19 +2437,10 @@ bindTap(el('lanHostBtn'), () => {
     };
     return score(a) - score(b);
   });
+  LAN.serverIps = sorted.length ? sorted : ['127.0.0.1'];
+  LAN.serverPort = port;
 
-  const listText = sorted.map(ip => ip + ':' + port).join('  或  ');
-  LAN.setStatus('本机已开房！队友填：' + (listText || ('127.0.0.1:' + port)) + '（像素联机/虚拟局域网用 10.x 那个）');
-
-  // 如果用户已经填了非 127.0.0.1 的地址，保留在框里方便复制
-  if (userAddr && !/^ws:\/\/127\.0\.0\.1/i.test(userAddr)) {
-    el('lanAddr').value = normalizeWsAddr(userAddr);
-  } else {
-    const first = sorted.find(ip => /^(10\.|26\.|25\.|172\.)/.test(ip)) || sorted[0];
-    el('lanAddr').value = first ? ('ws://' + first + ':' + port) : ('ws://127.0.0.1:' + port);
-  }
-
-  // 房主自己的 WebSocket 仍然连回环地址
+  LAN.setStatus('本机已开房，正在进入大厅...');
   LAN.connect('ws://127.0.0.1:' + port, name);
 });
 
@@ -2165,18 +2448,79 @@ bindTap(el('lanJoinBtn'), () => {
   const rawAddr = (el('lanAddr').value || '').trim();
   const name = (el('lanName').value || '民兵').trim() || '民兵';
   const addr = normalizeWsAddr(rawAddr);
-  if (!addr) {
-    LAN.setStatus('请输入房主IP或完整 ws:// 地址');
-    return;
-  }
-  // 如果是房主身份要转客机，先关本机服务器和旧连接
-  LAN.disconnect(true);
+  if (!addr) { LAN.setStatus('请输入房主IP或完整 ws:// 地址'); return; }
+  LAN.disconnect(false);
   LAN.setStatus('正在加入：' + addr);
   LAN.connect(addr, name);
 });
 
-bindTap(el('lanStartCampaign'), () => startHostLanGame('campaign'));
-bindTap(el('lanStartDefense'), () => startHostLanGame('defense'));
+/* 大厅事件 */
+const lobbyModeSel = el('lobbyMode');
+const lobbyMapSel = el('lobbyMap');
+lobbyModeSel.addEventListener('change', () => {
+  if (!LAN.isHost) return;
+  Room.mode = lobbyModeSel.value;
+  broadcastLobbyState();
+  renderLobby();
+});
+lobbyMapSel.addEventListener('change', () => {
+  if (!LAN.isHost) return;
+  Room.map = lobbyMapSel.value;
+  broadcastLobbyState();
+  renderLobby();
+});
+
+bindTap(el('lobbyReadyBtn'), () => {
+  if (LAN.isHost) return;
+  const me = Room.players.find(p => p.id === LAN.id);
+  const next = !(me && me.ready);
+  LAN.sendRaw({ type: 'ready', ready: next });
+});
+
+bindTap(el('lobbyStartBtn'), () => {
+  if (!LAN.isHost) return;
+  const guests = Room.players.filter(p => !p.isHost);
+  const allReady = guests.every(p => p.ready);
+  if (!allReady) {
+    showToast('还有房员未准备，不能开始');
+    return;
+  }
+  const mode = lobbyModeSel.value || Room.mode;
+  const map = lobbyMapSel.value || Room.map;
+  Room.mode = mode; Room.map = map; Room.expanded = true;
+  LAN.sendRaw({ type: 'startGame', mode, map, expanded: true });
+  startMultiplayerGame(mode, map, true);
+});
+
+bindTap(el('lobbyLeaveBtn'), () => {
+  if (LAN.isHost) {
+    LAN.sendRaw({ type: 'leaveGame' });
+    LAN.disconnect(true);
+  } else {
+    LAN.disconnect(false);
+  }
+  el('lobbyPanel').style.display = 'none';
+  el('lanPanel').style.display = 'flex';
+  LAN.setStatus('已退出房间');
+});
+
+bindTap(el('lobbyChatSend'), () => {
+  const inp = el('lobbyChatInput');
+  const text = (inp.value || '').trim();
+  if (!text) return;
+  inp.value = '';
+  if (LAN.connected) {
+    LAN.sendRaw({ type: 'chat', text });
+  } else {
+    appendChat(LAN.name, text);
+  }
+});
+el('lobbyChatInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    el('lobbyChatSend').dispatchEvent(new PointerEvent('pointerdown'));
+  }
+});
 
 /* ============ 15. 战役/防守逻辑与主循环 ============ */
 function isObjDone(o) { return !o || o.active === false || o.hp <= 0; }
@@ -2203,7 +2547,7 @@ function updateCampaignImpl(dt) {
     const list = st.targets();
     if (list.every(isObjDone) && campaignStage < stages.length - 1) startStage(campaignStage + 1);
   } else if (st.type === 'hold') {
-    if (!stageHoldStarted && distToHold < 8) { stageHoldStarted = true; showToast('坚守桥头！掩护工兵破障'); Sound.horn(); }
+    if (!stageHoldStarted && distToHold < 9) { stageHoldStarted = true; showToast('坚守桥头！掩护工兵破障'); Sound.horn(); }
     if (stageHoldStarted && !stageHoldDone) {
       stageHoldTimer += dt;
       if (stageHoldTimer >= st.holdTime) {
@@ -2214,7 +2558,7 @@ function updateCampaignImpl(dt) {
     }
     if (stageHoldDone && campaignStage < stages.length - 1) startStage(campaignStage + 1);
   } else if (st.type === 'holdThenDestroy') {
-    if (!stageHoldStarted && distToHold < 8) { stageHoldStarted = true; showToast('坚守教堂前！保护工兵安装火药'); Sound.bell(); }
+    if (!stageHoldStarted && distToHold < 9) { stageHoldStarted = true; showToast('坚守教堂前！保护工兵安装火药'); Sound.bell(); }
     if (stageHoldStarted && !stageHoldDone) {
       stageHoldTimer += dt;
       if (stageHoldTimer >= st.holdTime) {
@@ -2228,25 +2572,27 @@ function updateCampaignImpl(dt) {
   }
 
   const realEnemies = enemies.filter(e => !e.isGhost).length;
-  if (realEnemies < st.maxE) {
+  const playerBonus = Math.max(0, Room.players.length - 1);
+  const maxE = st.maxE + playerBonus * 2;
+  if (realEnemies < maxE) {
     spawnTimer -= dt;
     if (spawnTimer <= 0) {
-      spawnTimer = st.spawnRate * (.75 + Math.random() * .6);
+      spawnTimer = st.spawnRate * (.72 + Math.random() * .56);
       let cx = player.pos.x, cz = player.pos.z;
       const tp = getCurrentTargetPos();
       if (tp && Math.random() < .5) { cx = tp.x; cz = tp.z; }
       const ang = Math.random() * Math.PI * 2;
-      let sx = cx + Math.cos(ang) * (16 + Math.random() * 14);
+      let sx = cx + Math.cos(ang) * (20 + Math.random() * 20);
       let sz = cz - 8 - Math.random() * 16;
-      sx = Math.max(-20, Math.min(20, sx)); sz = Math.max(-166, Math.min(player.pos.z + 4, sz));
-      if (Math.hypot(sx - player.pos.x, sz - player.pos.z) < 10) { sx = player.pos.x + (Math.random() < .5 ? -12 : 12); sz = player.pos.z - 14; }
+      sx = Math.max(-42, Math.min(42, sx)); sz = Math.max(-166, Math.min(player.pos.z + 4, sz));
+      if (Math.hypot(sx - player.pos.x, sz - player.pos.z) < 10) { sx = player.pos.x + (Math.random() < .5 ? -16 : 16); sz = player.pos.z - 15; }
       const roll = Math.random(); let kind = 'shambler';
       if (campaignStage >= 1 && roll < .24) kind = 'runner';
       else if (campaignStage >= 1 && roll < .38) kind = 'sapper';
       else if (campaignStage >= 2 && roll < .52) kind = 'bomber';
       else if (campaignStage >= 3 && roll < .68) kind = 'igniter';
       else if (campaignStage >= 4 && roll < .76) kind = 'elite';
-      spawnEnemy(kind, Math.max(-20, Math.min(20, sx)), Math.max(-166, Math.min(12, sz)));
+      spawnEnemy(kind, Math.max(-42, Math.min(42, sx)), Math.max(-166, Math.min(12, sz)));
     }
   }
 }
@@ -2257,26 +2603,30 @@ function spawnWaveEnemyDef() {
   else if (wave >= 3 && roll < .56) kind = 'bomber';
   else if (wave >= 4 && roll < .68) kind = 'igniter';
   else if (wave >= 8 && roll < .74) kind = 'elite';
-  spawnEnemy(kind, -18 + Math.random() * 36, -22 - Math.random() * 8);
+  const sx = -40 + Math.random() * 80;
+  spawnEnemy(kind, sx, -22 - Math.random() * 14);
 }
 function updateDefenseImpl(dt) {
   if (waveState === 'prepare') {
     prepareTimer -= dt;
     if (prepareTimer <= 0) {
-      waveState = 'combat'; Sound.horn(); waveRemaining = 6 + wave * 3;
-      if (wave === MAX_WAVES) waveRemaining = 12;
+      waveState = 'combat'; Sound.horn();
+      const bonus = Math.max(0, Room.players.length - 1) * 2;
+      waveRemaining = 6 + wave * 3 + bonus;
+      if (wave === MAX_WAVES) waveRemaining = 12 + bonus;
       waveEliteSpawned = false; spawnCooldown = .3;
     }
   } else {
     const realEnemies = enemies.filter(e => !e.isGhost).length;
-    if (waveRemaining > 0 && realEnemies < 15) {
+    const capE = 15 + Math.max(0, Room.players.length - 1) * 2;
+    if (waveRemaining > 0 && realEnemies < capE) {
       spawnCooldown -= dt;
-      if (spawnCooldown <= 0) { spawnWaveEnemyDef(); waveRemaining--; spawnCooldown = Math.max(.38, 1.1 - wave * .06); }
+      if (spawnCooldown <= 0) { spawnWaveEnemyDef(); waveRemaining--; spawnCooldown = Math.max(.36, 1.08 - wave * .06); }
     }
-    if (wave === 6 && !waveEliteSpawned && waveRemaining === 0 && realEnemies <= 4) {
+    if (wave === 6 && !waveEliteSpawned && waveRemaining === 0 && realEnemies <= 5) {
       waveEliteSpawned = true; activeBoss = spawnEnemy('elite', 0, -24); Sound.zombieScream(); showToast('精英瘟疫军官出现！'); updateHUD(true);
     }
-    if (wave === MAX_WAVES && !waveEliteSpawned && waveRemaining === 0 && realEnemies <= 6 && !bossDefeated) {
+    if (wave === MAX_WAVES && !waveEliteSpawned && waveRemaining === 0 && realEnemies <= 7 && !bossDefeated) {
       waveEliteSpawned = true; activeBoss = spawnEnemy('boss', 0, -25); Sound.zombieScream(); Sound.horn(); showToast('瘟疫尸王出现！'); updateHUD(true);
     }
     if (waveRemaining <= 0 && realEnemies === 0) {
@@ -2497,7 +2847,7 @@ function animate() {
         }
       }
     }
-    e.x = Math.max(-21, Math.min(21, e.x)); e.z = Math.max(-166, Math.min(14, e.z));
+    e.x = Math.max(-44, Math.min(44, e.x)); e.z = Math.max(-166, Math.min(14, e.z));
     e.group.position.set(e.x, 0, e.z);
   }
 
@@ -2712,7 +3062,7 @@ function animate() {
 }
 
 objectiveMarker.visible = false;
-el('hud').style.display = 'none'; el('gameOver').style.display = 'none'; el('helpPanel').style.display = 'none'; el('lanPanel').style.display = 'none'; el('mainMenu').style.display = 'flex';
+el('hud').style.display = 'none'; el('gameOver').style.display = 'none'; el('helpPanel').style.display = 'none'; el('lanPanel').style.display = 'none'; el('lobbyPanel').style.display = 'none'; el('mainMenu').style.display = 'flex';
 gameState = 'menu';
 campBars.forEach(b => b.group.visible = true);
 nests.forEach(n => n.group.visible = true);
