@@ -54,8 +54,8 @@ jobs:
                   applicationId "com.example.gblan"
                   minSdk 24
                   targetSdk 33
-                  versionCode 3
-                  versionName "2.1"
+                  versionCode 4
+                  versionName "4.0"
               }
               compileOptions {
                   sourceCompatibility JavaVersion.VERSION_1_8
@@ -158,10 +158,7 @@ jobs:
                   @JavascriptInterface
                   public String startLanServer() {
                       try {
-                          if (lanServer != null) {
-                              lanServer.stop();
-                              lanServer = null;
-                          }
+                          if (lanServer != null) { lanServer.stop(); lanServer = null; }
                           lanServer = new LanServer(getAssets());
                           int p = lanServer.start();
                           JSONArray ips = LanServer.findAllIps();
@@ -178,10 +175,7 @@ jobs:
                   }
                   @JavascriptInterface
                   public void stopLanServer() {
-                      if (lanServer != null) {
-                          lanServer.stop();
-                          lanServer = null;
-                      }
+                      if (lanServer != null) { lanServer.stop(); lanServer = null; }
                   }
               }
 
@@ -214,32 +208,26 @@ jobs:
                               ServerSocket ss = new ServerSocket();
                               ss.setReuseAddress(true);
                               ss.bind(new InetSocketAddress("0.0.0.0", p));
-                              serverSocket = ss;
-                              port = p;
-                              break;
+                              serverSocket = ss; port = p; break;
                           } catch (IOException e) { last = e; }
                       }
                       if (serverSocket == null) throw last != null ? last : new IOException("no port");
                       running = true;
                       pool.execute(() -> {
                           while (running) {
-                              try {
-                                  Socket sock = serverSocket.accept();
-                                  pool.execute(() -> handleSocket(sock));
-                              } catch (IOException e) { if (running) e.printStackTrace(); }
+                              try { Socket sock = serverSocket.accept(); pool.execute(() -> handleSocket(sock)); }
+                              catch (IOException e) { if (running) e.printStackTrace(); }
                           }
                       });
                       return port;
                   }
 
                   void stop() {
-                      running = false;
-                      inGame = false;
+                      running = false; inGame = false;
                       try { if (serverSocket != null) serverSocket.close(); } catch (Exception ignored) {}
                       serverSocket = null;
                       for (Client c : clients.values()) c.close();
-                      clients.clear();
-                      hostId = null;
+                      clients.clear(); hostId = null;
                       if (pool != null) pool.shutdownNow();
                       pool = null;
                   }
@@ -249,174 +237,109 @@ jobs:
                           sock.setTcpNoDelay(true);
                           InputStream in = sock.getInputStream();
                           OutputStream out = sock.getOutputStream();
-
                           ByteArrayOutputStream headerBuf = new ByteArrayOutputStream();
                           int b, ls = 0;
                           while ((b = in.read()) != -1) {
                               headerBuf.write(b);
-                              if (b == '\r') {
-                                  ls = (ls == 2) ? 3 : 1;
-                              } else if (b == '\n') {
-                                  if (ls == 1) ls = 2;
-                                  else if (ls == 3) break;
-                                  else ls = 0;
-                              } else {
-                                  ls = 0;
-                              }
+                              if (b == '\r') ls = (ls == 2) ? 3 : 1;
+                              else if (b == '\n') { if (ls == 1) ls = 2; else if (ls == 3) break; else ls = 0; }
+                              else ls = 0;
                               if (headerBuf.size() > 8192) break;
                           }
                           String headers = headerBuf.toString("UTF-8");
-                          if (headers.toLowerCase().contains("upgrade: websocket")) {
-                              handleWebSocket(sock, in, out, headers);
-                          } else {
-                              handleHttp(out, headers);
-                              sock.close();
-                          }
-                      } catch (Exception e) {
-                          try { sock.close(); } catch (Exception ignored) {}
-                      }
+                          if (headers.toLowerCase().contains("upgrade: websocket")) handleWebSocket(sock, in, out, headers);
+                          else { handleHttp(out, headers); sock.close(); }
+                      } catch (Exception e) { try { sock.close(); } catch (Exception ignored) {} }
                   }
 
                   void handleHttp(OutputStream out, String headers) throws IOException {
                       String first = headers.split("\r\n")[0];
                       String path = "/";
-                      try {
-                          String[] parts = first.split(" ");
-                          if (parts.length >= 2) path = parts[1];
-                      } catch (Exception ignored) {}
-                      int q = path.indexOf('?');
-                      if (q >= 0) path = path.substring(0, q);
+                      try { String[] parts = first.split(" "); if (parts.length >= 2) path = parts[1]; } catch (Exception ignored) {}
+                      int q = path.indexOf('?'); if (q >= 0) path = path.substring(0, q);
                       if (path.equals("/")) path = "/index.html";
                       String name = path.substring(1);
                       if (name.contains("..") || name.isEmpty()) name = "index.html";
-
                       byte[] data;
                       try {
-                          InputStream is = assets.open(name);
-                          ByteArrayOutputStream bos = new ByteArrayOutputStream();
-                          byte[] buf = new byte[4096];
-                          int n;
+                          InputStream is = assets.open(name); ByteArrayOutputStream bos = new ByteArrayOutputStream();
+                          byte[] buf = new byte[4096]; int n;
                           while ((n = is.read(buf)) != -1) bos.write(buf, 0, n);
-                          is.close();
-                          data = bos.toByteArray();
-                      } catch (Exception e) {
-                          data = "404".getBytes(StandardCharsets.UTF_8);
-                      }
-
+                          is.close(); data = bos.toByteArray();
+                      } catch (Exception e) { data = "404".getBytes(StandardCharsets.UTF_8); }
                       String mime = "application/octet-stream";
                       if (name.endsWith(".html")) mime = "text/html; charset=utf-8";
                       else if (name.endsWith(".js")) mime = "application/javascript; charset=utf-8";
                       else if (name.endsWith(".css")) mime = "text/css; charset=utf-8";
-
-                      String resp = "HTTP/1.1 200 OK\r\nContent-Type: " + mime +
-                              "\r\nContent-Length: " + data.length + "\r\nConnection: close\r\n\r\n";
-                      out.write(resp.getBytes(StandardCharsets.UTF_8));
-                      out.write(data);
-                      out.flush();
+                      String resp = "HTTP/1.1 200 OK\r\nContent-Type: " + mime + "\r\nContent-Length: " + data.length + "\r\nConnection: close\r\n\r\n";
+                      out.write(resp.getBytes(StandardCharsets.UTF_8)); out.write(data); out.flush();
                   }
 
                   void handleWebSocket(Socket sock, InputStream in, OutputStream out, String headers) throws Exception {
                       String key = null;
                       for (String line : headers.split("\r\n")) {
-                          if (line.toLowerCase().startsWith("sec-websocket-key:")) {
-                              key = line.substring(line.indexOf(':') + 1).trim();
-                          }
+                          if (line.toLowerCase().startsWith("sec-websocket-key:")) key = line.substring(line.indexOf(':') + 1).trim();
                       }
                       if (key == null) { sock.close(); return; }
-
                       String accept = Base64.encodeToString(
-                              MessageDigest.getInstance("SHA-1")
-                                      .digest((key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").getBytes(StandardCharsets.UTF_8)),
+                              MessageDigest.getInstance("SHA-1").digest((key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").getBytes(StandardCharsets.UTF_8)),
                               Base64.NO_WRAP
                       );
-                      String resp = "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n" +
-                              "Sec-WebSocket-Accept: " + accept + "\r\n\r\n";
-                      out.write(resp.getBytes(StandardCharsets.UTF_8));
-                      out.flush();
+                      String resp = "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: " + accept + "\r\n\r\n";
+                      out.write(resp.getBytes(StandardCharsets.UTF_8)); out.flush();
 
                       if (clients.size() >= MAX_CLIENTS) {
                           Client tmp = new Client("tmp", sock, in, out, false, false);
-                          JSONObject full = new JSONObject();
-                          full.put("type", "roomFull");
-                          tmp.sendText(full.toString());
-                          tmp.close();
-                          return;
+                          JSONObject full = new JSONObject(); full.put("type", "roomFull");
+                          tmp.sendText(full.toString()); tmp.close(); return;
                       }
-
                       if (inGame) {
                           Client tmp = new Client("tmp", sock, in, out, false, false);
-                          JSONObject notice = new JSONObject();
-                          notice.put("type", "notice");
-                          notice.put("text", "游戏已开始，请等待下一局");
-                          tmp.sendText(notice.toString());
-                          tmp.close();
-                          return;
+                          JSONObject notice = new JSONObject(); notice.put("type", "notice"); notice.put("text", "游戏已开始，请等待下一局");
+                          tmp.sendText(notice.toString()); tmp.close(); return;
                       }
 
                       boolean fromLoopback = sock.getInetAddress() != null && sock.getInetAddress().isLoopbackAddress();
                       String id = "p" + seq.incrementAndGet();
                       boolean isHost = false;
-                      if (fromLoopback) {
-                          isHost = true;
-                          hostId = id;
-                      } else if (hostId == null && clients.isEmpty()) {
-                          isHost = true;
-                          hostId = id;
-                      }
+                      if (fromLoopback) { isHost = true; hostId = id; }
+                      else if (hostId == null && clients.isEmpty()) { isHost = true; hostId = id; }
                       Client client = new Client(id, sock, in, out, isHost, fromLoopback);
                       clients.put(id, client);
 
                       JSONObject welcome = new JSONObject();
-                      welcome.put("type", "welcome");
-                      welcome.put("id", id);
-                      welcome.put("isHost", isHost);
+                      welcome.put("type", "welcome"); welcome.put("id", id); welcome.put("isHost", isHost);
                       welcome.put("hostId", hostId == null ? JSONObject.NULL : hostId);
                       welcome.put("players", buildPlayersArray());
                       send(client, welcome.toString());
 
                       if (fromLoopback) {
-                          JSONObject hc = new JSONObject();
-                          hc.put("type", "hostChanged");
-                          hc.put("hostId", hostId);
-                          hc.put("players", buildPlayersArray());
+                          JSONObject hc = new JSONObject(); hc.put("type", "hostChanged"); hc.put("hostId", hostId); hc.put("players", buildPlayersArray());
                           broadcast(hc.toString(), id);
                       }
-
-                      JSONObject joined = new JSONObject();
-                      joined.put("type", "players");
-                      joined.put("players", buildPlayersArray());
+                      JSONObject joined = new JSONObject(); joined.put("type", "players"); joined.put("players", buildPlayersArray());
                       broadcast(joined.toString(), null);
 
                       try {
                           while (running && client.alive) {
-                              String msg = readTextMessage(client);
-                              if (msg == null) break;
+                              String msg = readTextMessage(client); if (msg == null) break;
                               handleMessage(client, msg);
                           }
                       } catch (Exception ignored) {}
 
                       clients.remove(id);
-                      JSONObject left = new JSONObject();
-                      left.put("type", "players");
-                      left.put("players", buildPlayersArray());
+                      JSONObject left = new JSONObject(); left.put("type", "players"); left.put("players", buildPlayersArray());
                       broadcast(left.toString(), null);
-
                       if (id.equals(hostId)) {
                           hostId = null;
                           if (fromLoopback) {
                               inGame = false;
-                              JSONObject fm = new JSONObject();
-                              fm.put("type", "forceMenu");
+                              JSONObject fm = new JSONObject(); fm.put("type", "forceMenu");
                               broadcast(fm.toString(), null);
                           } else {
-                              for (Client c : clients.values()) {
-                                  if (c.isLocal) { hostId = c.id; break; }
-                              }
+                              for (Client c : clients.values()) if (c.isLocal) { hostId = c.id; break; }
                               if (hostId != null) {
-                                  JSONObject hc = new JSONObject();
-                                  hc.put("type", "hostChanged");
-                                  hc.put("hostId", hostId);
-                                  hc.put("players", buildPlayersArray());
+                                  JSONObject hc = new JSONObject(); hc.put("type", "hostChanged"); hc.put("hostId", hostId); hc.put("players", buildPlayersArray());
                                   broadcast(hc.toString(), null);
                               }
                           }
@@ -431,103 +354,77 @@ jobs:
                           if ("hello".equals(type)) {
                               String name = obj.optString("name", "");
                               if (!name.isEmpty()) from.name = name.substring(0, Math.min(12, name.length()));
-                              JSONObject p = new JSONObject();
-                              p.put("type", "players");
-                              p.put("players", buildPlayersArray());
+                              JSONObject p = new JSONObject(); p.put("type", "players"); p.put("players", buildPlayersArray());
                               broadcast(p.toString(), null);
                           } else if ("ready".equals(type)) {
                               from.ready = obj.optBoolean("ready", !from.ready);
-                              JSONObject p = new JSONObject();
-                              p.put("type", "players");
-                              p.put("players", buildPlayersArray());
+                              JSONObject p = new JSONObject(); p.put("type", "players"); p.put("players", buildPlayersArray());
                               broadcast(p.toString(), null);
                           } else if ("chat".equals(type)) {
                               String text = obj.optString("text", "");
                               if (!text.isEmpty()) {
                                   text = text.substring(0, Math.min(80, text.length()));
-                                  JSONObject f = new JSONObject();
-                                  f.put("type", "chat");
-                                  f.put("from", from.id);
-                                  f.put("name", from.name);
-                                  f.put("text", text);
+                                  JSONObject f = new JSONObject(); f.put("type", "chat"); f.put("from", from.id); f.put("name", from.name); f.put("text", text);
                                   broadcast(f.toString(), null);
                               }
                           } else if ("lobby".equals(type)) {
                               if (!from.id.equals(hostId)) return;
                               if (obj.has("data")) {
-                                  JSONObject f = new JSONObject();
-                                  f.put("type", "lobby");
-                                  f.put("data", obj.get("data"));
+                                  JSONObject f = new JSONObject(); f.put("type", "lobby"); f.put("data", obj.get("data"));
                                   broadcast(f.toString(), from.id);
                               }
                           } else if ("lobbyReq".equals(type)) {
                               if (from.id.equals(hostId)) return;
                               Client host = clients.get(hostId);
-                              if (host != null) {
-                                  JSONObject f = new JSONObject();
-                                  f.put("type", "lobbyReq");
-                                  send(host, f.toString());
-                              }
+                              if (host != null) { JSONObject f = new JSONObject(); f.put("type", "lobbyReq"); send(host, f.toString()); }
                           } else if ("kick".equals(type)) {
                               if (!from.id.equals(hostId)) return;
-                              JSONObject d = obj.optJSONObject("data");
-                              String targetId = d != null ? d.optString("id", "") : "";
+                              JSONObject d = obj.optJSONObject("data"); String targetId = d != null ? d.optString("id", "") : "";
                               Client target = clients.get(targetId);
                               if (target != null && !targetId.equals(hostId)) {
-                                  JSONObject kickMsg = new JSONObject();
-                                  kickMsg.put("type", "kicked");
-                                  send(target, kickMsg.toString());
-                                  target.close();
+                                  JSONObject kickMsg = new JSONObject(); kickMsg.put("type", "kicked");
+                                  send(target, kickMsg.toString()); target.close();
                               }
                           } else if ("state".equals(type)) {
                               if (!obj.has("data")) return;
-                              JSONObject f = new JSONObject();
-                              f.put("type", "state");
-                              f.put("id", from.id);
-                              f.put("data", obj.get("data"));
+                              JSONObject f = new JSONObject(); f.put("type", "state"); f.put("id", from.id); f.put("data", obj.get("data"));
                               broadcast(f.toString(), from.id);
                           } else if ("world".equals(type)) {
                               if (!from.id.equals(hostId) || !obj.has("data")) return;
-                              JSONObject f = new JSONObject();
-                              f.put("type", "world");
-                              f.put("data", obj.get("data"));
+                              JSONObject f = new JSONObject(); f.put("type", "world"); f.put("data", obj.get("data"));
                               broadcast(f.toString(), from.id);
-                          } else if ("hitEnemy".equals(type) || "hitBarricade".equals(type) || "hitNest".equals(type)) {
+                          } else if ("hitEnemy".equals(type) || "hitBarricade".equals(type) || "hitNest".equals(type) || "hitInteract".equals(type)) {
                               if (hostId == null || from.id.equals(hostId)) return;
                               Client host = clients.get(hostId);
                               if (host != null && obj.has("data")) {
-                                  JSONObject f = new JSONObject();
-                                  f.put("type", type);
-                                  f.put("from", from.id);
-                                  f.put("data", obj.get("data"));
+                                  JSONObject f = new JSONObject(); f.put("type", type); f.put("from", from.id); f.put("data", obj.get("data"));
                                   send(host, f.toString());
+                              }
+                          } else if ("hitPlayer".equals(type)) {
+                              if (!from.id.equals(hostId)) return;
+                              JSONObject d = obj.optJSONObject("data"); String targetId = d != null ? d.optString("id", "") : "";
+                              Client target = clients.get(targetId);
+                              if (target != null && obj.has("data")) {
+                                  JSONObject f = new JSONObject(); f.put("type", "hitPlayer"); f.put("data", obj.get("data"));
+                                  send(target, f.toString());
                               }
                           } else if ("startGame".equals(type)) {
                               if (!from.id.equals(hostId)) return;
                               boolean allReady = true;
-                              for (Client c : clients.values()) {
-                                  if (!c.id.equals(hostId) && !c.ready) { allReady = false; break; }
-                              }
+                              for (Client c : clients.values()) if (!c.id.equals(hostId) && !c.ready) { allReady = false; break; }
                               if (!allReady) {
-                                  JSONObject err = new JSONObject();
-                                  err.put("type", "notice");
-                                  err.put("text", "还有房员未准备");
-                                  send(from, err.toString());
-                                  return;
+                                  JSONObject err = new JSONObject(); err.put("type", "notice"); err.put("text", "还有房员未准备");
+                                  send(from, err.toString()); return;
                               }
                               inGame = true;
-                              JSONObject f = new JSONObject();
-                              f.put("type", "startGame");
-                              f.put("mode", obj.optString("mode", "campaign"));
-                              f.put("map", obj.optString("map", "plague_front"));
-                              f.put("expanded", obj.optBoolean("expanded", true));
+                              JSONObject f = new JSONObject(); f.put("type", "startGame");
+                              f.put("mode", obj.optString("mode", "campaign")); f.put("map", obj.optString("map", "plague_front")); f.put("expanded", obj.optBoolean("expanded", true));
                               broadcast(f.toString(), from.id);
                           } else if ("leaveGame".equals(type)) {
                               if (!from.id.equals(hostId)) return;
                               inGame = false;
                               for (Client c : clients.values()) c.ready = false;
-                              JSONObject f = new JSONObject();
-                              f.put("type", "forceMenu");
+                              JSONObject f = new JSONObject(); f.put("type", "forceMenu");
                               broadcast(f.toString(), null);
                           }
                       } catch (Exception ignored) {}
@@ -537,75 +434,38 @@ jobs:
                       JSONArray arr = new JSONArray();
                       for (Client c : clients.values()) {
                           try {
-                              JSONObject p = new JSONObject();
-                              p.put("id", c.id);
-                              p.put("name", c.name);
-                              p.put("isHost", c.id.equals(hostId));
-                              p.put("ready", c.ready);
+                              JSONObject p = new JSONObject(); p.put("id", c.id); p.put("name", c.name);
+                              p.put("isHost", c.id.equals(hostId)); p.put("ready", c.ready);
                               arr.put(p);
                           } catch (Exception ignored) {}
                       }
                       return arr;
                   }
-
-                  void broadcast(String msg, String exceptId) {
-                      for (Client c : clients.values()) {
-                          if (exceptId != null && exceptId.equals(c.id)) continue;
-                          send(c, msg);
-                      }
-                  }
-
-                  void send(Client c, String text) {
-                      if (c == null || !c.alive) return;
-                      try { c.sendText(text); } catch (Exception e) { c.close(); }
-                  }
+                  void broadcast(String msg, String exceptId) { for (Client c : clients.values()) { if (exceptId != null && exceptId.equals(c.id)) continue; send(c, msg); } }
+                  void send(Client c, String text) { if (c == null || !c.alive) return; try { c.sendText(text); } catch (Exception e) { c.close(); } }
 
                   String readTextMessage(Client c) throws IOException {
                       ByteArrayOutputStream full = new ByteArrayOutputStream();
                       while (true) {
-                          int b1 = c.in.read(), b2 = c.in.read();
-                          if (b1 == -1 || b2 == -1) return null;
-                          int fin = (b1 & 0x80) != 0 ? 1 : 0;
-                          int opcode = b1 & 0x0F;
-                          boolean masked = (b2 & 0x80) != 0;
-                          long len = b2 & 0x7F;
-                          if (len == 126) {
-                              int hi = c.in.read(), lo = c.in.read();
-                              if (hi == -1 || lo == -1) return null;
-                              len = ((long) hi << 8) | lo;
-                          } else if (len == 127) {
-                              long v = 0;
-                              for (int i = 0; i < 8; i++) {
-                                  int x = c.in.read(); if (x == -1) return null;
-                                  v = (v << 8) | x;
-                              }
-                              len = v;
-                          }
+                          int b1 = c.in.read(), b2 = c.in.read(); if (b1 == -1 || b2 == -1) return null;
+                          int fin = (b1 & 0x80) != 0 ? 1 : 0; int opcode = b1 & 0x0F; boolean masked = (b2 & 0x80) != 0; long len = b2 & 0x7F;
+                          if (len == 126) { int hi = c.in.read(), lo = c.in.read(); if (hi == -1 || lo == -1) return null; len = ((long) hi << 8) | lo; }
+                          else if (len == 127) { long v = 0; for (int i = 0; i < 8; i++) { int x = c.in.read(); if (x == -1) return null; v = (v << 8) | x; } len = v; }
                           if (len > 1024 * 1024) return null;
                           byte[] mask = new byte[4];
-                          if (masked) {
-                              int got = 0;
-                              while (got < 4) { int r = c.in.read(mask, got, 4 - got); if (r == -1) return null; got += r; }
-                          }
-                          byte[] payload = new byte[(int) len];
-                          int got = 0;
+                          if (masked) { int got = 0; while (got < 4) { int r = c.in.read(mask, got, 4 - got); if (r == -1) return null; got += r; } }
+                          byte[] payload = new byte[(int) len]; int got = 0;
                           while (got < len) { int r = c.in.read(payload, got, (int) len - got); if (r == -1) return null; got += r; }
                           if (masked) for (int i = 0; i < payload.length; i++) payload[i] ^= mask[i % 4];
-
                           if (opcode == 0x8) return null;
                           if (opcode == 0x9) { c.sendFrame(0xA, payload); continue; }
                           if (opcode == 0xA) continue;
-                          if (opcode == 0x1 || opcode == 0x0) {
-                              full.write(payload);
-                              if (fin == 1) return full.toString("UTF-8");
-                          }
+                          if (opcode == 0x1 || opcode == 0x0) { full.write(payload); if (fin == 1) return full.toString("UTF-8"); }
                       }
                   }
 
                   static JSONArray findAllIps() {
-                      List<String> vpn = new ArrayList<>();
-                      List<String> other = new ArrayList<>();
-                      List<String> lan = new ArrayList<>();
+                      List<String> vpn = new ArrayList<>(), other = new ArrayList<>(), lan = new ArrayList<>();
                       try {
                           Enumeration<NetworkInterface> ifs = NetworkInterface.getNetworkInterfaces();
                           while (ifs != null && ifs.hasMoreElements()) {
@@ -618,69 +478,38 @@ jobs:
                               for (Enumeration<InetAddress> addrs = ni.getInetAddresses(); addrs.hasMoreElements(); ) {
                                   InetAddress a = addrs.nextElement();
                                   if (a instanceof Inet4Address && !a.isLoopbackAddress()) {
-                                      String ip = a.getHostAddress();
-                                      if (ip.startsWith("169.254.")) continue;
-                                      if (isVpn) vpn.add(ip);
-                                      else if (isLan) lan.add(ip);
-                                      else other.add(ip);
+                                      String ip = a.getHostAddress(); if (ip.startsWith("169.254.")) continue;
+                                      if (isVpn) vpn.add(ip); else if (isLan) lan.add(ip); else other.add(ip);
                                   }
                               }
                           }
                       } catch (Exception ignored) {}
                       LinkedHashSet<String> all = new LinkedHashSet<>();
                       all.addAll(vpn);
-                      for (String ip : other) {
-                          if (ip.startsWith("10.") || ip.startsWith("26.") || ip.startsWith("25.") || ip.startsWith("172.")) all.add(ip);
-                      }
-                      all.addAll(other);
-                      all.addAll(lan);
-                      JSONArray arr = new JSONArray();
-                      for (String s : all) arr.put(s);
-                      return arr;
+                      for (String ip : other) if (ip.startsWith("10.") || ip.startsWith("26.") || ip.startsWith("25.") || ip.startsWith("172.")) all.add(ip);
+                      all.addAll(other); all.addAll(lan);
+                      JSONArray arr = new JSONArray(); for (String s : all) arr.put(s); return arr;
                   }
 
                   static class Client {
-                      final String id;
-                      final Socket sock;
-                      final InputStream in;
-                      final OutputStream out;
-                      volatile boolean alive = true;
-                      volatile String name;
-                      volatile boolean ready = false;
-                      final boolean isLocal;
-                      final Object writeLock = new Object();
-
+                      final String id; final Socket sock; final InputStream in; final OutputStream out;
+                      volatile boolean alive = true; volatile String name; volatile boolean ready = false;
+                      final boolean isLocal; final Object writeLock = new Object();
                       Client(String id, Socket sock, InputStream in, OutputStream out, boolean isHost, boolean isLocal) {
                           this.id = id; this.sock = sock; this.in = in; this.out = out; this.isLocal = isLocal;
                           this.name = isHost ? "房主" : ("民兵" + id);
                       }
-
-                      void sendText(String text) throws IOException {
-                          sendFrame(0x1, text.getBytes(StandardCharsets.UTF_8));
-                      }
-
+                      void sendText(String text) throws IOException { sendFrame(0x1, text.getBytes(StandardCharsets.UTF_8)); }
                       void sendFrame(int opcode, byte[] payload) throws IOException {
                           synchronized (writeLock) {
                               out.write(0x80 | opcode);
                               if (payload.length < 126) out.write(payload.length);
-                              else if (payload.length < 65536) {
-                                  out.write(126);
-                                  out.write((payload.length >> 8) & 0xFF);
-                                  out.write(payload.length & 0xFF);
-                              } else {
-                                  out.write(127);
-                                  long len = payload.length;
-                                  for (int i = 7; i >= 0; i--) out.write((int) ((len >> (8 * i)) & 0xFF));
-                              }
-                              out.write(payload);
-                              out.flush();
+                              else if (payload.length < 65536) { out.write(126); out.write((payload.length >> 8) & 0xFF); out.write(payload.length & 0xFF); }
+                              else { out.write(127); long len = payload.length; for (int i = 7; i >= 0; i--) out.write((int) ((len >> (8 * i)) & 0xFF)); }
+                              out.write(payload); out.flush();
                           }
                       }
-
-                      void close() {
-                          alive = false;
-                          try { sock.close(); } catch (Exception ignored) {}
-                      }
+                      void close() { alive = false; try { sock.close(); } catch (Exception ignored) {} }
                   }
               }
           }
@@ -703,8 +532,8 @@ jobs:
       - name: Create Release
         uses: softprops/action-gh-release@v1
         with:
-          tag_name: v2.1
-          name: gb-lan-apk v2.1 (修复联机握手)
+          tag_name: v4.0
+          name: gb-lan-apk v4.0 (地形/联机/远程动画修复)
           files: app/build/outputs/apk/debug/app-debug.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
