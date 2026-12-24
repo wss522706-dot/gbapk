@@ -13,3 +13,10 @@ createNest(  8, -122, 300, 'c1');
 // mountain_road 钟楼坡道 x 16(h2) -> x 24(h5)，方向正确
 makeRamp(20, -94, 8, 4, 'x', 1, 2.0, 5.0);
 // 同样删除重复 tg 钟楼块
+createBarricade(0, -33, 22, 240, 'gate1', 44);     // 瘟疫战线入口
+createBarricade(0, -56, 8, 380, 'bridge', 16);     // 石桥
+createBarricade(0, -105, 22, 420, 'campgate', 48); // 军营
+// 山地
+createBarricade(0, -34, 14, 280, 'b1', 28);
+createBarricade(0, -62, 12, 360, 'bridge', 32);
+createBarricade(0, -106, 18, 420, 'b2', 36);
