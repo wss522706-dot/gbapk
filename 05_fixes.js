@@ -31,3 +31,17 @@ function stepEntityPhysics(e, dt, radius) {
 
   if (e.mesh && e.mesh.position) e.mesh.position.set(e.x, e.y, e.z);
 }
+function handleHammerBarricade(barricade, amount) {
+  if (!barricade || !barricade.active) return;
+
+  const isDefense = (currentMode === 'defense' || currentMode === 'horde');
+  if (isDefense) {
+    barricade.hp = Math.min(barricade.maxHp, barricade.hp + (amount || 40));
+    Sound.hammer();
+    showToast(`修理路障 ${Math.round(barricade.hp)}/${barricade.maxHp}`);
+  } else {
+    barricade.hp = Math.max(0, barricade.hp - (amount || 35));
+    Sound.hitWood();
+    if (barricade.hp <= 0) destroyBarricade(barricade);
+  }
+}
