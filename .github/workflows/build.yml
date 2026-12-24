@@ -20,7 +20,7 @@ jobs:
 
       - name: Prepare project files
         run: |
-          mkdir -p app/src/main/java/com/example/gblan app/src/main/assets/js
+        mkdir -p app/src/main/java/com/example/gblan app/src/main/assets/js
 if [ ! -f index.html ]; then echo "ERROR: index.html not found in repo root"; exit 1; fi
 cp index.html app/src/main/assets/index.html
 if [ -d js ]; then cp js/*.js app/src/main/assets/js/; fi
