@@ -20,3 +20,4 @@ createBarricade(0, -105, 22, 420, 'campgate', 48); // 军营
 createBarricade(0, -34, 14, 280, 'b1', 28);
 createBarricade(0, -62, 12, 360, 'bridge', 32);
 createBarricade(0, -106, 18, 420, 'b2', 36);
+destroyBarricade(b); // 而不是只改 hp/visible
