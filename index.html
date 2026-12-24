@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>内脏与黑火药：瘟疫战线</title>
+<title>内脏与黑火药：瘟疫战线 v4</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
   html,body{width:100%;height:100%;overflow:hidden;background:#0f1218;font-family:"Microsoft YaHei",sans-serif;touch-action:none}
@@ -82,10 +82,10 @@
   #hitMarker::after{top:50%;left:0;height:3px;width:100%;transform:translateY(-50%)}
   #hitMarker.kill::before,#hitMarker.kill::after{background:#ff4433}
 
-  .top-left{position:fixed;top:max(8px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:4px;max-width:44vw}
-  .hud-tag{background:rgba(18,22,28,.82);border:1px solid rgba(255,255,255,.22);color:#f5ead6;font-size:clamp(10px,1.55vh,13px);padding:4px 9px;border-radius:8px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .top-left{position:fixed;top:max(8px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:4px;max-width:46vw}
+  .hud-tag{background:rgba(18,22,28,.82);border:1px solid rgba(255,255,255,.22);color:#f5ead6;font-size:clamp(10px,1.55vh,13px);padding:4px 9px;border-radius:8px;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .hud-tag b{color:#ffcf70}
-  .barricade-tag{background:rgba(24,46,32,.86);border:1px solid #63c487;color:#e3ffec;font-size:clamp(10px,1.55vh,13px);padding:4px 9px;border-radius:8px;display:flex;align-items:center;gap:6px}
+  .barricade-tag{background:rgba(24,46,32,.86);border:1px solid #63c487;color:#e3ffec;font-size:clamp(10px,1.55vh,13px);padding:4px 9px;border-radius:8px;display:flex;align-items:center;gap:6px;white-space:nowrap}
   .barricade-tag b{color:#8dffb3}
   .ally-tag{background:rgba(22,38,64,.86);border:1px solid #6da8e8;color:#e7f2ff;font-size:clamp(10px,1.55vh,13px);padding:4px 9px;border-radius:8px}
   .ally-tag b{color:#9ccaff}
@@ -94,7 +94,7 @@
   .wave-banner.prepare{background:rgba(28,70,110,.92);border-color:#8cc8ff;color:#e7f4ff}
   .wave-banner.advance{background:rgba(28,92,62,.94);border-color:#7de3a8;color:#e9fff1}
   .wave-banner.warning{background:rgba(165,20,14,.96)}
-  .sub-banner{position:fixed;top:calc(max(8px,env(safe-area-inset-top)) + 32px);left:50%;transform:translateX(-50%);background:rgba(16,20,26,.82);border:1px solid rgba(255,220,160,.4);color:#ffe8bf;padding:4px 13px;border-radius:14px;font-size:clamp(10.5px,1.55vh,13px);white-space:nowrap;max-width:78vw;overflow:hidden;text-overflow:ellipsis;font-weight:bold}
+  .sub-banner{position:fixed;top:calc(max(8px,env(safe-area-inset-top)) + 32px);left:50%;transform:translateX(-50%);background:rgba(16,20,26,.82);border:1px solid rgba(255,220,160,.4);color:#ffe8bf;padding:4px 13px;border-radius:14px;font-size:clamp(10.5px,1.55vh,13px);white-space:nowrap;max-width:80vw;overflow:hidden;text-overflow:ellipsis;font-weight:bold}
   .boss-bar-wrap{position:fixed;top:calc(max(8px,env(safe-area-inset-top)) + 62px);left:50%;transform:translateX(-50%);width:min(340px,48vw);height:14px;background:rgba(15,15,18,.86);border:2px solid #c7493a;border-radius:7px;overflow:hidden;display:none}
   .boss-bar-fill{height:100%;width:100%;background:linear-gradient(90deg,#a81b1b,#ff6644)}
   .boss-bar-label{position:fixed;top:calc(max(8px,env(safe-area-inset-top)) + 78px);left:50%;transform:translateX(-50%);color:#ffb9a8;font-size:11px;font-weight:bold;text-shadow:0 1px 3px #000;display:none;pointer-events:none}
@@ -127,7 +127,7 @@
   .right-action-row{display:flex;align-items:center;gap:10px;padding-right:max(14px,calc(env(safe-area-inset-right) + 12px))}
   .jump-btn{width:clamp(48px,10.5vh,60px);height:clamp(48px,10.5vh,60px);border-radius:50%;background:rgba(55,105,165,.9);border:2px solid rgba(255,255,255,.65);color:#fff;font-size:clamp(13px,2.1vh,17px);font-weight:bold;display:flex;align-items:center;justify-content:center;touch-action:none;box-shadow:0 4px 12px rgba(0,0,0,.45)}
   .jump-btn:active{filter:brightness(1.3);transform:scale(.95)}
-  .interact-btn{width:clamp(52px,11.5vh,66px);height:clamp(52px,11.5vh,66px);border-radius:50%;background:rgba(220,160,50,.92);border:2px solid #ffe3a3;color:#221500;font-size:clamp(11px,1.7vh,13px);font-weight:bold;display:none;align-items:center;justify-content:center;text-align:center;line-height:1.2;padding:4px;touch-action:none;box-shadow:0 4px 12px rgba(0,0,0,.45)}
+  .interact-btn{width:clamp(56px,12.5vh,72px);height:clamp(56px,12.5vh,72px);border-radius:50%;background:rgba(220,160,50,.95);border:2px solid #ffe3a3;color:#221500;font-size:clamp(10.5px,1.6vh,12.5px);font-weight:bold;display:none;align-items:center;justify-content:center;text-align:center;line-height:1.2;padding:5px;touch-action:none;box-shadow:0 4px 12px rgba(0,0,0,.45)}
   .interact-btn:active{filter:brightness(1.2)}
   .attack-btn{width:clamp(140px,22vw,218px);height:clamp(52px,9.2vh,72px);background:linear-gradient(180deg,rgba(225,100,88,.96),rgba(165,42,34,.97));border:2px solid #1b0806;border-right:none;border-bottom:none;border-radius:clamp(14px,2.4vh,20px) 0 0 0;display:flex;align-items:center;justify-content:center;font-size:clamp(21px,4vh,30px);color:#fff;font-weight:bold;touch-action:none;text-shadow:0 2px 3px rgba(0,0,0,.5)}
   .attack-btn:active{filter:brightness(.85)}
@@ -144,12 +144,12 @@
 <div class="rotate-tip">
   <div class="icon">📱</div>
   <div style="font-size:16px;font-weight:bold;">请横屏游玩</div>
-  <div style="font-size:13px;opacity:.75;">坡道高台 / 修建设施 / 救援NPC / 敲钟引尸 / 10人联机</div>
+  <div style="font-size:13px;opacity:.75;">修复地形 / 俯仰射击 / 客机同步 / 远端动画</div>
 </div>
 
 <div id="mainMenu">
   <h1>内脏与黑火药</h1>
-  <div class="sub">GUTS & BLACKPOWDER · 瘟疫战线 v3</div>
+  <div class="sub">GUTS & BLACKPOWDER · 瘟疫战线 v4</div>
   <div class="menu-btns">
     <button class="menu-btn advance" id="btnStartCampaign" type="button">战役推进 · 瘟疫战线</button>
     <button class="menu-btn" id="btnStartDefense" type="button">要塞防守 · 12波尸潮</button>
@@ -162,12 +162,10 @@
 
 <div id="helpPanel">
   <div class="help-box">
-    <h2>玩法说明（v3 地形与任务版）</h2>
-    <p><b>地形与碰撞：</b>地图有坡道、高台、石桥和钟楼，只能沿坡道上高处；建筑、墙、箱子、木桶、拒马等都有实体碰撞，无法穿过。</p>
-    <p><b>推进模式：</b>一路推进完成阶段任务：修发电机/绞盘/大门、救出被困 NPC、爬坡上钟楼敲钟引开尸潮、摧毁感染源，最后击败瘟疫主教。右上/右侧会出现“互动”按钮，靠近目标按住/点击。</p>
-    <p><b>防守模式：</b>守住路障撑过 12 波尸潮，第6波精英军官、第12波瘟疫尸王；后方火炮自动支援。可爬城墙高台/敲钟辅助。</p>
-    <p><b>联机大厅：</b>房主开房后在大厅选择模式与对应地图；房员准备后房主才能开始；可聊天、踢人，最多10人。</p>
-    <p><b>武器：</b>军刀、滑膛枪、手枪、工兵锤（修/破路障、拆感染源、重击）。</p>
+    <h2>玩法说明（v4 修复版）</h2>
+    <p><b>地形：</b>坡道为石阶，高台/房屋/箱子/桶/树都有碰撞；不可穿墙。</p>
+    <p><b>交互：</b>靠近发光设备（发电机/绞盘/大门/钟楼/被困NPC）按「互动」按钮或 G 键；高台需走坡道上。</p>
+    <p><b>联机：</b>房主开房选模式和对应地图；房员准备后开始。客机可正常开枪/砍怪/互动，僵尸会攻击客机，房主同步伤害。</p>
     <button class="close-help" id="btnCloseHelp" type="button">知道了</button>
   </div>
 </div>
@@ -175,7 +173,7 @@
 <div id="lanPanel">
   <div class="lan-box">
     <h2>局域网联机入口</h2>
-    <p>房主点“开房间（本机）”；客机输入房主大厅里显示的 IP（如 10.8.0.86 或 ws://10.8.0.86:8080）后点“加入房间”。</p>
+    <p>房主点“开房间（本机）”；客机输入大厅显示的 IP 加入。</p>
     <label>昵称</label>
     <input class="lan-input" id="lanName" type="text" value="民兵" maxlength="12">
     <label>客机填房主 IP 或完整 ws 地址</label>
@@ -309,10 +307,7 @@ const Sound = (() => {
       if (!ctx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return null;
-        ctx = new AC();
-        master = ctx.createGain();
-        master.gain.value = 0.42;
-        master.connect(ctx.destination);
+        ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.42; master.connect(ctx.destination);
         const len = Math.floor(ctx.sampleRate * 0.8);
         noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
         const d = noiseBuf.getChannelData(0);
@@ -327,28 +322,20 @@ const Sound = (() => {
       const c = ensure(); if (!c || muted || !noiseBuf) return;
       const t = c.currentTime + delay;
       const src = c.createBufferSource(); src.buffer = noiseBuf;
-      const flt = c.createBiquadFilter(); flt.type = type;
-      flt.frequency.setValueAtTime(f0, t);
+      const flt = c.createBiquadFilter(); flt.type = type; flt.frequency.setValueAtTime(f0, t);
       if (f1 && f1 !== f0) flt.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
-      const g = c.createGain();
-      g.gain.setValueAtTime(gain, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      src.connect(flt); flt.connect(g); g.connect(master);
-      src.start(t); src.stop(t + dur + 0.02);
+      const g = c.createGain(); g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      src.connect(flt); flt.connect(g); g.connect(master); src.start(t); src.stop(t + dur + 0.02);
     } catch (e) {}
   }
   function tone(type, f0, f1, dur, gain, delay = 0) {
     try {
       const c = ensure(); if (!c || muted) return;
       const t = c.currentTime + delay;
-      const osc = c.createOscillator(); osc.type = type;
-      osc.frequency.setValueAtTime(f0, t);
+      const osc = c.createOscillator(); osc.type = type; osc.frequency.setValueAtTime(f0, t);
       if (f1 && f1 !== f0) osc.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
-      const g = c.createGain();
-      g.gain.setValueAtTime(gain, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      osc.connect(g); g.connect(master);
-      osc.start(t); osc.stop(t + dur + 0.02);
+      const g = c.createGain(); g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      osc.connect(g); g.connect(master); osc.start(t); osc.stop(t + dur + 0.02);
     } catch (e) {}
   }
   return {
@@ -404,7 +391,7 @@ function makeSkyTexture() {
   const t = new THREE.CanvasTexture(c); if (THREE.sRGBEncoding) t.encoding = THREE.sRGBEncoding; return t;
 }
 scene.background = makeSkyTexture();
-scene.fog = new THREE.Fog(0x343c46, 46, 140);
+scene.fog = new THREE.Fog(0x343c46, 50, 145);
 
 const camera = new THREE.PerspectiveCamera(68, 1, .04, 320);
 camera.rotation.order = 'YXZ'; scene.add(camera);
@@ -476,6 +463,7 @@ const MAT = {
   wood: new THREE.MeshStandardMaterial({ map: woodTex, roughness: .74, metalness: .02 }),
   darkWood: new THREE.MeshStandardMaterial({ map: darkWoodTex, roughness: .78, metalness: .02 }),
   stone: new THREE.MeshStandardMaterial({ map: stoneTex, roughness: .9, metalness: .04 }),
+  stoneDark: new THREE.MeshStandardMaterial({ color: 0x555c63, roughness: .92 }),
   roof: new THREE.MeshStandardMaterial({ color: 0x5a241c, roughness: .85 }),
   tent: new THREE.MeshStandardMaterial({ color: 0xbfb18f, roughness: .9, side: THREE.DoubleSide }),
   water: new THREE.MeshStandardMaterial({ color: 0x233c4e, roughness: .25, metalness: .15, transparent: true, opacity: .86 }),
@@ -498,7 +486,7 @@ const MAT = {
   nestGlow: new THREE.MeshBasicMaterial({ color: 0xff4a2a, transparent: true, opacity: .45, side: THREE.DoubleSide }),
   flag: new THREE.MeshStandardMaterial({ map: makeFlagTexture(), roughness: .8, side: THREE.DoubleSide }),
   marker: new THREE.MeshBasicMaterial({ color: 0xffb347, transparent: true, opacity: .34, side: THREE.DoubleSide, depthWrite: false }),
-  interactGlow: new THREE.MeshBasicMaterial({ color: 0x7fe4ff, transparent: true, opacity: .5, side: THREE.DoubleSide })
+  interactGlow: new THREE.MeshBasicMaterial({ color: 0x7fe4ff, transparent: true, opacity: .45, side: THREE.DoubleSide })
 };
 const geoCache = {};
 function boxGeo(w, h, d) { const k = 'b' + w + '_' + h + '_' + d; return geoCache[k] || (geoCache[k] = new THREE.BoxGeometry(w, h, d)); }
@@ -508,14 +496,14 @@ function coneGeo(r, h, s = 8) { const k = 'k' + r + '_' + h + '_' + s; return ge
 function setShadow(o) { o.traverse(c => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } }); }
 function addShadowDisc(parent, r = .44) { const d = new THREE.Mesh(new THREE.CircleGeometry(r, 12), MAT.shadowDisc); d.rotation.x = -Math.PI / 2; d.position.y = .025; parent.add(d); }
 
-/* ============ 3. 世界容器 / 地形与碰撞系统 ============ */
+/* ============ 3. 地形与碰撞系统（重做，避免错乱） ============ */
 const worldGroup = new THREE.Group();
 scene.add(worldGroup);
 
 let terrainPlats = []; // {x1,x2,z1,z2,h}
-let terrainRamps = []; // {x1,x2,z1,z2,axis:'x'|'z',dir:1|-1,h0,h1}
-let colliders = [];    // {type:'box',x,z,hw,hd,h,top} or {type:'cyl',x,z,r,h}
-const worldBound = { xMin: -45.5, xMax: 45.5, zMin: -168, zMax: 14.5 };
+let terrainRamps = []; // {x1,x2,z1,z2,axis,dir,h0,h1}
+let colliders = [];    // 建筑/道具碰撞
+const worldBound = { xMin: -42, xMax: 42, zMin: -165, zMax: 14 };
 let currentMapId = 'plague_front';
 let braziers = [], flags = [], nests = [], campBars = [], supplyPoints = [], cannons = [], interactables = [], rescueNpcs = [];
 let defenseBarricade = null;
@@ -542,8 +530,7 @@ function getTerrainHeight(x, z) {
         if (r.dir < 0) t = 1 - t;
       }
       t = Math.max(0, Math.min(1, t));
-      const rh = r.h0 + (r.h1 - r.h0) * t;
-      h = Math.max(h, rh);
+      h = Math.max(h, r.h0 + (r.h1 - r.h0) * t);
     }
   }
   return h;
@@ -558,23 +545,18 @@ function addBoxCollider(x, z, w, d, h, y0 = 0) {
 function addCylCollider(x, z, r, h, y0 = 0) {
   colliders.push({ type: 'cyl', x, z, r, h, y0, top: y0 + h });
 }
-
 function resolveCircleCollision(pos, radius, footY) {
-  // 返回调整后的 {x,z,hit}
   let x = pos.x, z = pos.z, hit = false;
   for (const c of colliders) {
-    if (footY >= c.top - 0.25) continue; // 从上方跨过/站在上面不挡
+    if (footY >= c.top - 0.3) continue;
     if (c.type === 'box') {
       const dx = x - c.x, dz = z - c.z;
       const ox = c.hw + radius - Math.abs(dx);
       const oz = c.hd + radius - Math.abs(dz);
       if (ox > 0 && oz > 0) {
         hit = true;
-        if (ox < oz) {
-          x = c.x + Math.sign(dx || 1) * (c.hw + radius);
-        } else {
-          z = c.z + Math.sign(dz || 1) * (c.hd + radius);
-        }
+        if (ox < oz) x = c.x + Math.sign(dx || 1) * (c.hw + radius);
+        else z = c.z + Math.sign(dz || 1) * (c.hd + radius);
       }
     } else if (c.type === 'cyl') {
       const dx = x - c.x, dz = z - c.z;
@@ -591,23 +573,11 @@ function resolveCircleCollision(pos, radius, footY) {
   return { x, z, hit };
 }
 
-/* ============ 4. 构建工具（建筑/箱子/地形视觉） ============ */
+/* ============ 4. 干净的视觉构建器 ============ */
 function clearWorld() {
-  while (worldGroup.children.length) {
-    const c = worldGroup.children[0];
-    worldGroup.remove(c);
-  }
-  terrainPlats = [];
-  terrainRamps = [];
-  colliders = [];
-  braziers = [];
-  flags = [];
-  nests = [];
-  campBars = [];
-  supplyPoints = [];
-  cannons = [];
-  interactables = [];
-  rescueNpcs = [];
+  while (worldGroup.children.length) worldGroup.remove(worldGroup.children[0]);
+  terrainPlats = []; terrainRamps = []; colliders = [];
+  braziers = []; flags = []; nests = []; campBars = []; supplyPoints = []; cannons = []; interactables = []; rescueNpcs = [];
   defenseBarricade = null;
   for (let i = enemies.length - 1; i >= 0; i--) removeEnemyAt(i);
   for (const a of allies) scene.remove(a.mesh.group);
@@ -622,70 +592,57 @@ function clearWorld() {
   pickups.length = 0;
 }
 
-function addVisualBox(x, y, z, w, h, d, mat, rot = 0, shadow = true) {
+function addVisualBox(x, y, z, w, h, d, mat, rot = 0) {
   const m = new THREE.Mesh(boxGeo(w, h, d), mat);
-  m.position.set(x, y + h / 2, z);
-  m.rotation.y = rot;
-  if (shadow) setShadow(m);
-  worldGroup.add(m);
-  return m;
+  m.position.set(x, y + h / 2, z); m.rotation.y = rot; setShadow(m); worldGroup.add(m); return m;
 }
 
-function addGroundSlab(x, z, w, d, mat, y = 0.03) {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.06, d), mat);
-  m.position.set(x, y, z); m.receiveShadow = true; worldGroup.add(m);
-  return m;
-}
-
-// 高台：顶部石面 + 侧壁；增加视觉，不额外阻挡顶部（由地形高度控制）
-function buildPlatformVisual(x, z, w, d, h, matTop = MAT.stone, matSide = MAT.stone) {
+// 平台：实心石台，顶面准确
+function buildPlatform(x, z, w, d, h) {
   if (h <= 0.05) return;
-  const side = new THREE.Mesh(boxGeo(w, h, d), matSide);
-  side.position.set(x, h / 2, z); setShadow(side); worldGroup.add(side);
-  const top = new THREE.Mesh(boxGeo(w + 0.2, 0.12, d + 0.2), matTop);
-  top.position.set(x, h + 0.02, z); top.receiveShadow = true; worldGroup.add(top);
-  // 高台侧壁阻挡低于顶面的玩家（防止从侧面钻进平台内部）
-  addBoxCollider(x, z, w, d, h);
+  const base = new THREE.Mesh(boxGeo(w, h, d), MAT.stone);
+  base.position.set(x, h / 2, z); setShadow(base); base.receiveShadow = true; worldGroup.add(base);
+  // 顶部石板薄层，略微突出
+  const top = new THREE.Mesh(boxGeo(w + 0.15, 0.1, d + 0.15), MAT.stoneDark);
+  top.position.set(x, h + 0.01, z); top.receiveShadow = true; worldGroup.add(top);
 }
-// 坡道视觉：根据轴和方向旋转盒子，并增加两侧护栏碰撞可选
-function buildRampVisual(x, z, w, d, axis, dir, h0, h1, mat = MAT.stone) {
+// 石阶坡道：逐级石阶，顶部严格匹配高度函数
+function buildStairRamp(x, z, w, d, axis, dir, h0, h1) {
   const len = axis === 'z' ? d : w;
   const width = axis === 'z' ? w : d;
-  const dh = Math.abs(h1 - h0);
-  const slopeLen = Math.hypot(len, dh);
-  const angle = Math.atan2(dh, len) * (h1 > h0 ? 1 : -1);
-  // 用薄盒子模拟斜面
-  const ramp = new THREE.Mesh(new THREE.BoxGeometry(width, 0.18, slopeLen), mat);
-  ramp.position.set(x, (h0 + h1) / 2, z);
-  ramp.rotation.y = axis === 'x' ? Math.PI / 2 : 0;
-  if (axis === 'z') {
-    ramp.rotation.x = dir > 0 ? -Math.atan2(h1 - h0, len) : Math.atan2(h1 - h0, len);
-  } else {
-    ramp.rotation.z = dir > 0 ? Math.atan2(h1 - h0, len) : -Math.atan2(h1 - h0, len);
+  const steps = Math.max(4, Math.round(Math.abs(h1 - h0) / 0.28) + Math.max(3, Math.round(len / 1.0)));
+  const stepLen = len / steps;
+  for (let i = 0; i < steps; i++) {
+    let tCenter, cx = x, cz = z;
+    if (axis === 'z') {
+      const z1 = z - d / 2, z2 = z + d / 2;
+      cz = z1 + (i + 0.5) * stepLen;
+      let t = (cz - z1) / d;
+      if (dir < 0) t = 1 - t;
+      tCenter = t;
+    } else {
+      const x1 = x - w / 2, x2 = x + w / 2;
+      cx = x1 + (i + 0.5) * stepLen;
+      let t = (cx - x1) / w;
+      if (dir < 0) t = 1 - t;
+      tCenter = t;
+    }
+    const sh = Math.max(0.25, h0 + (h1 - h0) * tCenter);
+    const geoW = axis === 'z' ? w : stepLen + 0.06;
+    const geoD = axis === 'z' ? stepLen + 0.06 : d;
+    const step = new THREE.Mesh(boxGeo(geoW, sh, geoD), MAT.stone);
+    step.position.set(cx, sh / 2, cz);
+    setShadow(step); step.receiveShadow = true; worldGroup.add(step);
   }
-  setShadow(ramp); worldGroup.add(ramp);
 }
-
-// 建筑：房屋 + 碰撞（不可穿墙），门洞留可进入？为简化，房屋实体碰撞并带门视觉但不可穿（避免卡任务）
-function addHouse(x, z, w = 7, d = 6, h = 3.6, rot = 0) {
-  const g = new THREE.Group();
-  const base = new THREE.Mesh(boxGeo(w, h, d), MAT.stone); base.position.y = h / 2; g.add(base);
-  [[-w / 2, -d / 2], [w / 2, -d / 2], [-w / 2, d / 2], [w / 2, d / 2]].forEach(([px, pz]) => {
-    const post = new THREE.Mesh(boxGeo(.18, h + .3, .18), MAT.darkWood); post.position.set(px, (h + .3) / 2, pz); g.add(post);
-  });
-  const rl = new THREE.Mesh(boxGeo(w * .62, .12, d + .4), MAT.roof); rl.position.set(-w * .25, h + .6, 0); rl.rotation.z = .45;
-  const rr = new THREE.Mesh(boxGeo(w * .62, .12, d + .4), MAT.roof); rr.position.set(w * .25, h + .6, 0); rr.rotation.z = -.45;
-  const door = new THREE.Mesh(boxGeo(1.1, 2, .12), MAT.darkWood); door.position.set(0, 1, d / 2 + .06);
-  const win1 = new THREE.Mesh(boxGeo(1.0, 1.0, .12), MAT.black); win1.position.set(-w * .3, 2.1, d / 2 + .06);
-  const win2 = win1.clone(); win2.position.x = w * .3;
-  const chimney = new THREE.Mesh(boxGeo(.7, 1.8, .7), MAT.stone); chimney.position.set(w * .28, h + 1.6, -d * .25);
-  g.add(rl, rr, door, win1, win2, chimney);
-  g.position.set(x, 0, z); g.rotation.y = rot;
-  setShadow(g); worldGroup.add(g);
-  // 碰撞：用轴对齐盒（rot 限制 0 或小角度时近似）
-  const cw = Math.abs(Math.cos(rot)) * w + Math.abs(Math.sin(rot)) * d;
-  const cd = Math.abs(Math.sin(rot)) * w + Math.abs(Math.cos(rot)) * d;
-  addBoxCollider(x, z, cw * 0.92, cd * 0.92, h + 1.2);
+// 高台 + 坡道一体构建
+function makeElevated(x, z, w, d, h) {
+  addPlat(x, z, w, d, h);
+  buildPlatform(x, z, w, d, h);
+}
+function makeRamp(x, z, w, d, axis, dir, h0, h1) {
+  addRamp(x, z, w, d, axis, dir, h0, h1);
+  buildStairRamp(x, z, w, d, axis, dir, h0, h1);
 }
 
 function addWall(x, z, w, h, d, rot = 0, crenels = true) {
@@ -699,20 +656,42 @@ function addWall(x, z, w, h, d, rot = 0, crenels = true) {
     }
   }
   g.position.set(x, 0, z); g.rotation.y = rot; setShadow(g); worldGroup.add(g);
-  addBoxCollider(x, z, w * Math.abs(Math.cos(rot)) + d * Math.abs(Math.sin(rot)), w * Math.abs(Math.sin(rot)) + d * Math.abs(Math.cos(rot)), h + 0.5);
+  const cw = Math.abs(Math.cos(rot)) * w + Math.abs(Math.sin(rot)) * d;
+  const cd = Math.abs(Math.sin(rot)) * w + Math.abs(Math.cos(rot)) * d;
+  addBoxCollider(x, z, cw, cd, h + 0.5);
 }
 
+function addHouse(x, z, w = 7, d = 6, h = 3.6, rot = 0) {
+  const y0 = getTerrainHeight(x, z);
+  const g = new THREE.Group();
+  const base = new THREE.Mesh(boxGeo(w, h, d), MAT.stone); base.position.y = h / 2; g.add(base);
+  [[-w / 2, -d / 2], [w / 2, -d / 2], [-w / 2, d / 2], [w / 2, d / 2]].forEach(([px, pz]) => {
+    const post = new THREE.Mesh(boxGeo(.18, h + .3, .18), MAT.darkWood); post.position.set(px, (h + .3) / 2, pz); g.add(post);
+  });
+  const rl = new THREE.Mesh(boxGeo(w * .62, .12, d + .4), MAT.roof); rl.position.set(-w * .25, h + .6, 0); rl.rotation.z = .45;
+  const rr = new THREE.Mesh(boxGeo(w * .62, .12, d + .4), MAT.roof); rr.position.set(w * .25, h + .6, 0); rr.rotation.z = -.45;
+  const door = new THREE.Mesh(boxGeo(1.1, 2, .12), MAT.darkWood); door.position.set(0, 1, d / 2 + .06);
+  const win1 = new THREE.Mesh(boxGeo(1.0, 1.0, .12), MAT.black); win1.position.set(-w * .3, 2.1, d / 2 + .06);
+  const win2 = win1.clone(); win2.position.x = w * .3;
+  g.add(rl, rr, door, win1, win2);
+  g.position.set(x, y0, z); g.rotation.y = rot; setShadow(g); worldGroup.add(g);
+  const cw = Math.abs(Math.cos(rot)) * w + Math.abs(Math.sin(rot)) * d;
+  const cd = Math.abs(Math.sin(rot)) * w + Math.abs(Math.cos(rot)) * d;
+  addBoxCollider(x, z, cw * 0.9, cd * 0.9, h + 0.8, y0);
+}
 function addCrate(x, z, size = 1.1, rot = .2) {
+  const y0 = getTerrainHeight(x, z);
   const g = new THREE.Group();
   const body = new THREE.Mesh(boxGeo(size, size, size), MAT.wood); body.position.y = size / 2; g.add(body);
   const t = .08;
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
     const p = new THREE.Mesh(boxGeo(t, size, t), MAT.darkWood); p.position.set(sx * size / 2, size / 2, sz * size / 2); g.add(p);
   });
-  g.position.set(x, 0, z); g.rotation.y = rot; setShadow(g); worldGroup.add(g);
-  addBoxCollider(x, z, size * 0.92, size * 0.92, size);
+  g.position.set(x, y0, z); g.rotation.y = rot; setShadow(g); worldGroup.add(g);
+  addBoxCollider(x, z, size * 0.92, size * 0.92, size, y0);
 }
 function addBarrel(x, z) {
+  const y0 = getTerrainHeight(x, z);
   const g = new THREE.Group();
   const mid = new THREE.Mesh(cylGeo(.44, .44, .44, 12), MAT.wood); mid.position.y = .5;
   const top = new THREE.Mesh(cylGeo(.37, .43, .3, 12), MAT.wood); top.position.y = .87;
@@ -720,57 +699,52 @@ function addBarrel(x, z) {
   g.add(mid, top, bot);
   const hg = new THREE.TorusGeometry(.44, .025, 6, 14);
   [.22, .5, .78].forEach(y => { const h = new THREE.Mesh(hg, MAT.darkSteel); h.rotation.x = Math.PI / 2; h.position.y = y; g.add(h); });
-  g.position.set(x, 0, z); setShadow(g); worldGroup.add(g);
-  addCylCollider(x, z, .46, 1.05);
+  g.position.set(x, y0, z); setShadow(g); worldGroup.add(g);
+  addCylCollider(x, z, .46, 1.05, y0);
 }
-function addBrazier(x, z, y = 0) {
+function addBrazier(x, z) {
+  const y0 = getTerrainHeight(x, z);
   const g = new THREE.Group();
   const base = new THREE.Mesh(cylGeo(.26, .32, .16, 8), MAT.darkSteel); base.position.y = .08;
   const stand = new THREE.Mesh(cylGeo(.09, .14, 1.05, 8), MAT.darkSteel); stand.position.y = .65;
   const bowl = new THREE.Mesh(cylGeo(.38, .22, .24, 10), MAT.darkSteel); bowl.position.y = 1.22;
   const flame = new THREE.Mesh(coneGeo(.18, .52, 6), MAT.fire); flame.position.y = 1.6;
   const core = new THREE.Mesh(coneGeo(.1, .34, 6), MAT.fireCore); core.position.y = 1.5;
-  g.add(base, stand, bowl, flame, core); g.position.set(x, y, z); setShadow(g); worldGroup.add(g);
-  braziers.push({ flame, core, x, z });
-  addCylCollider(x, z, .38, 1.2, y);
+  g.add(base, stand, bowl, flame, core); g.position.set(x, y0, z); setShadow(g); worldGroup.add(g);
+  braziers.push({ flame, core, x, z, y: y0 });
+  addCylCollider(x, z, .38, 1.2, y0);
 }
-function addFlag(x, z, poleH = 5.2, y = 0) {
+function addFlag(x, z, poleH = 5.2) {
+  const y0 = getTerrainHeight(x, z);
   const g = new THREE.Group();
   const pole = new THREE.Mesh(cylGeo(.06, .08, poleH, 8), MAT.darkWood); pole.position.y = poleH / 2;
   const finial = new THREE.Mesh(coneGeo(.09, .24, 6), MAT.brass); finial.position.y = poleH + .12;
   const fg = new THREE.PlaneGeometry(2.2, 1.4, 8, 4);
   const fm = new THREE.Mesh(fg, MAT.flag); fm.position.set(1.15, poleH - .9, 0);
-  g.add(pole, finial, fm); g.position.set(x, y, z); setShadow(g); worldGroup.add(g);
+  g.add(pole, finial, fm); g.position.set(x, y0, z); setShadow(g); worldGroup.add(g);
   flags.push({ mesh: fm, base: fg.attributes.position.array.slice(), phase: Math.random() * 6 });
 }
-function addTent(x, z, rot = 0) {
-  const g = new THREE.Group();
-  const p1 = new THREE.Mesh(cylGeo(.06, .06, 2.2, 6), MAT.darkWood); p1.position.set(0, 1.1, -1.2);
-  const p2 = p1.clone(); p2.position.z = 1.2;
-  const rl = new THREE.Mesh(boxGeo(2.2, .08, 2.8), MAT.tent); rl.position.set(-.65, 1.55, 0); rl.rotation.z = .62;
-  const rr = new THREE.Mesh(boxGeo(2.2, .08, 2.8), MAT.tent); rr.position.set(.65, 1.55, 0); rr.rotation.z = -.62;
-  const back = new THREE.Mesh(boxGeo(2.1, 1.8, .08), MAT.tent); back.position.set(0, .95, -1.35);
-  g.add(p1, p2, rl, rr, back); g.position.set(x, 0, z); g.rotation.y = rot; setShadow(g); worldGroup.add(g);
-  addBoxCollider(x, z, 2.2, 2.6, 1.8);
-}
 function addDeadTree(x, z) {
+  const y0 = getTerrainHeight(x, z);
   const g = new THREE.Group();
   const trunk = new THREE.Mesh(cylGeo(.16, .32, 3.8, 7), MAT.darkWood); trunk.position.y = 1.9; g.add(trunk);
   [[-.7, 2.9, .4], [.75, 3.1, .35], [-.3, 3.3, -.5]].forEach(([bx, by, br]) => {
     const b = new THREE.Mesh(cylGeo(.055, .12, 1.4, 6), MAT.darkWood); b.position.set(bx * .55, by, 0); b.rotation.z = bx > 0 ? -.7 : .7; b.rotation.x = br; g.add(b);
   });
-  g.position.set(x, 0, z); setShadow(g); worldGroup.add(g);
-  addCylCollider(x, z, .35, 2.2);
+  g.position.set(x, y0, z); setShadow(g); worldGroup.add(g);
+  addCylCollider(x, z, .35, 2.2, y0);
 }
 function addGrave(x, z, rot = 0, scale = 1) {
+  const y0 = getTerrainHeight(x, z);
   const g = new THREE.Group();
   const stone = new THREE.Mesh(boxGeo(.62, .95, .16), MAT.stone); stone.position.y = .48;
   const top = new THREE.Mesh(cylGeo(.31, .31, .16, 8), MAT.stone); top.rotation.x = Math.PI / 2; top.position.y = .96;
   const dirt = new THREE.Mesh(boxGeo(.88, .12, 1.35), MAT.darkWood); dirt.position.set(0, .06, .8);
-  g.add(stone, top, dirt); g.position.set(x, 0, z); g.rotation.y = rot; g.scale.setScalar(scale); setShadow(g); worldGroup.add(g);
-  addBoxCollider(x, z, .7, .45, 1.0);
+  g.add(stone, top, dirt); g.position.set(x, y0, z); g.rotation.y = rot; g.scale.setScalar(scale); setShadow(g); worldGroup.add(g);
+  addBoxCollider(x, z, .7, .45, 1.0, y0);
 }
 function addBarricadeDeco(x, z, rot = 0) {
+  const y0 = getTerrainHeight(x, z);
   const g = new THREE.Group();
   const beam = new THREE.Mesh(boxGeo(2.6, .24, .24), MAT.wood); beam.position.y = .78; beam.rotation.z = .2; g.add(beam);
   [-1, 1].forEach(sx => {
@@ -778,49 +752,37 @@ function addBarricadeDeco(x, z, rot = 0) {
     const l2 = new THREE.Mesh(boxGeo(.14, 1.25, .14), MAT.darkWood); l2.position.set(sx, .56, -.34); l2.rotation.x = .42;
     g.add(l1, l2);
   });
-  g.position.set(x, 0, z); g.rotation.y = rot; setShadow(g); worldGroup.add(g);
-  addBoxCollider(x, z, 2.4, .9, 1.2);
+  g.position.set(x, y0, z); g.rotation.y = rot; setShadow(g); worldGroup.add(g);
+  addBoxCollider(x, z, 2.4, .9, 1.2, y0);
 }
 function addWagon(x, z, rot = 0) {
+  const y0 = getTerrainHeight(x, z);
   const g = new THREE.Group();
   const body = new THREE.Mesh(boxGeo(2.2, .8, 3.6), MAT.wood); body.position.y = 1.15;
   const wg = cylGeo(.62, .62, .18, 12);
   [[-1.25, 1.1], [1.25, 1.1], [-1.25, -1.1], [1.25, -1.1]].forEach(([wx, wz]) => { const w = new THREE.Mesh(wg, MAT.darkWood); w.rotation.z = Math.PI / 2; w.position.set(wx, .62, wz); g.add(w); });
   const cargo = new THREE.Mesh(boxGeo(1.6, .9, 1.6), MAT.tent); cargo.position.set(0, 1.95, 0);
-  g.add(body, cargo); g.position.set(x, 0, z); g.rotation.y = rot; setShadow(g); worldGroup.add(g);
-  addBoxCollider(x, z, 2.4, 3.8, 2.0);
+  g.add(body, cargo); g.position.set(x, y0, z); g.rotation.y = rot; setShadow(g); worldGroup.add(g);
+  addBoxCollider(x, z, 2.4, 3.8, 2.0, y0);
 }
-function addWatchTower(x, z, baseH = 0) {
+function addCathedral(x, z) {
+  const y0 = getTerrainHeight(x, z);
   const g = new THREE.Group();
-  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => { const leg = new THREE.Mesh(boxGeo(.22, 5.2, .22), MAT.darkWood); leg.position.set(sx * 1.2, 2.6, sz * 1.2); g.add(leg); });
-  const plat = new THREE.Mesh(boxGeo(3.2, .28, 3.2), MAT.wood); plat.position.y = 5;
-  const rail1 = new THREE.Mesh(boxGeo(3.2, .7, .12), MAT.wood); rail1.position.set(0, 5.45, -1.5);
-  const rail2 = rail1.clone(); rail2.position.z = 1.5;
-  const rail3 = new THREE.Mesh(boxGeo(.12, .7, 3.2), MAT.wood); rail3.position.set(-1.5, 5.45, 0);
-  const rail4 = rail3.clone(); rail4.position.x = 1.5;
-  const roof = new THREE.Mesh(coneGeo(2.5, 1.2, 4), MAT.roof); roof.position.y = 6.9; roof.rotation.y = Math.PI / 4;
-  g.add(plat, rail1, rail2, rail3, rail4, roof); g.position.set(x, baseH, z); setShadow(g); worldGroup.add(g);
-}
-function addCathedral(x, z, baseH = 0) {
-  const g = new THREE.Group();
-  const facade = new THREE.Mesh(boxGeo(34, 14, 2.4), MAT.stone); facade.position.y = 7;
-  const door = new THREE.Mesh(boxGeo(4.6, 6.4, .3), MAT.darkWood); door.position.set(0, 3.2, 1.32);
-  const doorArch = new THREE.Mesh(cylGeo(2.4, 2.4, .3, 14), MAT.darkWood); doorArch.rotation.x = Math.PI / 2; doorArch.position.set(0, 6.4, 1.32);
-  const rose = new THREE.Mesh(cylGeo(1.9, 1.9, .25, 16), MAT.black); rose.rotation.x = Math.PI / 2; rose.position.set(0, 9.8, 1.3);
-  const roseRing = new THREE.Mesh(new THREE.TorusGeometry(1.95, .16, 8, 20), MAT.brass); roseRing.position.set(0, 9.8, 1.45);
-  g.add(facade, door, doorArch, rose, roseRing);
-  for (const sx of [-13, 13]) {
-    const tower = new THREE.Mesh(boxGeo(5.2, 18, 5.2), MAT.stone); tower.position.set(sx, 9, 0);
-    const belfry = new THREE.Mesh(boxGeo(5.8, 2.4, 5.8), MAT.stone); belfry.position.set(sx, 18.6, 0);
-    const roof = new THREE.Mesh(coneGeo(3.9, 6, 4), MAT.roof); roof.position.set(sx, 22.8, 0); roof.rotation.y = Math.PI / 4;
-    g.add(tower, belfry, roof);
+  const facade = new THREE.Mesh(boxGeo(30, 13, 2.4), MAT.stone); facade.position.y = 6.5;
+  const door = new THREE.Mesh(boxGeo(4.4, 6.4, .3), MAT.darkWood); door.position.set(0, 3.2, 1.32);
+  const rose = new THREE.Mesh(cylGeo(1.9, 1.9, .25, 16), MAT.black); rose.rotation.x = Math.PI / 2; rose.position.set(0, 9.4, 1.3);
+  g.add(facade, door, rose);
+  for (const sx of [-11, 11]) {
+    const tower = new THREE.Mesh(boxGeo(4.8, 16, 4.8), MAT.stone); tower.position.set(sx, 8, 0);
+    const roof = new THREE.Mesh(coneGeo(3.5, 5, 4), MAT.roof); roof.position.set(sx, 18.5, 0); roof.rotation.y = Math.PI / 4;
+    g.add(tower, roof);
   }
-  g.position.set(x, baseH, z); setShadow(g); worldGroup.add(g);
-  addBoxCollider(x, z - 0.5, 34, 3.0, 14, baseH);
+  g.position.set(x, y0, z); setShadow(g); worldGroup.add(g);
+  addBoxCollider(x, z - 0.4, 30, 3.0, 14, y0);
 }
 
-// 路障
-function createBarricade(x, z, width, hpMax, modeTag, y = 0) {
+function createBarricade(x, z, width, hpMax, modeTag) {
+  const y0 = getTerrainHeight(x, z);
   const g = new THREE.Group();
   const cnt = Math.max(2, Math.round(width / 1.8)), step = width / cnt;
   for (let i = 0; i <= cnt; i++) {
@@ -830,35 +792,38 @@ function createBarricade(x, z, width, hpMax, modeTag, y = 0) {
       const r2 = new THREE.Mesh(boxGeo(step * .96, .15, .13), MAT.barricadeWood); r2.position.set(-width / 2 + (i + .5) * step, .72, .08); g.add(r2);
     }
   }
-  g.position.set(x, y, z); setShadow(g); worldGroup.add(g);
-  const b = { id: campBars.length, group: g, x, z, y, width, hp: hpMax, maxHp: hpMax, active: true, tag: modeTag || 'camp' };
-  campBars.push(b);
-  return b;
+  g.position.set(x, y0, z); setShadow(g); worldGroup.add(g);
+  const b = { id: campBars.length, group: g, x, z, y: y0, width, hp: hpMax, maxHp: hpMax, active: true, tag: modeTag || 'camp' };
+  campBars.push(b); return b;
 }
-// 感染源
-function createNest(x, z, hp = 240, tag = 'n', y = 0) {
+function createNest(x, z, hp = 240, tag = 'n') {
+  const y0 = getTerrainHeight(x, z);
   const g = new THREE.Group();
   const base = new THREE.Mesh(cylGeo(.85, 1.05, .35, 12), MAT.darkSteel); base.position.y = .175;
   const barrel = new THREE.Mesh(cylGeo(.55, .62, 1.15, 12), MAT.darkWood); barrel.position.y = .85;
   const glow = new THREE.Mesh(sphGeo(.36, 10, 8), MAT.fire); glow.position.y = 1.45;
   const core = new THREE.Mesh(sphGeo(.2, 8, 6), MAT.fireCore); core.position.y = 1.5;
   const ring = new THREE.Mesh(new THREE.RingGeometry(1.25, 1.65, 20), MAT.nestGlow); ring.rotation.x = -Math.PI / 2; ring.position.y = .04;
-  g.add(base, barrel, glow, core, ring); g.position.set(x, y, z); setShadow(g); worldGroup.add(g);
-  const n = { id: nests.length, group: g, x, z, y, hp, maxHp: hp, active: true, tag, glow, core, ring };
-  nests.push(n); addCylCollider(x, z, .7, 1.6, y); return n;
+  g.add(base, barrel, glow, core, ring); g.position.set(x, y0, z); setShadow(g); worldGroup.add(g);
+  const n = { id: nests.length, group: g, x, z, y: y0, hp, maxHp: hp, active: true, tag, glow, core, ring };
+  nests.push(n); addCylCollider(x, z, .7, 1.6, y0); return n;
 }
-function addSupply(x, z, y = 0) {
+function addSupply(x, z) {
+  const y0 = getTerrainHeight(x, z);
   const g = new THREE.Group();
   const box = new THREE.Mesh(boxGeo(1.5, .85, 1.05), MAT.wood); box.position.y = .43;
   const lid = new THREE.Mesh(boxGeo(1.58, .14, 1.12), MAT.darkWood); lid.position.y = .88;
   const b1 = new THREE.Mesh(boxGeo(1.62, .12, .1), MAT.brass); b1.position.set(0, .55, .56);
   const b2 = b1.clone(); b2.position.z = -.56;
   const ring = new THREE.Mesh(new THREE.RingGeometry(1.55, 1.85, 24), MAT.supplyGlow); ring.rotation.x = -Math.PI / 2; ring.position.y = .05;
-  g.add(box, lid, b1, b2, ring); g.position.set(x, y, z); setShadow(g); worldGroup.add(g);
-  supplyPoints.push({ x, z, y, radius: 2.7 });
-  addBoxCollider(x, z, 1.5, 1.1, .95, y);
+  g.add(box, lid, b1, b2, ring); g.position.set(x, y0, z); setShadow(g); worldGroup.add(g);
+  supplyPoints.push({ x, z, y: y0, radius: 2.7 });
+  addBoxCollider(x, z, 1.5, 1.1, .95, y0);
 }
-function createCannon(x, z, rot = 0, y = 0) {
+
+/* 大炮：支持多角度俯仰 */
+function createCannon(x, z, rot = 0) {
+  const y0 = getTerrainHeight(x, z);
   const g = new THREE.Group();
   const carriage = new THREE.Mesh(boxGeo(1.1, .55, 1.5), MAT.wood); carriage.position.y = .5;
   const wg = cylGeo(.45, .45, .14, 12);
@@ -866,22 +831,29 @@ function createCannon(x, z, rot = 0, y = 0) {
     const w = new THREE.Mesh(wg, MAT.darkWood); w.rotation.z = Math.PI / 2; w.position.set(sx, .45, 0); g.add(w);
     const hub = new THREE.Mesh(cylGeo(.14, .14, .18, 8), MAT.brass); hub.rotation.z = Math.PI / 2; hub.position.set(sx, .45, 0); g.add(hub);
   });
-  const barrel = new THREE.Mesh(cylGeo(.22, .34, 2.1, 14), MAT.darkSteel); barrel.rotation.x = Math.PI / 2 - .16; barrel.position.set(0, .95, -.35);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(.25, .055, 8, 16), MAT.brass); ring.position.set(0, 1.12, -1.38); ring.rotation.x = .16;
-  const breech = new THREE.Mesh(sphGeo(.22, 8, 6), MAT.darkSteel); breech.position.set(0, .78, .68);
-  g.add(carriage, barrel, ring, breech);
-  const muzzlePoint = new THREE.Object3D(); muzzlePoint.position.set(0, 1.14, -1.5); g.add(muzzlePoint);
-  g.position.set(x, y, z); g.rotation.y = rot; setShadow(g); worldGroup.add(g);
-  cannons.push({ group: g, x, z, y, muzzlePoint, cooldown: 2.5 + Math.random() * 2 });
-  addBoxCollider(x, z, 1.4, 1.8, 1.1, y);
+  // 俯仰枢轴
+  const pivot = new THREE.Group();
+  pivot.position.set(0, 0.85, 0.15);
+  const barrel = new THREE.Mesh(cylGeo(.2, .32, 2.1, 14), MAT.darkSteel);
+  barrel.rotation.x = Math.PI / 2; // 沿 Z，默认指向 -Z? Cylinder默认Y，旋转X=PI/2 后 +Y -> +Z? 用前向 -Z 则加 PI/2 是指向 +Z；我们让大炮默认朝 -Z (朝向敌人) => rotation.x = -Math.PI/2?
+  // Cylinder Y轴旋转 x=+PI/2: Y -> Z（+Z）；我们想要前向 -Z，所以把整个 pivot 旋转 y=PI 或 barrel.position.z=-1
+  barrel.position.set(0, 0, -0.85);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.24, .05, 8, 16), MAT.brass); ring.position.set(0, 0, -1.65);
+  const breech = new THREE.Mesh(sphGeo(.22, 8, 6), MAT.darkSteel); breech.position.set(0, 0, 0.15);
+  pivot.add(barrel, ring, breech);
+  g.add(pivot);
+  const muzzlePoint = new THREE.Object3D(); muzzlePoint.position.set(0, 0, -1.8); pivot.add(muzzlePoint);
+  g.position.set(x, y0, z); g.rotation.y = rot; setShadow(g); worldGroup.add(g);
+  cannons.push({ group: g, pivot, x, z, y: y0, muzzlePoint, cooldown: 1.8 + Math.random() * 1.5, rot });
+  addBoxCollider(x, z, 1.4, 1.8, 1.0, y0);
 }
 
-/* ============ 5. 交互物（修理/救援/敲钟/大门） ============ */
-function addInteractable(id, type, x, z, y, label, onComplete, needTime = 2.2, r = 2.6) {
+/* 交互物 */
+function addInteractable(id, type, x, z, label, onComplete, needTime = 2.2, r = 2.6) {
+  const y0 = getTerrainHeight(x, z);
   const g = new THREE.Group();
   let mesh;
   if (type === 'bell') {
-    // 钟架 + 大钟
     const postL = new THREE.Mesh(boxGeo(.22, 2.4, .22), MAT.darkWood); postL.position.set(-.75, 1.2, 0);
     const postR = postL.clone(); postR.position.x = .75;
     const beam = new THREE.Mesh(boxGeo(1.9, .22, .22), MAT.darkWood); beam.position.set(0, 2.3, 0);
@@ -890,443 +862,342 @@ function addInteractable(id, type, x, z, y, label, onComplete, needTime = 2.2, r
     g.add(postL, postR, beam, mesh, clapper);
     g.userData.bellMesh = mesh;
   } else if (type === 'rescue') {
-    // 被困 NPC 模型
     const torso = new THREE.Mesh(boxGeo(.7, .85, .4), MAT.greenCoat); torso.position.y = 1.35;
     const head = new THREE.Mesh(sphGeo(.25, 8, 6), MAT.skin); head.position.y = 2.0;
     const legs = new THREE.Mesh(boxGeo(.5, .8, .35), MAT.navy); legs.position.y = .55;
-    g.add(torso, head, legs);
-    mesh = head;
+    g.add(torso, head, legs); mesh = head;
   } else if (type === 'gate') {
-    // 铁门/绞盘
     const frameL = new THREE.Mesh(boxGeo(.3, 3.0, .3), MAT.stone); frameL.position.set(-1.4, 1.5, 0);
     const frameR = frameL.clone(); frameR.position.x = 1.4;
     const gate = new THREE.Mesh(boxGeo(2.5, 2.6, .18), MAT.darkSteel); gate.position.y = 1.3;
     const wheel = new THREE.Mesh(new THREE.TorusGeometry(.35, .06, 8, 14), MAT.brass); wheel.position.set(1.8, 1.1, .3);
-    g.add(frameL, frameR, gate, wheel);
-    mesh = wheel; g.userData.gateMesh = gate;
+    g.add(frameL, frameR, gate, wheel); mesh = wheel;
   } else {
-    // 发电机/绞盘/控制台
     const base = new THREE.Mesh(boxGeo(1.5, .8, 1.0), MAT.darkSteel); base.position.y = .4;
     const box = new THREE.Mesh(boxGeo(1.1, 1.0, .8), MAT.wood); box.position.y = 1.2;
     const wheel = new THREE.Mesh(new THREE.TorusGeometry(.38, .06, 8, 14), MAT.brass); wheel.position.set(0, 1.7, 0); wheel.rotation.y = Math.PI / 2;
     const pipe = new THREE.Mesh(cylGeo(.07, .07, 1.1, 8), MAT.steel); pipe.position.set(.5, 1.5, 0);
-    g.add(base, box, wheel, pipe);
-    mesh = wheel;
+    g.add(base, box, wheel, pipe); mesh = wheel;
   }
-  // 光柱标记
-  const beam = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, 5, 12, 1, true), MAT.interactGlow);
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(.45, .45, 5, 12, 1, true), MAT.interactGlow);
   beam.position.y = 2.5 + (type === 'bell' ? 2.2 : 0);
   g.add(beam);
-
-  g.position.set(x, y, z);
-  setShadow(g); worldGroup.add(g);
-  const it = { id, type, x, z, y, group: g, label, onComplete, needTime, r, progress: 0, done: false, beam, mesh };
+  g.position.set(x, y0, z); setShadow(g); worldGroup.add(g);
+  addCylCollider(x, z, type === 'bell' ? .8 : .9, 2.0, y0);
+  const it = { id, type, x, z, y: y0, group: g, label, onComplete, needTime, r, progress: 0, done: false, beam, mesh };
   interactables.push(it);
   return it;
 }
 
-/* ============ 6. 地图定义 ============ */
+/* ============ 5. 四张地图（坐标干净、无穿插） ============ */
+function buildGroundAndWalls(xMin, xMax, zMin, zMax) {
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), MAT.ground);
+  ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0, -78); ground.receiveShadow = true; worldGroup.add(ground);
+  worldBound.xMin = xMin + 1.5; worldBound.xMax = xMax - 1.5; worldBound.zMin = zMin + 1.5; worldBound.zMax = zMax - 1.5;
+  // 左右长墙
+  for (let z = zMax; z >= zMin; z -= 18) {
+    addWall(xMin, Math.max(zMin + 9, z - 9), 1.5, 5.2, 18, 0, true);
+    addWall(xMax, Math.max(zMin + 9, z - 9), 1.5, 5.2, 18, 0, true);
+  }
+  addWall(0, zMax + 1.5, xMax - xMin, 5.6, 1.8, 0, true);
+  addWall(0, zMin - 1.5, xMax - xMin, 5.6, 1.8, 0, true);
+}
+
 const MAPS = {
-  // 推进地图 1：瘟疫战线（带高低地形 + 钟楼 + 任务）
   plague_front: {
-    mode: 'campaign',
-    name: '瘟疫战线（坡道高台版）',
+    mode: 'campaign', name: '瘟疫战线（坡道高台）',
     build() {
-      // 地面
-      const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), MAT.ground);
-      ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0, -78); ground.receiveShadow = true; worldGroup.add(ground);
-      // 两侧墙
-      for (let z = 12; z >= -166; z -= 18) {
-        addWall(-49, z, 1.5, 5.2, 18, 0, true);
-        addWall(49, z, 1.5, 5.2, 18, 0, true);
+      buildGroundAndWalls(-42, 42, -166, 12);
+
+      // 1) 村庄高台 h=2 (z -24 ~ -10)
+      makeElevated(0, -17, 32, 14, 2.0);
+      makeRamp(0, -6, 10, 8, 'z', -1, 0, 2.0);     // 入口坡道 z -10~-2
+      makeRamp(0, -28, 10, 8, 'z', -1, 2.0, 0);    // 出口坡道 z -32~-24
+
+      // 2) 石桥 h=1.2 (z -60 ~ -52)
+      makeElevated(0, -56, 9, 8, 1.2);
+      makeRamp(0, -50, 8, 4, 'z', -1, 0, 1.2);     // z -52~-48
+      makeRamp(0, -62, 8, 4, 'z', -1, 1.2, 0);     // z -64~-60
+
+      // 3) 墓园高台 h=1 (z -96 ~ -72, x -22~22)
+      makeElevated(0, -84, 44, 24, 1.0);
+      makeRamp(0, -70, 10, 4, 'z', -1, 0, 1.0);    // z -72~-68
+      makeRamp(0, -98, 10, 4, 'z', -1, 1.0, 0);    // 下坡 z -100~-96
+
+      // 4) 钟楼高台 h=4.2 (x -36~-28, z -92~-84)，坡道从地面 x -28~-20
+      makeElevated(-32, -88, 8, 8, 4.2);
+      makeRamp(-24, -88, 8, 4, 'x', 1, 0, 4.2);    // x -28~-20
+
+      // 5) 军营高台 h=2 (z -130 ~ -104, x -24~24)
+      makeElevated(0, -117, 48, 26, 2.0);
+      makeRamp(0, -101, 10, 6, 'z', -1, 0, 2.0);   // z -104~-98
+      makeRamp(0, -133, 10, 6, 'z', -1, 2.0, 0);   // z -136~-130
+
+      // 6) 教堂广场高台 h=1.5 (z -164 ~ -150, x -20~20)
+      makeElevated(0, -157, 40, 14, 1.5);
+      makeRamp(0, -147, 10, 6, 'z', -1, 0, 1.5);   // z -150~-144
+
+      // 主路石板
+      for (let z = 11; z >= -143; z -= 4.2) {
+        const slab = new THREE.Mesh(boxGeo(4.6, .05, 3.8), MAT.stoneDark);
+        slab.position.set(0, getTerrainHeight(0, z) + .03, z); slab.receiveShadow = true; worldGroup.add(slab);
       }
-      addWall(0, 16.5, 98, 5.6, 1.8, 0, true);
 
-      // 主路 + 地形高低：
-      // 营地 0m (z 12~-2)
-      // 坡道 z -2~-10 升到 2.0；村庄高台 x[-14,14] z[-22,-10] 高2.0
-      addRamp(0, -6, 12, 8, 'z', -1, 0, 2.0);
-      addPlat(0, -16, 28, 12, 2.0);
-      buildRampVisual(0, -6, 12, 8, 'z', -1, 0, 2.0);
-      buildPlatformVisual(0, -16, 28, 12, 2.0);
+      // 房屋（避开坡道与主路）
+      addHouse(-15, -16, 6, 5, 3.4, .1);   // y=2 平台
+      addHouse(15, -16, 6, 5, 3.4, -.1);
+      addHouse(-16, -116, 6, 5, 3.4, .1);  // y=2 军营
+      addHouse(16, -116, 6, 5, 3.4, -.1);
+      addHouse(-18, -84, 5, 4, 3.0, .1);   // y=1 墓园
+      addHouse(18, -84, 5, 4, 3.0, -.1);
+      addCathedral(0, -168);               // y=1.5 背景
 
-      // 下坡到 0：z -30~-22 从2到0
-      addRamp(0, -26, 12, 8, 'z', -1, 2.0, 0);
-      buildRampVisual(0, -26, 12, 8, 'z', -1, 2.0, 0);
-
-      // 石桥拱坡：z -56~-48 升到1.2；z -64~-56 降到0
-      addRamp(0, -52, 9, 8, 'z', -1, 0, 1.2);
-      addRamp(0, -60, 9, 8, 'z', -1, 1.2, 0);
-      buildRampVisual(0, -52, 9, 8, 'z', -1, 0, 1.2);
-      buildRampVisual(0, -60, 9, 8, 'z', -1, 1.2, 0);
-
-      // 墓园台阶高台：坡道 z -72~-68 0->1.0；平台 x[-22,22] z[-96,-72] 高1.0
-      addRamp(0, -70, 12, 4, 'z', -1, 0, 1.0);
-      addPlat(0, -84, 44, 24, 1.0);
-      buildRampVisual(0, -70, 12, 4, 'z', -1, 0, 1.0);
-      buildPlatformVisual(0, -84, 44, 24, 1.0);
-
-      // 钟楼高台（墓园侧翼）：从 x=-40 地面0 沿 +x 上升到 x=-30 高4.5；平台 x[-30,-20] z[-96,-84] 高4.5
-      addRamp(-35, -90, 10, 6, 'x', 1, 0, 4.5);
-      addPlat(-25, -90, 10, 12, 4.5);
-      buildRampVisual(-35, -90, 10, 6, 'x', 1, 0, 4.5);
-      buildPlatformVisual(-25, -90, 10, 12, 4.5);
-
-      // 军营平台：坡道 z -108~-102 1->2.5? 墓园高台1到军营高台2.5：先下到0 z -100~-96? 简化：军营平台高2.0，坡道 z -104~-98 0->2.0，平台 x[-24,24] z[-130,-104] 高2.0
-      addRamp(0, -101, 12, 6, 'z', -1, 0, 2.0);
-      addPlat(0, -117, 48, 26, 2.0);
-      buildRampVisual(0, -101, 12, 6, 'z', -1, 0, 2.0);
-      buildPlatformVisual(0, -117, 48, 26, 2.0);
-
-      // 下到教堂前：z -136~-130 2->0
-      addRamp(0, -133, 12, 6, 'z', -1, 2.0, 0);
-      buildRampVisual(0, -133, 12, 6, 'z', -1, 2.0, 0);
-      // 教堂台阶：z -148~-142 0->2.0，平台 z[-166,-148] 高2.0
-      addRamp(0, -145, 14, 6, 'z', -1, 0, 2.0);
-      addPlat(0, -157, 34, 18, 2.0);
-      buildRampVisual(0, -145, 14, 6, 'z', -1, 0, 2.0);
-      buildPlatformVisual(0, -157, 34, 18, 2.0);
-
-      // 石板与装饰
-      for (let z = 14; z >= -168; z -= 3.8) {
-        const y = getTerrainHeight(0, z) + 0.03;
-        addGroundSlab(0, z, 5.2, 3.4, MAT.stone, y);
-      }
-      // 建筑（避让主路和任务点）
-      addHouse(-15, -19, 7, 6, 3.6, .12);
-      addHouse(15, -20, 7, 6, 3.8, -.12);
-      addHouse(-24, -112, 7, 6, 3.6, .12);
-      addHouse(24, -112, 7, 6, 3.6, -.12);
-      addHouse(-20, -80, 6, 5, 3.2, .1);
-      addHouse(20, -80, 6, 5, 3.2, -.1);
-      addCathedral(0, -171, 0);
-
-      // 钟楼建筑视觉 + 大钟交互点
-      const bellTower = new THREE.Group();
-      const base = new THREE.Mesh(boxGeo(4.2, 3.2, 4.2), MAT.stone); base.position.y = 1.6;
-      const pillars = [];
-      [[-1.6,-1.6],[1.6,-1.6],[-1.6,1.6],[1.6,1.6]].forEach(([sx,sz]) => {
-        const p = new THREE.Mesh(boxGeo(.4, 3.2, .4), MAT.stone); p.position.set(sx, 4.4, sz); pillars.push(p);
-      });
-      const roof = new THREE.Mesh(coneGeo(3.3, 2.2, 4), MAT.roof); roof.position.y = 7.1; roof.rotation.y = Math.PI / 4;
-      bellTower.add(base, ...pillars, roof);
-      bellTower.position.set(-25, 4.5, -90); setShadow(bellTower); worldGroup.add(bellTower);
-      // 钟交互点：站在高台 4.5m 上靠近
-      addInteractable('bell_graveyard', 'bell', -25, -90, 4.5, '敲钟引开尸潮', () => {
-        triggerBell(-25, 4.5, -90);
+      // 钟楼视觉（在 -32,-88 h4.2 平台上）
+      const tg = new THREE.Group();
+      const baseT = new THREE.Mesh(boxGeo(4.4, 3.6, 4.4), MAT.stone); baseT.position.y = 1.8;
+      const roofT = new THREE.Mesh(coneGeo(3.2, 2.0, 4), MAT.roof); roofT.position.y = 5.6; roofT.rotation.y = Math.PI / 4;
+      tg.add(baseT, roofT); tg.position.set(-32, 4.2, -88); setShadow(tg); worldGroup.add(tg);
+      addInteractable('bell_graveyard', 'bell', -32, -88, '敲钟引开尸潮', () => {
+        triggerBell(-32, -88);
         showToast('大钟敲响！尸潮被钟声吸引！');
-      }, 1.8, 3.0);
+      }, 1.8, 3.2);
 
-      // 路障
-      campBars.push(createBarricade(0, -30, 24, 260, 'gate1', getTerrainHeight(0, -30)));
-      // 桥障，需要修绞盘后移除
-      const bridgeBar = createBarricade(0, -56, 14, 400, 'bridge', 1.1);
-      // 军营大门路障
-      const campGateBar = createBarricade(0, -104, 26, 420, 'campgate', 2.0);
+      // 路障（放在地面/平台正确高度）
+      campBars.push(createBarricade(0, -33, 22, 240, 'gate1'));   // 村庄出口地面
+      const bridgeBar = createBarricade(0, -56, 8, 380, 'bridge'); // 石桥上
+      const campGateBar = createBarricade(0, -105, 22, 420, 'campgate'); // 军营入口平台前
 
-      // 感染源（放在空地）
-      createNest(-10, -16, 260, 'v0', 2.0);
-      createNest(10, -16, 260, 'v1', 2.0);
-      createNest(-14, -82, 300, 'g0', 1.0);
-      createNest(14, -84, 300, 'g1', 1.0);
-      createNest(-16, -118, 320, 'c0', 2.0);
-      createNest(16, -120, 320, 'c1', 2.0);
-      createNest(0, -158, 420, 'final', 2.0);
+      // 感染源（空位）
+      createNest(-11, -17, 240, 'v0');
+      createNest(11, -17, 240, 'v1');
+      createNest(-14, -82, 280, 'g0');
+      createNest(14, -84, 280, 'g1');
+      createNest(-14, -118, 300, 'c0');
+      createNest(14, -118, 300, 'c1');
+      createNest(0, -158, 360, 'final');
 
-      // 交互任务：
-      // 1) 修前哨发电机 -> 移除 gate1 路障
-      addInteractable('gen_start', 'repair', 6, -2, 0, '修理前哨发电机', () => {
+      // 任务交互
+      addInteractable('gen_start', 'repair', 6, 1, '修理前哨发电机', () => {
         const b = campBars.find(x => x.tag === 'gate1');
         if (b && b.active) { b.hp = 0; b.active = false; b.group.visible = false; }
-        showToast('发电机修好，前哨路障开启！');
-      }, 2.2, 2.8);
-      // 2) 救村庄 NPC
-      addInteractable('npc_village', 'rescue', -12, -14, 2.0, '救出被困平民', () => {
-        rescueNpcSpawn('平民', -12, 2.0, -14);
+        showToast('发电机修好，村庄入口路障开启！');
+      }, 2.2);
+      addInteractable('npc_village', 'rescue', -12, -21, '救出被困平民', () => {
+        rescueNpcSpawn('平民', -12, -21);
         showToast('救出平民，他会跟随你！');
-      }, 1.2, 2.6);
-      // 3) 修石桥绞盘 -> 移除桥障
-      addInteractable('winch_bridge', 'repair', 8, -45, 0, '修理石桥绞盘', () => {
+      }, 1.2);
+      addInteractable('winch_bridge', 'repair', 7, -46, '修理石桥绞盘', () => {
         if (bridgeBar.active) { bridgeBar.hp = 0; bridgeBar.active = false; bridgeBar.group.visible = false; }
         showToast('绞盘修复，桥障已移除！');
-      }, 2.4, 2.8);
-      // 4) 救墓园 NPC
-      addInteractable('npc_grave', 'rescue', 16, -78, 1.0, '救出被困民兵', () => {
-        rescueNpcSpawn('民兵', 16, 1.0, -78);
+      }, 2.4);
+      addInteractable('npc_grave', 'rescue', 15, -78, '救出被困民兵', () => {
+        rescueNpcSpawn('民兵', 15, -78);
         showToast('救出民兵，获得协助！');
-      }, 1.2, 2.6);
-      // 5) 修军营大门绞盘 -> 移除 gate
-      addInteractable('gate_camp', 'gate', -8, -106, 2.0, '摇开军营大门', () => {
+      }, 1.2);
+      addInteractable('gate_camp', 'gate', -8, -108, '摇开军营大门', () => {
         if (campGateBar.active) { campGateBar.hp = 0; campGateBar.active = false; campGateBar.group.visible = false; }
         showToast('军营大门已打开！');
-      }, 2.6, 2.8);
-      // 6) 教堂前修防线发电机
-      addInteractable('gen_church', 'repair', 9, -140, 0, '修理教堂防线发电机', () => {
+      }, 2.6);
+      addInteractable('gen_church', 'repair', 9, -141, '修理教堂防线发电机', () => {
         showToast('教堂防线恢复，准备迎战主教！');
-      }, 2.2, 2.8);
+      }, 2.2);
 
       // 补给与火盆
-      addSupply(0, 10, 0); addSupply(-24, 8, 0); addSupply(24, 8, 0);
-      addSupply(0, -40, 0); addSupply(-26, -40, 0); addSupply(26, -40, 0);
-      addSupply(0, -68, 0.5); addSupply(-26, -70, 0); addSupply(26, -70, 0);
-      addSupply(0, -106, 2.0); addSupply(-27, -106, 2.0); addSupply(27, -106, 2.0);
-      addSupply(-7, -144, 0); addSupply(7, -144, 0); addSupply(-24, -144, 0); addSupply(24, -144, 0);
+      addSupply(0, 10); addSupply(-20, 9); addSupply(20, 9);
+      addSupply(0, -40); addSupply(-26, -40); addSupply(26, -40);
+      addSupply(0, -68); addSupply(-24, -70); addSupply(24, -70);
+      addSupply(0, -106); addSupply(-26, -106); addSupply(26, -106);
+      addSupply(-8, -144); addSupply(8, -144); addSupply(-22, -144); addSupply(22, -144);
 
-      [[-6, 10, 0], [6, 10, 0], [-8, -12, 2.0], [8, -12, 2.0],
-       [-7, -42, 0], [7, -42, 0], [-11, -60, 0], [11, -60, 0],
-       [-10, -76, 1.0], [10, -76, 1.0], [-12, -104, 2.0], [12, -104, 2.0],
-       [-9, -138, 0], [9, -138, 0], [-5, -152, 2.0], [5, -152, 2.0],
-       [-24, -86, 4.5], [-26, -94, 4.5]].forEach(([x, z, y]) => addBrazier(x, z, y));
+      [[-7, 10], [7, 10], [-8, -14], [8, -14], [-7, -40], [7, -40],
+       [-10, -68], [10, -68], [-10, -80], [10, -80], [-12, -106], [12, -106],
+       [-9, -140], [9, -140], [-8, -156], [8, -156]].forEach(([x, z]) => addBrazier(x, z));
 
-      addFlag(-7, 13, 5.4, 0); addFlag(7, 13, 5.4, 0); addFlag(-30, 12, 5, 0); addFlag(30, 12, 5, 0);
-      addFlag(-12, -22, 4.8, 2.0); addFlag(12, -26, 4.8, 2.0);
-      addFlag(-14, -90, 4.8, 1.0); addFlag(14, -92, 4.8, 1.0);
-      addFlag(-12, -142, 5, 0); addFlag(12, -142, 5, 0);
+      addFlag(-7, 11); addFlag(7, 11); addFlag(-26, 8); addFlag(26, 8);
+      addFlag(-12, -24); addFlag(12, -24); addFlag(-14, -92); addFlag(14, -92);
 
-      // 火炮
-      createCannon(-16, 3.5, 0, 0); createCannon(16, 3.5, 0, 0);
-      createCannon(-30, 3.5, 0, 0); createCannon(30, 3.5, 0, 0);
+      createCannon(-16, 5, 0); createCannon(16, 5, 0);
 
-      // 障碍与树
-      [[-9,5,1.15,.3],[9.5,4.5,1.2,-.25],[-27,4,1.2,.4],[27,3.5,1.2,-.3],
-       [-13,-32,1.1,.5],[13.5,-34,1.15,-.4],[-27,-32,1.25,.2],[28,-34,1.25,-.25],
-       [-33,-78,1.2,.3],[33,-80,1.2,-.3],[-32,-124,1.2,.2],[32,-126,1.2,-.2],
-       [-8,-150,1.1,.2],[8,-150,1.15,-.3],[-27,-148,1.2,.2],[27,-148,1.2,-.2]
-      ].forEach(([x,z,s,r]) => addCrate(x, z, s, r));
-      [[-4,8],[4,8.4],[-24,7],[24,7],[-16,-20],[-17,-21],[15,-30],[-30,-28],
-       [-13,-100],[13,-101],[-14,-118],[-15,-119],[14,-126],[15,-127],[-6,-146],[6,-147]
-      ].forEach(([x,z]) => { const y = getTerrainHeight(x,z); addBarrel(x, z); });
-      [[-17,-34,.3],[17,-36,-.3],[-34,-40,.3],[34,-42,-.3],
-       [-17,-60,.2],[17,-60,-.2],[-34,-96,.2],[34,-96,-.2],
-       [-17,-122,.3],[17,-124,-.2],[-34,-138,.3],[34,-140,-.2]
-      ].forEach(([x,z,r]) => addBarricadeDeco(x, z, r));
-      [[-18,-8],[18,-14],[-36,-10],[36,-14],[-18,-40],[18,-44],[-38,-40],[38,-44],
-       [-18,-66],[18,-68],[-36,-66],[36,-68],[-18,-102],[18,-106],[-38,-102],[38,-106],
-       [-18,-136],[18,-142],[-36,-136],[36,-142]
-      ].forEach(([x,z]) => addDeadTree(x, z));
-      // 墓园墓碑（避开主路和感染源）
-      for (let ix = -20; ix <= 20; ix += 4.2) {
+      // 箱子/桶/拒马/树/墓碑（避让任务点）
+      [[-9,5],[9.5,4.5],[-27,4],[27,3.5],[-13,-34],[13.5,-34],[-27,-34],[27,-34],
+       [-32,-78],[32,-78],[-30,-126],[30,-126],[-8,-152],[8,-152],[-26,-152],[26,-152]]
+      .forEach(([x,z]) => addCrate(x, z, 1.1, .2));
+      [[-4,8],[4,8.4],[-24,7],[24,7],[-16,-24],[16,-26],[-12,-64],[12,-64],
+       [-13,-104],[13,-104],[-14,-128],[14,-128],[-5,-148],[5,-148]].forEach(([x,z]) => addBarrel(x, z));
+      [[-18,-36,.2],[18,-38,-.2],[-30,-42,.2],[30,-44,-.2],[-18,-66,.2],[18,-66,-.2],
+       [-28,-104,.2],[28,-104,-.2],[-18,-136,.2],[18,-138,-.2]].forEach(([x,z,r]) => addBarricadeDeco(x, z, r));
+      [[-18,-12],[18,-14],[-36,-12],[36,-14],[-18,-44],[18,-44],[-36,-44],[36,-44],
+       [-18,-64],[18,-64],[-36,-64],[36,-64],[-36,-104],[36,-104],[-18,-138],[18,-138]]
+      .forEach(([x,z]) => addDeadTree(x, z));
+      for (let ix = -18; ix <= 18; ix += 4.5) {
         if (Math.abs(ix) < 3.5) continue;
-        for (let iz = -78; iz >= -94; iz -= 4.6) {
-          if (Math.abs(ix - (-14)) < 2.5 && Math.abs(iz - (-82)) < 2.5) continue;
-          if (Math.abs(ix - 14) < 2.5 && Math.abs(iz - (-84)) < 2.5) continue;
-          addGrave(ix + (Math.random() - .5) * .8, iz + (Math.random() - .5) * .8, (Math.random() - .5) * .3, .9);
+        for (let iz = -78; iz >= -94; iz -= 4.5) {
+          if (Math.abs(ix + 14) < 2.5 && Math.abs(iz + 82) < 2.5) continue;
+          if (Math.abs(ix - 14) < 2.5 && Math.abs(iz + 84) < 2.5) continue;
+          addGrave(ix + (Math.random() - .5) * .6, iz + (Math.random() - .5) * .6, 0, .9);
         }
       }
-      addWagon(-8, 4, .2); addWagon(9, -40, -.4); addWagon(-30, 2, .2); addWagon(30, -6, -.3);
-      addWatchTower(34, -28, 0); addWatchTower(-34, -128, 0);
+      addWagon(-8, 4, .2); addWagon(9, -40, -.3);
     }
   },
 
-  // 推进地图 2：山路突围
   mountain_road: {
-    mode: 'campaign',
-    name: '山路突围（连续上坡 + 吊桥）',
+    mode: 'campaign', name: '山路突围（连续高台）',
     build() {
-      const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), MAT.ground);
-      ground.rotation.x = -Math.PI / 2; ground.position.set(0, -3, -78); ground.receiveShadow = true; worldGroup.add(ground);
-      for (let z = 12; z >= -166; z -= 18) {
-        addWall(-46, z, 1.5, 7, 18, 0, true);
-        addWall(46, z, 1.5, 7, 18, 0, true);
-      }
-      // 连续之字形上坡（用侧向坡道）
-      // 平台1 z 10~-10 高0
-      // 坡道 z -10~-22 升到 3.0（宽16）
-      addRamp(0, -16, 16, 12, 'z', -1, 0, 3.0);
-      buildRampVisual(0, -16, 16, 12, 'z', -1, 0, 3.0);
-      // 平台2 z -34~-22 高3.0
-      addPlat(0, -28, 26, 12, 3.0);
-      buildPlatformVisual(0, -28, 26, 12, 3.0);
-      // 坡道2 z -46~-34 升到 6.0
-      addRamp(0, -40, 14, 12, 'z', -1, 3.0, 6.0);
-      buildRampVisual(0, -40, 14, 12, 'z', -1, 3.0, 6.0);
-      // 平台3 z -64~-46 高6.0，有吊桥缺口/修复点
-      addPlat(0, -55, 30, 18, 6.0);
-      buildPlatformVisual(0, -55, 30, 18, 6.0);
-      // 下坡到山腰 z -82~-64 6->2
-      addRamp(0, -73, 14, 18, 'z', -1, 6.0, 2.0);
-      buildRampVisual(0, -73, 14, 18, 'z', -1, 6.0, 2.0);
-      // 平台4 z -108~-82 高2.0（村庄/营地）
-      addPlat(0, -95, 36, 26, 2.0);
-      buildPlatformVisual(0, -95, 36, 26, 2.0);
-      // 坡道到山顶 z -126~-108 2->7
-      addRamp(0, -117, 12, 18, 'z', -1, 2.0, 7.0);
-      buildRampVisual(0, -117, 12, 18, 'z', -1, 2.0, 7.0);
-      // 山顶平台 z -166~-126 高7.0
-      addPlat(0, -146, 42, 40, 7.0);
-      buildPlatformVisual(0, -146, 42, 40, 7.0);
+      buildGroundAndWalls(-40, 40, -164, 12);
 
-      // 钟楼高台放在平台4侧边（x=28,z=-95 高4.5）坡道从 x=18 到 24 上4.5? 直接建个小高台 + 坡道
-      addRamp(24, -95, 8, 6, 'x', 1, 2.0, 5.0);
-      addPlat(31, -95, 6, 8, 5.0);
-      buildRampVisual(24, -95, 8, 6, 'x', 1, 2.0, 5.0);
-      buildPlatformVisual(31, -95, 6, 8, 5.0);
+      // 平台1 z[10,-10] h0
+      // 坡道1 z[-10,-20] h 0->3
+      makeRamp(0, -15, 14, 10, 'z', -1, 0, 3.0);
+      // 平台2 z[-36,-20] h3
+      makeElevated(0, -28, 28, 16, 3.0);
+      // 坡道2 z[-46,-36] h 3->6
+      makeRamp(0, -41, 12, 10, 'z', -1, 3.0, 6.0);
+      // 平台3 z[-64,-46] h6
+      makeElevated(0, -55, 32, 18, 6.0);
+      // 坡道3 z[-78,-64] h 6->2
+      makeRamp(0, -71, 12, 14, 'z', -1, 6.0, 2.0);
+      // 平台4 z[-108,-78] h2
+      makeElevated(0, -93, 36, 30, 2.0);
+      // 钟楼侧台 x[24,32] z[-98,-90] h5，坡道从平台4 x[16,24] h 2->5
+      makeElevated(28, -94, 8, 8, 5.0);
+      makeRamp(20, -94, 8, 4, 'x', 1, 2.0, 5.0);
+      // 坡道4 z[-120,-108] h 2->7
+      makeRamp(0, -114, 12, 12, 'z', -1, 2.0, 7.0);
+      // 山顶平台 z[-160,-120] h7
+      makeElevated(0, -140, 40, 40, 7.0);
 
-      // 主路石板随地形
-      for (let z = 14; z >= -168; z -= 4.2) {
-        const y = getTerrainHeight(0, z) + 0.03;
-        addGroundSlab(0, z, 5.2, 3.8, MAT.stone, y);
+      for (let z = 10; z >= -118; z -= 4.4) {
+        if (isOnRamp(0, z)) continue;
+        const slab = new THREE.Mesh(boxGeo(4.4, .05, 3.6), MAT.stoneDark);
+        slab.position.set(0, getTerrainHeight(0, z) + .03, z); slab.receiveShadow = true; worldGroup.add(slab);
       }
 
-      // 建筑
-      addHouse(-16, -28, 7, 6, 3.6, .1);
-      addHouse(16, -28, 7, 6, 3.6, -.1);
-      addHouse(-17, -92, 7, 6, 3.5, .12);
-      addHouse(15, -102, 7, 6, 3.5, -.12);
-      addHouse(-14, -148, 7, 6, 3.8, .1);
-      addHouse(14, -148, 7, 6, 3.8, -.1);
+      addHouse(-16, -26, 6, 5, 3.4, .1);
+      addHouse(16, -26, 6, 5, 3.4, -.1);
+      addHouse(-14, -88, 6, 5, 3.2, .1);
+      addHouse(14, -88, 6, 5, 3.2, -.1);
+      addHouse(-14, -142, 6, 5, 3.6, .1);
+      addHouse(14, -142, 6, 5, 3.6, -.1);
 
-      // 路障
-      campBars.push(createBarricade(0, -30, 16, 300, 'b1', 3.0));
-      const bridgeBar = createBarricade(0, -64, 14, 420, 'bridge', 3.0);
-      campBars.push(createBarricade(0, -108, 20, 460, 'b2', 2.0));
+      // 钟楼
+      const tg = new THREE.Group();
+      const baseT = new THREE.Mesh(boxGeo(4, 3.2, 4), MAT.stone); baseT.position.y = 1.6;
+      const roofT = new THREE.Mesh(coneGeo(3, 1.8, 4), MAT.roof); roofT.position.y = 5.0; roofT.rotation.y = Math.PI / 4;
+      tg.add(baseT, roofT); tg.position.set(28, 5.0, -94); setShadow(tg); worldGroup.add(tg);
+      addInteractable('bell_mountain', 'bell', 28, -94, '敲响山腰钟楼', () => {
+        triggerBell(28, -94);
+        showToast('钟声回荡山谷，尸潮被引开！');
+      }, 1.8, 3.0);
 
-      // 感染源
-      createNest(-10, -30, 300, 'm0', 3.0);
-      createNest(10, -52, 320, 'm1', 6.0);
-      createNest(-12, -90, 320, 'm2', 2.0);
-      createNest(12, -96, 320, 'm3', 2.0);
-      createNest(0, -146, 420, 'final', 7.0);
+      campBars.push(createBarricade(0, -34, 14, 280, 'b1'));
+      const bridgeBar = createBarricade(0, -62, 12, 360, 'bridge');
+      campBars.push(createBarricade(0, -106, 18, 420, 'b2'));
 
-      // 任务
-      addInteractable('gen_mountain', 'repair', 6, -6, 0, '修理山路发电机', () => {
+      createNest(-10, -28, 280, 'm0');
+      createNest(10, -55, 300, 'm1');
+      createNest(-12, -88, 300, 'm2');
+      createNest(12, -98, 300, 'm3');
+      createNest(0, -148, 380, 'final');
+
+      addInteractable('gen_mountain', 'repair', 6, 6, '修理山路发电机', () => {
         showToast('发电机修好，山路前门开启');
       }, 2.2);
-      addInteractable('npc_mountain', 'rescue', -12, -28, 3.0, '救出迷路旅人', () => {
-        rescueNpcSpawn('旅人', -12, 3.0, -28);
+      addInteractable('npc_mountain', 'rescue', -12, -22, '救出迷路旅人', () => {
+        rescueNpcSpawn('旅人', -12, -22);
         showToast('救出旅人，他跟随你前进');
       }, 1.2);
-      addInteractable('winch_mountain', 'repair', 8, -62, 3.0, '修复吊桥绞盘', () => {
+      addInteractable('winch_mountain', 'repair', 7, -58, '修复吊桥绞盘', () => {
         if (bridgeBar.active) { bridgeBar.hp = 0; bridgeBar.active = false; bridgeBar.group.visible = false; }
         showToast('吊桥路障已清除！');
       }, 2.4);
-      addInteractable('bell_mountain', 'bell', 31, -95, 5.0, '敲响山腰钟楼', () => {
-        triggerBell(31, 5.0, -95);
-        showToast('钟声回荡山谷，尸潮被引开！');
-      }, 1.8, 3.0);
-      addInteractable('npc_peak', 'rescue', 14, -144, 7.0, '救出山顶守卫', () => {
-        rescueNpcSpawn('守卫', 14, 7.0, -144);
+      addInteractable('npc_peak', 'rescue', 14, -146, '救出山顶守卫', () => {
+        rescueNpcSpawn('守卫', 14, -146);
         showToast('守卫获救，加入队伍');
       }, 1.2);
-      addInteractable('gate_peak', 'gate', 0, -126, 7.0, '打开山顶闸门', () => {
+      addInteractable('gate_peak', 'gate', 0, -122, '打开山顶闸门', () => {
         showToast('山顶闸门已打开，准备迎战 Boss！');
       }, 2.6);
 
-      // 补给
-      addSupply(0, 10, 0); addSupply(-20, 8, 0); addSupply(20, 8, 0);
-      addSupply(0, -28, 3.0); addSupply(-22, -50, 6.0); addSupply(22, -50, 6.0);
-      addSupply(0, -90, 2.0); addSupply(-24, -92, 2.0); addSupply(24, -92, 2.0);
-      addSupply(0, -140, 7.0); addSupply(-18, -140, 7.0); addSupply(18, -140, 7.0);
+      addSupply(0, 10); addSupply(-18, 8); addSupply(18, 8);
+      addSupply(0, -24); addSupply(-20, -52); addSupply(20, -52);
+      addSupply(0, -86); addSupply(-22, -92); addSupply(22, -92);
+      addSupply(0, -136); addSupply(-16, -140); addSupply(16, -140);
 
-      // 火盆/旗帜/障碍
-      [[-6,8,0],[6,8,0],[-8,-26,3],[8,-26,3],[-9,-52,6],[9,-52,6],
-       [-10,-88,2],[10,-88,2],[-9,-138,7],[9,-138,7]].forEach(([x,z,y]) => addBrazier(x, z, y));
-      addFlag(-7, 11, 5.2, 0); addFlag(7, 11, 5.2, 0); addFlag(-12, -144, 5, 7); addFlag(12, -144, 5, 7);
-      [[-10, -78, 1.2], [10, -120, 1.2], [-18, -118, 1.2], [18, -118, 1.2]].forEach(([x,z,s]) => addCrate(x, z, s, .3));
-      [[-16, -32], [16, -34], [-18, -86], [18, -100], [-10, -146], [10, -146]].forEach(([x,z]) => addDeadTree(x, z));
-      addWagon(-8, 4, .2); addWagon(9, -94, -.3);
+      [[-8, 10], [8, 10], [-8, -28], [8, -28], [-9, -50], [9, -50],
+       [-9, -86], [9, -86], [-9, -136], [9, -136]].forEach(([x,z]) => addBrazier(x, z));
+      addFlag(-7, 11); addFlag(7, 11); addFlag(-12, -144); addFlag(12, -144);
+      [[-12, -80], [12, -100], [-16, -130], [16, -130]].forEach(([x,z]) => addCrate(x, z, 1.1, .2));
+      [[-16, -30], [16, -32], [-18, -90], [18, -94], [-10, -146], [10, -146]].forEach(([x,z]) => addDeadTree(x, z));
+      addWagon(-8, 4, .2); addWagon(10, -88, -.3);
     }
   },
 
-  // 防守地图 1：要塞广场
   fortress: {
-    mode: 'defense',
-    name: '要塞广场（防守）',
+    mode: 'defense', name: '要塞广场（防守）',
     build() {
-      const ground = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), MAT.ground);
-      ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0, -20); ground.receiveShadow = true; worldGroup.add(ground);
-      worldBound.xMin = -24.5; worldBound.xMax = 24.5; worldBound.zMin = -70; worldBound.zMax = 14.5;
-      addWall(-24, -25, 1.5, 5.2, 78, 0, true);
-      addWall(24, -25, 1.5, 5.2, 78, 0, true);
-      addWall(0, 16, 48, 5.6, 1.8, 0, true);
-      addWall(0, -68, 48, 5.6, 1.8, 0, true);
+      buildGroundAndWalls(-24, 24, -68, 12);
+      // 侧高台（射击位）h=3，坡道从内侧
+      makeElevated(-20, 2, 6, 10, 3.0);
+      makeRamp(-14, 2, 6, 4, 'x', -1, 0, 3.0); // 坡道 x -17~-11，从外侧? 需从 x -11 向 -17 升
+      // 注意方向：平台在 x=-20，坡道在 x=-14 到 -20? 让坡道占据 x -20 ~ -13
+      // 重新调整：平台 x[-23,-19]，坡道 x[-19,-13]
+      makeElevated(20, 2, 6, 10, 3.0);
+      makeRamp(14, 2, 6, 4, 'x', 1, 0, 3.0);
 
-      // 中央防守路障
-      defenseBarricade = createBarricade(0, -6.5, 26, 520, 'def', 0);
-      // 城墙高台：两侧可爬上去射击
-      addRamp(-16, 2, 8, 5, 'x', 1, 0, 3.0);
-      addPlat(-21, 2, 6, 10, 3.0);
-      buildRampVisual(-16, 2, 8, 5, 'x', 1, 0, 3.0);
-      buildPlatformVisual(-21, 2, 6, 10, 3.0);
-      addRamp(16, 2, 8, 5, 'x', -1, 0, 3.0);
-      addPlat(21, 2, 6, 10, 3.0);
-      buildRampVisual(16, 2, 8, 5, 'x', -1, 0, 3.0);
-      buildPlatformVisual(21, 2, 6, 10, 3.0);
-
-      // 钟楼（防守辅助：敲钟引怪/震撼）
-      addInteractable('bell_fortress', 'bell', 0, 5, 0, '敲钟引开尸潮', () => {
-        triggerBell(0, 0, 5);
+      defenseBarricade = createBarricade(0, -6.5, 26, 520, 'def');
+      addInteractable('bell_fortress', 'bell', 0, 5, '敲钟引开尸潮', () => {
+        triggerBell(0, 5);
         showToast('钟声大作，尸潮被吸引！');
       }, 1.8, 3.0);
-
-      addHouse(-16, 8, 6, 5, 3.4, .1);
-      addHouse(16, 8, 6, 5, 3.4, -.1);
-      addCathedral(0, -75, 0);
-
-      addSupply(0, 10, 0); addSupply(-14, 9, 0); addSupply(14, 9, 0); addSupply(-20, -2, 0); addSupply(20, -2, 0);
-      createCannon(-13, 3, 0, 0); createCannon(13, 3, 0, 0);
-      createCannon(-21, 2, Math.PI / 2, 3.0); createCannon(21, 2, -Math.PI / 2, 3.0);
-
-      [[-8, 10, 0], [8, 10, 0], [-14, -12, 0], [14, -12, 0], [-20, 2, 3.0], [20, 2, 3.0]].forEach(([x,z,y]) => addBrazier(x, z, y));
-      addFlag(-9, 13, 5.2, 0); addFlag(9, 13, 5.2, 0);
-      [[-9, 4], [9, 4], [-18, -10], [18, -10]].forEach(([x,z]) => addCrate(x, z, 1.15, .2));
-      [[-5, 8], [5, 8.2], [-12, 7], [12, 7]].forEach(([x,z]) => addBarrel(x, z));
+      addHouse(-16, 8, 5, 4, 3.0, .1);
+      addHouse(16, 8, 5, 4, 3.0, -.1);
+      addSupply(0, 10); addSupply(-10, 9); addSupply(10, 9); addSupply(-18, -2); addSupply(18, -2);
+      createCannon(-12, 3, 0); createCannon(12, 3, 0);
+      createCannon(-21, 2, 0); createCannon(21, 2, 0);
+      [[-8, 10], [8, 10], [-14, -12], [14, -12], [-21, 2], [21, 2]].forEach(([x,z]) => addBrazier(x, z));
+      addFlag(-9, 11); addFlag(9, 11);
+      [[-9, 4], [9, 4], [-18, -10], [18, -10]].forEach(([x,z]) => addCrate(x, z, 1.1, .2));
+      [[-5, 8], [5, 8.2]].forEach(([x,z]) => addBarrel(x, z));
       [[-18, -20], [18, -20], [-12, -30], [12, -30]].forEach(([x,z]) => addDeadTree(x, z));
-      // 场内拒马装饰（不挡主路中心）
       addBarricadeDeco(-12, -14, .2); addBarricadeDeco(12, -14, -.2);
     }
   },
 
-  // 防守地图 2：教堂墓园
   churchyard: {
-    mode: 'defense',
-    name: '教堂墓园（高低台阶防守）',
+    mode: 'defense', name: '教堂墓园（防守）',
     build() {
-      const ground = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), MAT.ground);
-      ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0, -20); ground.receiveShadow = true; worldGroup.add(ground);
-      worldBound.xMin = -23.5; worldBound.xMax = 23.5; worldBound.zMin = -70; worldBound.zMax = 14.5;
-      addWall(-23, -25, 1.5, 5.2, 78, 0, true);
-      addWall(23, -25, 1.5, 5.2, 78, 0, true);
-      addWall(0, 16, 46, 5.6, 1.8, 0, true);
-
-      // 后方教堂高台（玩家可上台阶）
-      addRamp(0, -2, 10, 5, 'z', -1, 0, 2.0);
-      addPlat(0, -8, 18, 7, 2.0);
-      buildRampVisual(0, -2, 10, 5, 'z', -1, 0, 2.0);
-      buildPlatformVisual(0, -8, 18, 7, 2.0);
-
-      defenseBarricade = createBarricade(0, -20, 26, 560, 'def', 0);
-
-      addInteractable('bell_churchyard', 'bell', -12, -8, 2.0, '敲钟引开尸潮', () => {
-        triggerBell(-12, 2.0, -8);
+      buildGroundAndWalls(-24, 24, -68, 12);
+      // 教堂台阶高台 z[-12,-4] h=2
+      makeElevated(0, -8, 20, 8, 2.0);
+      makeRamp(0, -1, 8, 6, 'z', -1, 0, 2.0); // z -4~2
+      defenseBarricade = createBarricade(0, -20, 26, 560, 'def');
+      addInteractable('bell_churchyard', 'bell', -10, -8, '敲钟引开尸潮', () => {
+        triggerBell(-10, -8);
         showToast('墓园钟声响起！');
       }, 1.8, 3.0);
-
-      addCathedral(0, -75, 0);
-      addHouse(-15, -8, 6, 5, 3.2, .1);
-      addHouse(15, -8, 6, 5, 3.2, -.1);
-      // 墓碑群
-      for (let ix = -16; ix <= 16; ix += 3.6) {
+      addHouse(-16, -12, 5, 4, 3.0, .1);
+      addHouse(16, -12, 5, 4, 3.0, -.1);
+      addSupply(0, 10); addSupply(-10, 9); addSupply(10, 9); addSupply(-8, -8); addSupply(8, -8);
+      createCannon(-14, 4, 0); createCannon(14, 4, 0);
+      [[-7, 8], [7, 8], [-12, -18], [12, -18]].forEach(([x,z]) => addBrazier(x, z));
+      addFlag(-8, 11); addFlag(8, 11);
+      for (let ix = -16; ix <= 16; ix += 4) {
         if (Math.abs(ix) < 4) continue;
-        for (let iz = -42; iz >= -58; iz -= 4.2) {
-          addGrave(ix + (Math.random() - .5), iz + (Math.random() - .5), (Math.random() - .5) * .3, .9);
+        for (let iz = -42; iz >= -56; iz -= 4.5) {
+          addGrave(ix + (Math.random() - .5) * .6, iz + (Math.random() - .5) * .6, 0, .9);
         }
       }
-      addSupply(0, 10, 0); addSupply(-12, 9, 0); addSupply(12, 9, 0); addSupply(-8, -8, 2.0); addSupply(8, -8, 2.0);
-      createCannon(-14, 4, 0, 0); createCannon(14, 4, 0, 0);
-      [[-7, 8, 0], [7, 8, 0], [-12, -18, 0], [12, -18, 0]].forEach(([x,z,y]) => addBrazier(x, z, y));
-      addFlag(-8, 13, 5.2, 0); addFlag(8, 13, 5.2, 0);
-      [[-16, -32], [16, -34], [-10, -46], [10, -46]].forEach(([x,z]) => addDeadTree(x, z));
+      [[-16, -30], [16, -32], [-10, -46], [10, -46]].forEach(([x,z]) => addDeadTree(x, z));
       addBarricadeDeco(-16, -24, .2); addBarricadeDeco(16, -24, -.2);
     }
   }
 };
 
-// 根据模式返回可用地图
 function getMapsForMode(mode) {
   if (mode === 'campaign') return [
     { id: 'plague_front', name: '瘟疫战线（坡道高台）' },
-    { id: 'mountain_road', name: '山路突围（连续上坡）' }
+    { id: 'mountain_road', name: '山路突围（连续高台）' }
   ];
   return [
     { id: 'fortress', name: '要塞广场（防守）' },
@@ -1334,37 +1205,24 @@ function getMapsForMode(mode) {
   ];
 }
 
-/* ============ 7. 救援 NPC / 敲钟事件 ============ */
-let bellEvent = { active: false, time: 0, x: 0, y: 0, z: 0 };
+/* ============ 6. 钟声与救援 NPC ============ */
+let bellEvent = { active: false, time: 0, x: 0, z: 0 };
 
-function triggerBell(x, y, z) {
+function triggerBell(x, z) {
   Sound.bell();
-  bellEvent.active = true;
-  bellEvent.time = 12;
-  bellEvent.x = x; bellEvent.y = y; bellEvent.z = z;
+  bellEvent.active = true; bellEvent.time = 12; bellEvent.x = x; bellEvent.z = z;
   addScreenShake(.35);
-  // 声波环
-  for (let i = 0; i < 3; i++) {
-    setTimeout(() => {
-      if (!bellEvent.active) return;
-      spawnExplosionRing(x, z, 10 + i * 6);
-    }, i * 220);
-  }
-  // 使附近僵尸被吸引/震撼
+  for (let i = 0; i < 3; i++) setTimeout(() => { if (bellEvent.active) spawnExplosionRing(x, z, 10 + i * 6); }, i * 220);
   for (const e of enemies) {
     if (e.isGhost) continue;
     const d = Math.hypot(e.x - x, e.z - z);
-    if (d < 46) {
-      e.stunTimer = 1.2 + Math.random() * 1.2;
-      e.attractedToBell = true;
-    }
+    if (d < 46) { e.stunTimer = 1.2 + Math.random() * 1.2; e.attractedToBell = true; }
   }
 }
 
-function rescueNpcSpawn(name, x, y, z) {
-  // 救出后的友好 NPC，跟随玩家并偶尔射击
-  const g = new THREE.Group();
-  addShadowDisc(g, .4);
+function rescueNpcSpawn(name, x, z) {
+  const y = getTerrainHeight(x, z);
+  const g = new THREE.Group(); addShadowDisc(g, .4);
   const torso = new THREE.Mesh(boxGeo(.68, .82, .4), MAT.greenCoat); torso.position.y = 1.35;
   const head = new THREE.Mesh(sphGeo(.24, 8, 6), MAT.skin); head.position.y = 1.95;
   const legL = new THREE.Group(); legL.position.set(-.18, .8, 0);
@@ -1372,52 +1230,55 @@ function rescueNpcSpawn(name, x, y, z) {
   const sh = new THREE.Mesh(boxGeo(.16, .34, .18), MAT.boot); sh.position.y = -.5;
   legL.add(th, sh); g.add(legL);
   const legR = legL.clone(); legR.position.x = .18; g.add(legR);
+  // 手臂与枪组
+  const armGroup = new THREE.Group(); armGroup.position.set(.28, 1.55, .15); g.add(armGroup);
+  const armMesh = new THREE.Mesh(boxGeo(.14, .5, .14), MAT.greenCoat); armMesh.position.y = -.15; armGroup.add(armMesh);
+  const gunMesh = new THREE.Mesh(boxGeo(.06, .08, .95), MAT.wood); gunMesh.position.set(0, -.18, .45); armGroup.add(gunMesh);
   g.add(torso, head);
-  g.position.set(x + .8, y, z + .8);
-  worldGroup.add(g);
-  rescueNpcs.push({ group: g, name, x: g.position.x, z: g.position.z, y, hp: 90, shootCd: 1 + Math.random(), legL, legR, walkPhase: 0 });
+  g.position.set(x + .8, y, z + .8); worldGroup.add(g);
+  rescueNpcs.push({ group: g, armGroup, name, x: g.position.x, z: g.position.z, y, hp: 90, shootCd: 1 + Math.random(), legL, legR, walkPhase: 0 });
 }
-
 function updateRescueNpcs(dt) {
   for (const n of rescueNpcs) {
     const dx = player.pos.x - n.x, dz = player.pos.z - n.z;
     const d = Math.hypot(dx, dz) || 1;
     if (d > 3.2) {
-      n.x += (dx / d) * 4.2 * dt;
-      n.z += (dz / d) * 4.2 * dt;
+      n.x += (dx / d) * 4.2 * dt; n.z += (dz / d) * 4.2 * dt;
       n.walkPhase += dt * 9;
-      if (n.legL) n.legL.rotation.x = Math.sin(n.walkPhase) * .45;
-      if (n.legR) n.legR.rotation.x = -Math.sin(n.walkPhase) * .45;
+      n.legL.rotation.x = Math.sin(n.walkPhase) * .45; n.legR.rotation.x = -Math.sin(n.walkPhase) * .45;
       n.group.rotation.y = Math.atan2(dx, dz);
-    } else {
-      if (n.legL) n.legL.rotation.x *= .8;
-      if (n.legR) n.legR.rotation.x *= .8;
-    }
-    const gh = getTerrainHeight(n.x, n.z);
-    n.y += (gh - n.y) * Math.min(1, dt * 10);
+    } else { n.legL.rotation.x *= .8; n.legR.rotation.x *= .8; }
+    n.y = getTerrainHeight(n.x, n.z);
     n.group.position.set(n.x, n.y, n.z);
-    // 自动协助射击附近僵尸
+
     n.shootCd -= dt;
     if (n.shootCd <= 0) {
-      let best = null, bd = 18;
+      let best = null, bd = 20;
       for (const e of enemies) {
         if (e.isGhost) continue;
         const ed = Math.hypot(e.x - n.x, e.z - n.z);
         if (ed < bd) { bd = ed; best = e; }
       }
       if (best) {
-        n.shootCd = 2.3 + Math.random() * 1.2;
-        Sound.allyShot();
-        const dir = new THREE.Vector3(best.x - n.x, .02, best.z - n.z).normalize();
+        n.shootCd = 2.2 + Math.random() * 1.2; Sound.allyShot();
+        const from = new THREE.Vector3(n.x, n.y + 1.5, n.z);
+        const to = new THREE.Vector3(best.x, (best.y || 0) + 1.3, best.z);
+        const dir = to.sub(from).normalize();
+        // 俯仰
+        const horiz = Math.hypot(dir.x, dir.z) || .001;
+        const pitch = -Math.atan2(dir.y, horiz);
+        n.armGroup.rotation.x = pitch;
+        n.group.rotation.y = Math.atan2(dir.x, dir.z);
+        spawnParticles(from.x, from.y, from.z, 0xffd26b, 3, 2.5); spawnSmoke(from.x, from.y, from.z, 2);
         const ball = new THREE.Mesh(sphGeo(.055, 5, 5), new THREE.MeshBasicMaterial({ color: 0x222222 }));
-        ball.position.set(n.x, n.y + 1.5, n.z); worldGroup.add(ball);
-        projectiles.push({ mesh: ball, dir, speed: 36, dmg: 36, pierce: 1, hitSet: new Set(), fromPlayer: true, fromAlly: true, life: 1.2 });
+        ball.position.copy(from); worldGroup.add(ball);
+        projectiles.push({ mesh: ball, dir: dir.clone(), speed: 38, dmg: 36, pierce: 1, hitSet: new Set(), fromPlayer: true, fromAlly: true, life: 1.4 });
       } else n.shootCd = .5;
     }
   }
 }
 
-/* ============ 8. 玩家与第一人称武器 ============ */
+/* ============ 7. 玩家与第一人称武器 ============ */
 const player = { pos: new THREE.Vector3(0, 0, 11), yaw: 0, height: 2.42, shake: 0, vy: 0, onGround: true };
 const fpRoot = new THREE.Group(); camera.add(fpRoot);
 function addScreenShake(a) { player.shake = Math.max(player.shake, a); }
@@ -1449,7 +1310,6 @@ const fpMusket = new THREE.Group();
   [.16, .52, .88].forEach(z => { const band = new THREE.Mesh(new THREE.TorusGeometry(.034, .009, 6, 12), MAT.brass); band.position.set(0, .036, -z); fpMusket.add(band); });
   const lock = new THREE.Mesh(boxGeo(.028, .065, .16), MAT.brass); lock.position.set(.038, .042, -.01); fpMusket.add(lock);
   const hammer = new THREE.Mesh(boxGeo(.022, .085, .03), MAT.darkSteel); hammer.position.set(.05, .1, -.025); hammer.rotation.x = -.35; fpMusket.add(hammer);
-  const frizzen = new THREE.Mesh(boxGeo(.024, .055, .036), MAT.steel); frizzen.position.set(.048, .082, .035); fpMusket.add(frizzen);
   const guard = new THREE.Mesh(new THREE.TorusGeometry(.038, .008, 5, 10, Math.PI * 1.15), MAT.brass); guard.rotation.x = Math.PI / 2; guard.position.set(0, -.062, .02); fpMusket.add(guard);
   const bayonet = new THREE.Mesh(boxGeo(.018, .01, .42), MAT.steel); bayonet.position.set(0, .045, -1.38); fpMusket.add(bayonet);
   const tip = new THREE.Mesh(coneGeo(.014, .11, 4), MAT.steel); tip.rotation.x = -Math.PI / 2; tip.position.set(0, .045, -1.64); fpMusket.add(tip);
@@ -1464,8 +1324,6 @@ const fpPistol = new THREE.Group();
   const grip = new THREE.Mesh(boxGeo(.062, .17, .085), MAT.wood); grip.position.set(0, -.075, .03); grip.rotation.x = .24; fpPistol.add(grip);
   const cap = new THREE.Mesh(boxGeo(.066, .024, .09), MAT.brass); cap.position.set(0, -.15, .052); cap.rotation.x = .24; fpPistol.add(cap);
   const barrel = new THREE.Mesh(cylGeo(.019, .023, .48, 8), MAT.darkSteel); barrel.rotation.x = Math.PI / 2; barrel.position.set(0, .032, -.22); fpPistol.add(barrel);
-  const band = new THREE.Mesh(new THREE.TorusGeometry(.03, .007, 5, 10), MAT.brass); band.position.set(0, .032, -.1); fpPistol.add(band);
-  const hammer = new THREE.Mesh(boxGeo(.02, .07, .028), MAT.darkSteel); hammer.position.set(0, .088, -.01); hammer.rotation.x = -.3; fpPistol.add(hammer);
   const handR = buildFPHand(1); handR.position.set(.012, -.08, .1); handR.rotation.set(.22, -.12, .05); fpPistol.add(handR);
   setShadow(fpPistol);
 }
@@ -1476,7 +1334,6 @@ const fpSaber = new THREE.Group();
   const grip = new THREE.Mesh(cylGeo(.018, .022, .13, 7), MAT.black); grip.rotation.x = Math.PI / 2; grip.position.set(0, 0, .05); fpSaber.add(grip);
   const pommel = new THREE.Mesh(sphGeo(.026, 7, 6), MAT.brass); pommel.position.set(0, 0, .13); fpSaber.add(pommel);
   const guard = new THREE.Mesh(boxGeo(.09, .014, .03), MAT.brass); guard.position.set(0, 0, -.02); fpSaber.add(guard);
-  const bow = new THREE.Mesh(new THREE.TorusGeometry(.044, .008, 5, 10, Math.PI), MAT.brass); bow.rotation.y = Math.PI / 2; bow.rotation.z = Math.PI / 2; bow.position.set(0, .02, -.045); fpSaber.add(bow);
   const blade = new THREE.Mesh(boxGeo(.016, .05, .86), MAT.steel); blade.position.set(0, .025, -.47); blade.rotation.x = -.07; fpSaber.add(blade);
   const bladeTip = new THREE.Mesh(boxGeo(.014, .032, .14), MAT.steel); bladeTip.position.set(0, .055, -.95); bladeTip.rotation.x = -.18; fpSaber.add(bladeTip);
   const handR = buildFPHand(1); handR.position.set(.012, -.065, .09); handR.rotation.set(.14, -.12, .05); fpSaber.add(handR);
@@ -1495,7 +1352,7 @@ const fpHammer = new THREE.Group();
 }
 fpHammer.position.set(.29, -.25, -.52); fpHammer.rotation.set(-.08, .03, .08); fpHammer.visible = false; fpRoot.add(fpHammer);
 
-/* ============ 9. 敌人 ============ */
+/* ============ 8. 敌人模型 ============ */
 const enemies = [];
 function createZombieMesh(kind) {
   const g = new THREE.Group(); let skinMat = MAT.zombieSkin, clothMat = MAT.zombieCloth, scale = 1;
@@ -1508,28 +1365,10 @@ function createZombieMesh(kind) {
   g.scale.setScalar(scale); addShadowDisc(g, .44);
   const torso = new THREE.Mesh(boxGeo(.72, .9, .44), clothMat); torso.position.y = 1.24; g.add(torso);
   const belly = new THREE.Mesh(boxGeo(.64, .38, .42), MAT.zombieDark); belly.position.set(0, .84, .03); g.add(belly);
-  if (kind === 'elite' || kind === 'boss') {
-    const strap = new THREE.Mesh(boxGeo(.08, .86, .46), MAT.brass); strap.position.set(0, 1.24, .01); strap.rotation.z = .4;
-    const belt = new THREE.Mesh(boxGeo(.76, .1, .46), MAT.boot); belt.position.y = .9; g.add(strap, belt);
-  }
-  const head = new THREE.Mesh(sphGeo(.29, 10, 8), skinMat); head.position.y = 1.98; head.scale.set(.95, 1.04, .95); g.add(head);
+  const head = new THREE.Mesh(sphGeo(.29, 10, 8), skinMat); head.position.y = 1.98; g.add(head);
   const jaw = new THREE.Mesh(boxGeo(.3, .12, .22), MAT.zombieDark); jaw.position.set(0, 1.78, .14); g.add(jaw);
-  let eyeColor = 0xff6a22;
-  if (kind === 'bomber') eyeColor = 0xff2222; else if (kind === 'igniter') eyeColor = 0xffaa22;
-  else if (kind === 'runner') eyeColor = 0xd4ff55; else if (kind === 'elite' || kind === 'boss') eyeColor = 0xff3344;
-  const eyeMat = new THREE.MeshBasicMaterial({ color: eyeColor });
+  const eyeMat = new THREE.MeshBasicMaterial({ color: kind === 'boss' || kind === 'elite' ? 0xff3344 : 0xff7733 });
   [-.12, .12].forEach(x => { const eye = new THREE.Mesh(sphGeo(.034, 6, 5), eyeMat); eye.position.set(x, 2.03, .26); g.add(eye); });
-  if (kind === 'elite' || kind === 'boss') {
-    const shako = new THREE.Mesh(cylGeo(.3, .32, .46, 10), MAT.black); shako.position.y = 2.4;
-    const band = new THREE.Mesh(cylGeo(.325, .325, .08, 10), MAT.brass); band.position.y = 2.22;
-    const plume = new THREE.Mesh(coneGeo(.06, .24, 6), MAT.redCoat); plume.position.set(0, 2.72, .08);
-    g.add(shako, band, plume);
-    if (kind === 'boss') {
-      const crown = new THREE.Mesh(cylGeo(.28, .28, .18, 10), MAT.brass); crown.position.y = 2.7;
-      const mitre = new THREE.Mesh(coneGeo(.32, .75, 8), MAT.brass); mitre.position.y = 3.15;
-      g.add(crown, mitre);
-    }
-  }
   function makeArm(side) {
     const r = new THREE.Group(); r.position.set(side * .44, 1.54, 0);
     const up = new THREE.Mesh(boxGeo(.16, .42, .16), clothMat); up.position.y = -.21;
@@ -1546,15 +1385,9 @@ function createZombieMesh(kind) {
     r.add(th, sh, ft); g.add(r); return r;
   }
   const legL = makeLeg(-1), legR = makeLeg(1);
-  if (kind === 'bomber') {
-    const keg = new THREE.Mesh(cylGeo(.26, .28, .62, 8), MAT.darkWood); keg.position.set(0, 1.52, -.4); g.add(keg);
-    const glow = new THREE.Mesh(sphGeo(.14, 7, 6), new THREE.MeshBasicMaterial({ color: 0xff5533 })); glow.position.set(0, 1.88, -.4); g.add(glow);
-  } else if (kind === 'igniter') {
+  if (kind === 'igniter') {
     const torch = new THREE.Mesh(cylGeo(.032, .042, .5, 6), MAT.darkWood); torch.position.set(.4, 1.52, .34); torch.rotation.x = -.7; g.add(torch);
     const flame = new THREE.Mesh(coneGeo(.11, .28, 6), MAT.fire); flame.position.set(.4, 1.8, .54); g.add(flame);
-  } else if (kind === 'sapper' || kind === 'elite' || kind === 'boss') {
-    const h = new THREE.Mesh(cylGeo(.032, .038, .9, 6), MAT.wood); h.position.set(.43, 1.32, .34); h.rotation.x = -.5;
-    const hh = new THREE.Mesh(boxGeo(.24, .17, .17), MAT.darkSteel); hh.position.set(.43, 1.7, .54); g.add(h, hh);
   }
   setShadow(g);
   return { group: g, legL, legR, armL, armR };
@@ -1569,10 +1402,10 @@ function spawnEnemyImpl(kind, x, z) {
   else if (kind === 'boss') { hp = 2400; speed = 1.25; dmg = 26; isBoss = true; }
   x = Math.max(worldBound.xMin + 1, Math.min(worldBound.xMax - 1, x));
   z = Math.max(worldBound.zMin + 1, Math.min(worldBound.zMax - 1, z));
-  let y = getTerrainHeight(x, z);
+  const y = getTerrainHeight(x, z);
   const m = createZombieMesh(kind); m.group.position.set(x, y, z); worldGroup.add(m.group);
   const e = {
-    kind, group: m.group, parts: m, x, z, y, hp, maxHp: hp, speed, dmg, isBoss, isRanged: kind === 'igniter',
+    kind, group: m.group, parts: m, x, y, z, hp, maxHp: hp, speed, dmg, isBoss, isRanged: kind === 'igniter',
     attackCd: .9 + Math.random() * .8, shootCd: 1.6 + Math.random() * 1.8, hitFlash: 0, walkPhase: Math.random() * 10,
     growlCd: 1.5 + Math.random() * 3, exploded: false, targetRef: null, targetType: 'player', retargetCd: 0,
     stunTimer: 0, attractedToBell: false
@@ -1588,7 +1421,7 @@ function spawnEnemy(kind, x, z) {
 }
 function removeEnemyAt(i) { const e = enemies[i]; if (!e) return; worldGroup.remove(e.group); enemies.splice(i, 1); }
 
-/* ============ 10. 单人友军民兵（多人时关闭） ============ */
+/* ============ 9. 单人友军民兵（带俯仰瞄准） ============ */
 const allies = [];
 function buildAllyMusket() {
   const g = new THREE.Group();
@@ -1599,20 +1432,6 @@ function buildAllyMusket() {
   const muzzle = new THREE.Object3D(); muzzle.position.set(0, .038, 1.6); g.add(muzzle);
   g.userData.muzzle = muzzle; return g;
 }
-function buildAllySaber() {
-  const g = new THREE.Group();
-  const grip = new THREE.Mesh(cylGeo(.018, .02, .12, 6), MAT.black); grip.rotation.x = Math.PI / 2; grip.position.set(0, 0, .02);
-  const guard = new THREE.Mesh(boxGeo(.08, .014, .025), MAT.brass); guard.position.set(0, .01, .09);
-  const blade = new THREE.Mesh(boxGeo(.015, .05, .78), MAT.steel); blade.position.set(0, .04, .52); blade.rotation.x = .06;
-  g.add(grip, guard, blade); return g;
-}
-function buildAllyHammer() {
-  const g = new THREE.Group();
-  const h = new THREE.Mesh(cylGeo(.018, .022, .65, 7), MAT.wood); h.rotation.x = Math.PI / 2; h.position.set(0, 0, .28);
-  const head = new THREE.Mesh(boxGeo(.14, .12, .16), MAT.darkSteel); head.position.set(0, .02, .64);
-  const band = new THREE.Mesh(boxGeo(.15, .04, .05), MAT.brass); band.position.set(0, .02, .64);
-  g.add(h, head, band); return g;
-}
 function createMilitiaMesh() {
   const g = new THREE.Group(); addShadowDisc(g, .42);
   const torso = new THREE.Mesh(boxGeo(.72, .88, .42), MAT.blueCoat); torso.position.y = 1.46;
@@ -1620,13 +1439,11 @@ function createMilitiaMesh() {
   const belt = new THREE.Mesh(boxGeo(.76, .1, .46), MAT.boot); belt.position.y = 1.08;
   const buckle = new THREE.Mesh(boxGeo(.12, .11, .05), MAT.brass); buckle.position.set(0, 1.08, .24);
   const strap = new THREE.Mesh(boxGeo(.08, .84, .46), MAT.white); strap.position.set(0, 1.46, .01); strap.rotation.z = .42;
-  const pack = new THREE.Mesh(boxGeo(.44, .56, .26), MAT.wood); pack.position.set(0, 1.42, -.32);
   const head = new THREE.Mesh(sphGeo(.26, 9, 7), MAT.skin); head.position.y = 2.14;
   const shako = new THREE.Mesh(cylGeo(.29, .31, .44, 10), MAT.black); shako.position.y = 2.58;
   const band = new THREE.Mesh(cylGeo(.315, .315, .07, 10), MAT.brass); band.position.y = 2.4;
   const plume = new THREE.Mesh(coneGeo(.055, .22, 6), MAT.redCoat); plume.position.set(0, 2.88, .08);
-  g.add(torso, tail, belt, buckle, strap, pack, head, shako, band, plume);
-
+  g.add(torso, tail, belt, buckle, strap, head, shako, band, plume);
   function makeLeg(side) {
     const r = new THREE.Group(); r.position.set(side * .2, .92, 0);
     const th = new THREE.Mesh(boxGeo(.19, .4, .21), MAT.navy); th.position.y = -.2;
@@ -1635,27 +1452,16 @@ function createMilitiaMesh() {
     r.add(th, sh, bt); g.add(r); return r;
   }
   const legL = makeLeg(-1), legR = makeLeg(1);
-
-  const wMusket = buildAllyMusket(); wMusket.position.set(.26, 1.48, .34); wMusket.rotation.set(-.03, .02, 0);
-  const wSaber = buildAllySaber(); wSaber.position.set(.28, 1.5, .42); wSaber.rotation.x = -.15; wSaber.visible = false;
-  const wHammer = buildAllyHammer(); wHammer.position.set(.28, 1.46, .34); wHammer.rotation.x = -.1; wHammer.visible = false;
-  g.add(wMusket, wSaber, wHammer);
-
+  // 武器挂点（可俯仰）
+  const armGroup = new THREE.Group(); armGroup.position.set(.26, 1.82, .12); g.add(armGroup);
+  const armMesh = new THREE.Mesh(boxGeo(.15, .62, .16), MAT.blueCoat); armMesh.position.set(0, -.26, .15); armMesh.rotation.x = -1.15; armGroup.add(armMesh);
+  const hand = new THREE.Mesh(boxGeo(.13, .12, .13), MAT.skin); hand.position.set(0, -.34, .36); armGroup.add(hand);
+  const wMusket = buildAllyMusket(); wMusket.position.set(0, -.3, .38); armGroup.add(wMusket);
   const hpBg = new THREE.Mesh(boxGeo(.72, .075, .04), new THREE.MeshBasicMaterial({ color: 0x1a1a1a })); hpBg.position.set(0, 3.05, 0);
   const hpFill = new THREE.Mesh(boxGeo(.68, .055, .045), new THREE.MeshBasicMaterial({ color: 0x45c46a })); hpFill.position.set(0, 3.05, .002);
-  const wTag = new THREE.Mesh(boxGeo(.34, .06, .04), new THREE.MeshBasicMaterial({ color: 0x4c9be8 })); wTag.position.set(0, 3.18, 0);
-  g.add(hpBg, hpFill, wTag);
+  g.add(hpBg, hpFill);
   setShadow(g);
-  return { group: g, legL, legR, muzzlePoint: wMusket.userData.muzzle, hpBg, hpFill, wTag, weapons: { musket: wMusket, saber: wSaber, hammer: wHammer } };
-}
-function setAllyWeapon(a, w) {
-  if (!a || a.down || a.aiWeapon === w) return;
-  a.aiWeapon = w;
-  a.mesh.weapons.musket.visible = (w === 'musket');
-  a.mesh.weapons.saber.visible = (w === 'saber');
-  a.mesh.weapons.hammer.visible = (w === 'hammer');
-  const c = w === 'hammer' ? 0xf0b040 : (w === 'saber' ? 0xe04a3a : 0x4c9be8);
-  a.mesh.wTag.material.color.setHex(c);
+  return { group: g, legL, legR, armGroup, muzzlePoint: wMusket.userData.muzzle, hpBg, hpFill };
 }
 function spawnAllies() {
   const cfgs = [{ ox: -3.2, oz: 2.2 }, { ox: 3.2, oz: 2.4 }, { ox: 0, oz: 3.6 }];
@@ -1664,15 +1470,13 @@ function spawnAllies() {
     const x = player.pos.x + c.ox, z = player.pos.z + c.oz;
     const y = getTerrainHeight(x, z);
     m.group.position.set(x, y, z); worldGroup.add(m.group);
-    const a = { mesh: m, x, z, y, hp: 120, maxHp: 120, down: false, downTimer: 0, aiWeapon: 'musket', shootCd: 1 + Math.random() * 1.2, meleeCd: 0, actionCd: 0, walkPhase: Math.random() * 10, ox: c.ox, oz: c.oz };
-    setAllyWeapon(a, 'musket');
-    allies.push(a);
+    allies.push({ mesh: m, x, y, z, hp: 120, maxHp: 120, down: false, downTimer: 0, shootCd: 1 + Math.random() * 1.2, meleeCd: 0, actionCd: 0, walkPhase: Math.random() * 10, ox: c.ox, oz: c.oz });
   });
 }
 function updateAllyHpBar(a) {
   const r = Math.max(.001, a.hp / a.maxHp);
   a.mesh.hpFill.scale.x = r; a.mesh.hpFill.position.x = -(1 - r) * .34;
-  a.mesh.hpBg.visible = !a.down; a.mesh.hpFill.visible = !a.down; a.mesh.wTag.visible = !a.down;
+  a.mesh.hpBg.visible = !a.down; a.mesh.hpFill.visible = !a.down;
 }
 function damageAlly(a, dmg) {
   if (!a || a.down) return; a.hp -= dmg; updateAllyHpBar(a);
@@ -1680,11 +1484,10 @@ function damageAlly(a, dmg) {
 }
 function reviveAlly(a) {
   a.down = false; a.hp = Math.round(a.maxHp * .65); a.mesh.group.rotation.x = 0; a.downTimer = 0;
-  const y = getTerrainHeight(a.x, a.z);
-  a.mesh.group.position.y = y; updateAllyHpBar(a);
+  a.y = getTerrainHeight(a.x, a.z); a.mesh.group.position.y = a.y; updateAllyHpBar(a);
 }
 
-/* ============ 11. 投射物/粒子/燃烧区/掉落 ============ */
+/* ============ 10. 投射物/粒子/掉落 ============ */
 const projectiles = [], particles = [], fireZones = [], pickups = []; let particleCount = 0;
 function spawnParticles(x, y, z, color, count = 6, speed = 3.5) {
   const cap = qualityLevel === 'low' ? 45 : 95; if (particleCount > cap) count = Math.min(count, 2);
@@ -1705,12 +1508,14 @@ function spawnSmoke(x, y, z, count = 4) {
   }
 }
 function spawnExplosionRing(x, z, radius = 3.8) {
+  const y = getTerrainHeight(x, z);
   const ring = new THREE.Mesh(new THREE.RingGeometry(.2, .55, 20), new THREE.MeshBasicMaterial({ color: 0xff7733, transparent: true, opacity: .85, side: THREE.DoubleSide }));
-  ring.rotation.x = -Math.PI / 2; ring.position.set(x, .12, z); worldGroup.add(ring);
+  ring.rotation.x = -Math.PI / 2; ring.position.set(x, y + .12, z); worldGroup.add(ring);
   particles.push({ mesh: ring, vx: 0, vy: 0, vz: 0, grow: radius * 2, life: .45, maxLife: .45, gravity: 0, fade: true, isRing: true });
   particleCount++;
 }
 function spawnFireZone(x, z) {
+  const y = getTerrainHeight(x, z);
   const g = new THREE.Group();
   const base = new THREE.Mesh(new THREE.CircleGeometry(1.4, 16), new THREE.MeshBasicMaterial({ color: 0x8a1f10, transparent: true, opacity: .42 }));
   base.rotation.x = -Math.PI / 2; base.position.y = .05; g.add(base);
@@ -1720,7 +1525,6 @@ function spawnFireZone(x, z) {
     const ang = (i / 5) * Math.PI * 2, r = .4 + Math.random() * .6;
     f.position.set(Math.cos(ang) * r, .32, Math.sin(ang) * r); g.add(f); flames.push(f);
   }
-  const y = getTerrainHeight(x, z);
   g.position.set(x, y, z); worldGroup.add(g);
   fireZones.push({ group: g, x, y, z, radius: 1.55, life: 4.2, flames, tick: 0 });
 }
@@ -1739,25 +1543,22 @@ function spawnPickup(x, z, type) {
   pickups.push({ group: g, x, y, z, type, life: 28, phase: Math.random() * 6 });
 }
 
-/* ============ 12. 状态与阶段 ============ */
+/* ============ 11. 状态 ============ */
 let gameState = 'menu', gameMode = 'campaign', weapon = 2, hp = 100, medkits = 3, kills = 0, deaths = 0;
 let selectedMap = 'plague_front';
 let hordeMode = false;
-let campaignStage = 0, stageHoldTimer = 0;
+let campaignStage = 0;
 let activeBoss = null, bossDefeated = false;
 let wave = 1, waveState = 'prepare', prepareTimer = 8, waveRemaining = 0, spawnCooldown = 0, waveEliteSpawned = false;
-let spawnTimer = 0;
-let toastTimer = 0, hitMarkerTimer = 0;
+let spawnTimer = 0, toastTimer = 0, hitMarkerTimer = 0;
 let bobTime = 0, stepTimer = 0;
-let attackCd = 0, recoil = 0, slashAnim = 0, hurtCd = 0;
-let reloadTimer = 0, reloadDuration = 1.35, isReloading = false;
+let attackCd = 0, recoil = 0, slashAnim = 0, hurtCd = 0, reloadTimer = 0, reloadDuration = 1.35, isReloading = false;
 let hudAccum = 0, drumTimer = 0, elapsedPlay = 0;
 const ammo = { 2: 1, 3: 2 };
 let camYaw = 0, camPitch = 0;
-let interactHeld = false;
-let nearestInteract = null;
-let stageTaskText = '准备出发';
-let rescuedCount = 0;
+let interactHeld = false, nearestInteract = null, rescuedCount = 0;
+let localShootSeq = 0, localSwitchSeq = 0, switchAnimTimer = 0;
+let MAX_WAVES = 12;
 
 const el = id => document.getElementById(id);
 let cachedHud = {};
@@ -1765,11 +1566,10 @@ function showToast(t) { el('toast').textContent = t; el('toast').style.opacity =
 function flashHitMarker(k) { const h = el('hitMarker'); h.classList.toggle('kill', !!k); h.style.opacity = '1'; hitMarkerTimer = .12; }
 function flashHurt() { const f = el('hurtFlash'); if (!f) return; f.style.opacity = '1'; setTimeout(() => f.style.opacity = '0', 110); }
 
-// 阶段配置（按地图）
 function getStages(mapId) {
   if (mapId === 'plague_front') {
     return [
-      { name: '修复前哨发电机', desc: '靠近发光的发电机，按住「互动」修好它，开启前哨路障', check: () => isDone('gen_start') },
+      { name: '修复前哨发电机', desc: '靠近发蓝光的发电机，按住「互动」修好它，开启前哨路障', check: () => isDone('gen_start') },
       { name: '村庄救援与清理', desc: '救出被困平民，并摧毁村庄两侧的感染源', check: () => isDone('npc_village') && nestsDone(['v0','v1']) },
       { name: '修复石桥绞盘', desc: '到石桥旁修复绞盘，移除桥上的路障', check: () => isDone('winch_bridge') },
       { name: '墓园敲钟与救援', desc: '爬上左侧钟楼高台敲钟引开尸潮，并救出墓园民兵、摧毁感染源', check: () => isDone('bell_graveyard') && isDone('npc_grave') && nestsDone(['g0','g1']) },
@@ -1790,22 +1590,15 @@ function getStages(mapId) {
   }
   return [];
 }
-function isDone(id) {
-  const it = interactables.find(x => x.id === id);
-  return !!(it && it.done);
-}
+function isDone(id) { const it = interactables.find(x => x.id === id); return !!(it && it.done); }
 function nestsDone(tags) {
-  return tags.every(t => {
-    const n = nests.find(x => x.tag === t);
-    return !n || !n.active;
-  });
+  return tags.every(t => { const n = nests.find(x => x.tag === t); return !n || !n.active; });
 }
-
 function getCurrentTargetPos() {
   if (gameMode === 'campaign') {
-    const st = getStages(selectedMap)[campaignStage];
+    const sts = getStages(selectedMap);
+    const st = sts[campaignStage];
     if (!st) return null;
-    const list = interactables.filter(it => !it.done);
     if (selectedMap === 'plague_front') {
       if (campaignStage === 0) return interactables.find(it => it.id === 'gen_start');
       if (campaignStage === 1) return interactables.find(it => it.id === 'npc_village') || nests.find(n => n.active && (n.tag === 'v0' || n.tag === 'v1'));
@@ -1813,14 +1606,14 @@ function getCurrentTargetPos() {
       if (campaignStage === 3) return interactables.find(it => it.id === 'bell_graveyard') || interactables.find(it => it.id === 'npc_grave');
       if (campaignStage === 4) return interactables.find(it => it.id === 'gate_camp');
       if (campaignStage === 5) return interactables.find(it => it.id === 'gen_church');
-      if (campaignStage === 6) return activeBoss || { x: 0, z: -158 };
+      if (campaignStage === 6) return activeBoss || { x: 0, z: -158, y: 1.5 };
     } else if (selectedMap === 'mountain_road') {
       if (campaignStage === 0) return interactables.find(it => it.id === 'gen_mountain');
       if (campaignStage === 1) return interactables.find(it => it.id === 'npc_mountain');
       if (campaignStage === 2) return interactables.find(it => it.id === 'winch_mountain');
       if (campaignStage === 3) return interactables.find(it => it.id === 'bell_mountain');
       if (campaignStage === 4) return interactables.find(it => it.id === 'npc_peak') || interactables.find(it => it.id === 'gate_peak');
-      if (campaignStage === 5) return activeBoss || { x: 0, z: -146 };
+      if (campaignStage === 5) return activeBoss || { x: 0, z: -148, y: 7 };
     }
     return null;
   }
@@ -1849,15 +1642,11 @@ function updateHUD(force = false) {
     el('tagPrimaryLabel').textContent = label; el('hudPrimary').textContent = primary;
     cachedHud.primary = primary; cachedHud.primaryLabel = label;
   }
-
   let objText = '0%';
   if (gameMode === 'campaign') {
-    const sts = getStages(selectedMap);
-    const st = sts[campaignStage];
+    const st = getStages(selectedMap)[campaignStage];
     objText = st ? st.name : '推进中';
-  } else if (defenseBarricade) {
-    objText = Math.round(defenseBarricade.hp / defenseBarricade.maxHp * 100) + '%';
-  }
+  } else if (defenseBarricade) objText = Math.round(defenseBarricade.hp / defenseBarricade.maxHp * 100) + '%';
   if (force || cachedHud.bar !== objText) { el('hudObjective').textContent = objText; cachedHud.bar = objText; }
 
   const bw = el('bossBarWrap'), bl = el('bossBarLabel');
@@ -1868,8 +1657,8 @@ function updateHUD(force = false) {
   } else { bw.style.display = 'none'; bl.style.display = 'none'; }
 
   let rlabel = '就绪', rpct = 100;
-  if (weapon === 1) { rlabel = '军刀就绪'; }
-  else if (weapon === 4) { rlabel = '工兵锤（修/破障/砸怪）'; }
+  if (weapon === 1) rlabel = '军刀就绪';
+  else if (weapon === 4) rlabel = '工兵锤（修/破障/砸怪）';
   else if (isReloading) { rlabel = '装填中...'; rpct = Math.min(100, Math.max(0, (1 - reloadTimer / reloadDuration) * 100)); }
   else if (ammo[weapon] <= 0) { rlabel = '弹药耗尽'; rpct = 0; }
   else rlabel = weapon === 2 ? '滑膛枪就绪' : '手枪就绪';
@@ -1894,46 +1683,28 @@ function updateHUD(force = false) {
     sub = st ? st.desc : '';
     if (bellEvent.active && bellEvent.time > 0) sub = '🔔 钟声回荡中，尸潮被引开 ' + Math.ceil(bellEvent.time) + 's · ' + sub;
     if (rescuedCount > 0) sub += ' · 已救援 ' + rescuedCount + ' 人';
-  } else {
-    sub = hordeMode ? '无尽尸潮 · 侧翼高台可登高射击，钟楼可敲钟引怪' : '守住路障 · 后方补给箱可补弹 · 火炮自动支援';
-  }
+  } else sub = hordeMode ? '无尽尸潮 · 侧翼高台可登高射击，钟楼可敲钟引怪' : '守住路障 · 后方补给箱可补弹 · 火炮自动支援';
   const sb = el('subBanner');
   if (force || cachedHud.sub !== sub) { sb.textContent = sub; cachedHud.sub = sub; }
 }
 
-/* ============ 13. 流程控制 ============ */
-function resetBarricadeVisual(b) {
-  b.group.children.forEach((m, i) => { m.rotation.z = 0; if (m.geometry && m.geometry.type === 'BoxGeometry') m.position.y = (i % 2 === 0) ? .85 : .72; });
-}
+/* ============ 12. 流程控制 ============ */
 function resetGame(mode, mapId) {
-  gameMode = mode;
-  selectedMap = mapId || selectedMap;
+  gameMode = mode; selectedMap = mapId || selectedMap;
   const cfg = MAPS[selectedMap] || MAPS.plague_front;
-  clearWorld();
-  worldBound.xMin = -45.5; worldBound.xMax = 45.5; worldBound.zMin = -168; worldBound.zMax = 14.5;
-  cfg.build();
-
+  clearWorld(); cfg.build();
   hp = 100; medkits = 3; kills = 0; deaths = 0; weapon = 2; ammo[2] = 1; ammo[3] = 2; isReloading = false; reloadTimer = 0;
   attackCd = 0; hurtCd = 0; player.vy = 0; player.onGround = true; bobTime = 0; player.shake = 0; hitMarkerTimer = 0;
   activeBoss = null; bossDefeated = false;
-  campaignStage = 0; stageHoldTimer = 0;
-  wave = 1; waveState = 'prepare'; prepareTimer = 8; waveRemaining = 0; spawnCooldown = 0; waveEliteSpawned = false;
-  spawnTimer = 1.0; elapsedPlay = 0; rescuedCount = 0;
-  bellEvent.active = false; bellEvent.time = 0;
-
-  player.pos.set(0, 0, 11);
-  player.pos.y = getTerrainHeight(0, 11);
+  campaignStage = 0; wave = 1; waveState = 'prepare'; prepareTimer = 8; waveRemaining = 0; spawnCooldown = 0; waveEliteSpawned = false;
+  spawnTimer = 1.0; elapsedPlay = 0; rescuedCount = 0; bellEvent.active = false; bellEvent.time = 0;
+  player.pos.set(0, 0, 10); player.pos.y = getTerrainHeight(0, 10);
   camYaw = 0; camPitch = 0; player.yaw = Math.PI;
-
   fpMusket.visible = true; fpSaber.visible = false; fpPistol.visible = false; fpHammer.visible = false;
   el('w1').classList.remove('active'); el('w2').classList.add('active'); el('w3').classList.remove('active'); el('w4').classList.remove('active');
-
-  if (!(LAN.connected && Room.players.length > 1)) {
-    spawnAllies();
-  }
+  if (!(LAN.connected && Room.players.length > 1)) spawnAllies();
   cachedHud = {}; updateHUD(true);
 }
-
 function startGame(mode, e, opts) {
   if (e && e.preventDefault) e.preventDefault();
   if (e && e.stopPropagation) e.stopPropagation();
@@ -1941,15 +1712,13 @@ function startGame(mode, e, opts) {
   hordeMode = !!(opts && opts.horde);
   selectedMap = (opts && opts.map) || (mode === 'campaign' ? 'plague_front' : 'fortress');
   if (!MAPS[selectedMap]) selectedMap = mode === 'campaign' ? 'plague_front' : 'fortress';
-  if (mode === 'campaign') MAX_WAVES = 999; else MAX_WAVES = hordeMode ? 999 : 12;
-
+  MAX_WAVES = (mode === 'campaign' || hordeMode) ? 999 : 12;
   el('mainMenu').style.display = 'none'; el('lanPanel').style.display = 'none'; el('lobbyPanel').style.display = 'none';
   el('gameOver').style.display = 'none'; el('helpPanel').style.display = 'none'; el('hud').style.display = 'block';
   gameState = 'playing'; resetGame(mode, selectedMap);
   if (mode === 'campaign') { showToast('战役开始：' + MAPS[selectedMap].name); Sound.horn(); }
   else showToast(hordeMode ? '无尽尸潮开始：准备迎战！' : '防守开始：准备第1波'); Sound.horn();
 }
-
 function endGame(win, reason) {
   if (gameState !== 'playing') return;
   gameState = 'gameover';
@@ -1966,7 +1735,6 @@ function endGame(win, reason) {
   el('goStats').innerHTML = extra + '用时：<b>' + mm + ':' + ss + '</b><br>击杀感染者：<b>' + kills + '</b> · 阵亡次数：<b>' + deaths + '</b><br>已救援 NPC：<b>' + rescuedCount + '</b>';
   el('gameOver').style.display = 'flex';
 }
-
 function backToMenu(e) {
   if (e) { e.preventDefault(); e.stopPropagation(); }
   gameState = 'menu';
@@ -1974,14 +1742,12 @@ function backToMenu(e) {
     LAN.sendRaw({ type: 'leaveGame' });
     Room.inGame = false;
     el('gameOver').style.display = 'none'; el('hud').style.display = 'none';
-    el('lobbyPanel').style.display = 'flex';
-    renderLobby();
+    el('lobbyPanel').style.display = 'flex'; renderLobby();
     return;
   }
   if (typeof LAN !== 'undefined' && LAN.disconnect) LAN.disconnect(true);
   el('gameOver').style.display = 'none'; el('hud').style.display = 'none'; el('helpPanel').style.display = 'none'; el('lanPanel').style.display = 'none'; el('lobbyPanel').style.display = 'none'; el('mainMenu').style.display = 'flex';
 }
-
 function hurtPlayer(dmg) {
   if (gameState !== 'playing' || hurtCd > 0) return;
   hurtCd = .45; hp -= dmg; Sound.hurt(); flashHurt(); addScreenShake(.28);
@@ -1989,8 +1755,7 @@ function hurtPlayer(dmg) {
     hp = 0;
     if (gameMode === 'campaign' && !LAN.isClient) {
       deaths++;
-      // 检查点：回到附近安全位置
-      const backZ = Math.min(12, player.pos.z + 8);
+      const backZ = Math.min(10, player.pos.z + 8);
       player.pos.set(0, getTerrainHeight(0, backZ), backZ);
       hp = 100; medkits = Math.max(medkits, 2);
       for (let i = enemies.length - 1; i >= 0; i--) {
@@ -2000,21 +1765,17 @@ function hurtPlayer(dmg) {
     } else if (LAN.isClient) {
       hp = 60; showToast('你已倒地，正在恢复');
     } else {
-      updateHUD(true); endGame(false, '防线失守，被感染者击倒');
-      return;
+      updateHUD(true); endGame(false, '防线失守，被感染者击倒'); return;
     }
   }
   updateHUD(true);
 }
 
-/* ============ 14. 交互与攻击 ============ */
-function useMed() {
-  if (gameState !== 'playing' || medkits <= 0 || hp >= 100) return;
-  medkits--; hp = Math.min(100, hp + 50); Sound.heal(); updateHUD(true);
-}
+/* ============ 13. 攻击/互动/伤害 ============ */
+function useMed() { if (gameState !== 'playing' || medkits <= 0 || hp >= 100) return; medkits--; hp = Math.min(100, hp + 50); Sound.heal(); updateHUD(true); }
 function selectWeapon(w) {
   if (gameState !== 'playing' || weapon === w) return;
-  weapon = w; isReloading = false; reloadTimer = 0; Sound.switchW();
+  weapon = w; isReloading = false; reloadTimer = 0; localSwitchSeq++; switchAnimTimer = .25; Sound.switchW();
   el('w1').classList.toggle('active', w === 1); el('w2').classList.toggle('active', w === 2);
   el('w3').classList.toggle('active', w === 3); el('w4').classList.toggle('active', w === 4);
   fpMusket.visible = (w === 2); fpSaber.visible = (w === 1); fpPistol.visible = (w === 3); fpHammer.visible = (w === 4);
@@ -2030,8 +1791,8 @@ const __origDamageBarricade = function(b, dmg) {
   if (!b || !b.active || b.hp <= 0) return;
   b.hp = Math.max(0, b.hp - dmg);
   const r = b.hp / b.maxHp;
-  b.group.children.forEach((m, i) => { if (m.geometry && m.geometry.type === 'BoxGeometry') { m.rotation.z = (1 - r) * (i % 2 === 0 ? .18 : -.15); if (m.position.y > .4) m.position.y -= .035 * (1 - r); } });
-  if (b.hp <= 0) { b.active = false; b.group.visible = false; Sound.breakWood(); spawnParticles(b.x, b.y + .9, b.z, 0xb9864e, 16, 4.5); showToast('路障已突破！'); updateHUD(true); }
+  b.group.children.forEach((m, i) => { if (m.geometry && m.geometry.type === 'BoxGeometry') m.rotation.z = (1 - r) * (i % 2 === 0 ? .18 : -.15); });
+  if (b.hp <= 0) { b.active = false; b.group.visible = false; Sound.breakWood(); spawnParticles(b.x, (b.y || 0) + .9, b.z, 0xb9864e, 16, 4.5); showToast('路障已突破！'); updateHUD(true); }
 };
 function repairBarricade(b, amt) {
   if (!b || !b.active || b.hp >= b.maxHp) return false;
@@ -2058,19 +1819,16 @@ const __origDamageEnemy = function(e, dmg) {
     const rr = Math.random(); if (rr < .2) spawnPickup(e.x, e.z, 'ammo'); else if (rr < .34) spawnPickup(e.x, e.z, 'med');
     if (e === activeBoss) {
       activeBoss = null; bossDefeated = true; showToast('Boss 已被击败！');
-      if (gameMode === 'campaign') endGame(true, '成功击败瘟疫主教');
-      else endGame(true, '成功击退瘟疫尸王');
+      if (gameMode === 'campaign') endGame(true, '成功击败瘟疫主教'); else endGame(true, '成功击退瘟疫尸王');
     }
     const idx = enemies.indexOf(e); if (idx >= 0) removeEnemyAt(idx);
     updateHUD(true);
   } else flashHitMarker(false);
 };
-
 function damageBarricade(b, dmg) {
   if (LAN.isClient) {
     if (!b) return;
-    let idx = campBars.indexOf(b);
-    if (idx < 0) idx = -1;
+    let idx = campBars.indexOf(b); if (idx < 0) idx = -1;
     LAN.sendData('hitBarricade', { idx, dmg });
     b.hp = Math.max(0, b.hp - dmg);
     if (b.hp <= 0) { b.active = false; b.group.visible = false; }
@@ -2093,31 +1851,29 @@ function damageEnemy(e, dmg) {
   if (LAN.isClient) {
     if (!e) return;
     if (e.netId) LAN.sendData('hitEnemy', { id: e.netId, dmg });
-    e.hp = Math.max(0, e.hp - dmg);
-    e.hitFlash = .16;
+    e.hp = Math.max(0, e.hp - dmg); e.hitFlash = .16;
     spawnParticles(e.x, (e.y || 0) + 1.4, e.z, 0x9e1e16, 4, 3);
     Sound.hitFlesh(); flashHitMarker(e.hp <= 0);
     return;
   }
   return __origDamageEnemy(e, dmg);
 }
-
 function triggerBomberExplosion(x, z) {
-  Sound.explode(); spawnExplosionRing(x, z, 4.2); spawnParticles(x, getTerrainHeight(x, z) + 1.2, z, 0xff7a2a, 16, 6.5); spawnParticles(x, getTerrainHeight(x, z) + 1, z, 0x333333, 9, 4); addScreenShake(.35);
-  if (Math.hypot(player.pos.x - x, player.pos.z - z) < 4.6) hurtPlayer(22);
+  const y = getTerrainHeight(x, z);
+  Sound.explode(); spawnExplosionRing(x, z, 4.2); spawnParticles(x, y + 1.2, z, 0xff7a2a, 16, 6.5); spawnParticles(x, y + 1, z, 0x333333, 9, 4); addScreenShake(.35);
+  if (Math.hypot(player.pos.x - x, player.pos.z - z) < 4.6 && Math.abs(player.pos.y - y) < 2.5) hurtPlayer(22);
   for (const a of allies) if (!a.down && Math.hypot(a.x - x, a.z - z) < 4.2) damageAlly(a, 36);
   campBars.forEach(b => { if (b.active && Math.abs(z - b.z) < 3.4 && Math.abs(x - b.x) < b.width / 2 + 1) damageBarricade(b, 14); });
   for (let i = enemies.length - 1; i >= 0; i--) { const e = enemies[i]; if (!e.isGhost && Math.hypot(e.x - x, e.z - z) < 3.2) damageEnemy(e, 45); }
 }
-
 function getForwardVec() { const cp = Math.cos(camPitch); return new THREE.Vector3(-Math.sin(camYaw) * cp, Math.sin(camPitch), -Math.cos(camYaw) * cp).normalize(); }
 function acquireAimDir(coneDot) {
   const fwd = getForwardVec(); const eye = new THREE.Vector3(player.pos.x, player.pos.y + player.height, player.pos.z);
   let best = null, bestDot = coneDot;
   for (const e of enemies) {
-    if (e.isGhost) continue;
+    // 允许客机瞄准 ghost
     const target = new THREE.Vector3(e.x, (e.y || 0) + 1.4 * (e.group.scale.x > 1 ? 1.15 : 1), e.z);
-    const to = target.clone().sub(eye); const dist = to.length(); if (dist < .6 || dist > 42) continue; to.normalize();
+    const to = target.clone().sub(eye); const dist = to.length(); if (dist < .6 || dist > 44) continue; to.normalize();
     const dot = to.dot(fwd); if (dot > bestDot) { bestDot = dot; best = { to }; }
   }
   if (best) {
@@ -2127,7 +1883,6 @@ function acquireAimDir(coneDot) {
   }
   return fwd;
 }
-
 function doAttack() {
   if (gameState !== 'playing' || attackCd > 0) return;
   Sound.unlock();
@@ -2136,23 +1891,24 @@ function doAttack() {
   const fwdFlat = new THREE.Vector3(fwd.x, 0, fwd.z); if (fwdFlat.lengthSq() < .001) fwdFlat.set(-Math.sin(camYaw), 0, -Math.cos(camYaw)); fwdFlat.normalize();
 
   if (weapon === 1) {
-    attackCd = .3; slashAnim = .2; Sound.slash(); let hit = false, killed = false;
+    attackCd = .3; slashAnim = .2; localShootSeq++; Sound.slash(); let hit = false, killed = false;
     for (let i = enemies.length - 1; i >= 0; i--) {
-      const e = enemies[i]; if (e.isGhost) continue;
+      const e = enemies[i];
       const dx = e.x - player.pos.x, dz = e.z - player.pos.z, dist = Math.hypot(dx, dz), dot = (dx * fwdFlat.x + dz * fwdFlat.z) / (dist || 1);
       if (dist < 3.0 && dot > .12 && Math.abs((e.y || 0) - player.pos.y) < 2.5) {
-        const was = e.hp <= 0; damageEnemy(e, 64); e.x += (dx / (dist || 1)) * .9; e.z += (dz / (dist || 1)) * .9; hit = true; if (!was && e.hp <= 0) killed = true;
+        const was = e.hp <= 0; damageEnemy(e, 64); if (!e.isGhost) { e.x += (dx / (dist || 1)) * .9; e.z += (dz / (dist || 1)) * .9; }
+        hit = true; if (!was && e.hp <= 0) killed = true;
       }
     }
     campBars.forEach(b => { if (!b.active) return; const dist = Math.hypot(b.x - player.pos.x, b.z - player.pos.z); if (Math.abs(player.pos.z - b.z) < 4.4 && Math.abs(player.pos.x - b.x) < b.width / 2 + 1 && dist < 5.5 && Math.abs((b.y || 0) - player.pos.y) < 2.2) { damageBarricade(b, 20); Sound.hitWood(); hit = true; } });
     nests.forEach(n => { if (!n.active) return; if (Math.hypot(n.x - player.pos.x, n.z - player.pos.z) < 3.5 && Math.abs((n.y || 0) - player.pos.y) < 2.5) { damageNest(n, 48); Sound.hitWood(); hit = true; } });
     if (hit) { Sound.hitFlesh(); flashHitMarker(killed); }
   } else if (weapon === 4) {
-    attackCd = .42; slashAnim = .22; Sound.hammer(); let hit = false, killed = false;
+    attackCd = .42; slashAnim = .22; localShootSeq++; Sound.hammer(); let hit = false, killed = false;
     campBars.forEach(b => { if (!b.active) return; if (Math.abs(player.pos.z - b.z) < 4.2 && Math.abs(player.pos.x - b.x) < b.width / 2 + 2 && Math.abs((b.y || 0) - player.pos.y) < 2.5) { damageBarricade(b, 36); Sound.hitWood(); spawnParticles(player.pos.x, player.pos.y + 1.1, b.z, 0xffd27a, 6, 2.8); hit = true; } });
     nests.forEach(n => { if (!n.active) return; if (Math.hypot(n.x - player.pos.x, n.z - player.pos.z) < 3.6 && Math.abs((n.y || 0) - player.pos.y) < 2.8) { damageNest(n, 70); hit = true; } });
     for (let i = enemies.length - 1; i >= 0; i--) {
-      const e = enemies[i]; if (e.isGhost) continue;
+      const e = enemies[i];
       const dx = e.x - player.pos.x, dz = e.z - player.pos.z, dist = Math.hypot(dx, dz), dot = (dx * fwdFlat.x + dz * fwdFlat.z) / (dist || 1);
       if (dist < 2.9 && dot > .08 && Math.abs((e.y || 0) - player.pos.y) < 2.5) { const was = e.hp <= 0; damageEnemy(e, 50); hit = true; if (!was && e.hp <= 0) killed = true; }
     }
@@ -2160,7 +1916,7 @@ function doAttack() {
   } else {
     if (isReloading) return; if (ammo[weapon] <= 0) { startReload(); return; }
     ammo[weapon]--; attackCd = weapon === 2 ? .38 : .25; recoil = weapon === 2 ? .26 : .17;
-    reloadDuration = weapon === 2 ? 1.35 : .78; reloadTimer = reloadDuration; isReloading = true;
+    reloadDuration = weapon === 2 ? 1.35 : .78; reloadTimer = reloadDuration; isReloading = true; localShootSeq++;
     const dir = acquireAimDir(weapon === 2 ? .89 : .87);
     const muzzlePos = eye.clone().addScaledVector(dir, 1.15); muzzlePos.y -= .08;
     spawnParticles(muzzlePos.x, muzzlePos.y, muzzlePos.z, 0xffd26b, 5, 4); spawnSmoke(muzzlePos.x, muzzlePos.y, muzzlePos.z, 4);
@@ -2174,15 +1930,10 @@ function doAttack() {
   updateHUD(true);
 }
 
-/* ============ 15. 交互按钮逻辑 ============ */
-function completeInteract(it) {
+/* ============ 14. 交互逻辑 ============ */
+function completeInteractHost(it) {
   if (!it || it.done) return;
-  if (LAN.isClient) {
-    // 客机本地完成，发请求给房主同步
-    LAN.sendData('hitInteract', { id: it.id });
-  }
-  it.done = true;
-  it.progress = it.needTime;
+  it.done = true; it.progress = it.needTime;
   if (it.beam) it.beam.visible = false;
   if (it.mesh) it.mesh.material = MAT.steel;
   if (it.type === 'rescue') rescuedCount++;
@@ -2190,18 +1941,22 @@ function completeInteract(it) {
   if (typeof it.onComplete === 'function') it.onComplete();
   updateHUD(true);
 }
-
+function completeInteractClient(it) {
+  if (!it || it.done) return;
+  it.done = true; it.progress = it.needTime;
+  if (it.beam) it.beam.visible = false;
+  if (it.mesh) it.mesh.material = MAT.steel;
+  Sound.reloadDone();
+  LAN.sendData('hitInteract', { id: it.id });
+  updateHUD(true);
+}
 function updateInteractions(dt) {
-  // 寻找最近可交互物
-  nearestInteract = null;
-  let bestD = 999;
+  nearestInteract = null; let bestD = 999;
   for (const it of interactables) {
     if (it.done) continue;
     const d = Math.hypot(it.x - player.pos.x, it.z - player.pos.z);
     const dy = Math.abs((it.y || 0) - player.pos.y);
-    if (d < (it.r || 2.6) && dy < 2.2) {
-      if (d < bestD) { bestD = d; nearestInteract = it; }
-    }
+    if (d < (it.r || 2.8) && dy < 2.4) { if (d < bestD) { bestD = d; nearestInteract = it; } }
   }
   const btn = el('btnInteract');
   if (nearestInteract) {
@@ -2211,46 +1966,34 @@ function updateInteractions(dt) {
       const prev = nearestInteract.progress;
       nearestInteract.progress += dt * 1.25;
       if (prev < nearestInteract.needTime && nearestInteract.progress >= nearestInteract.needTime) {
-        completeInteract(nearestInteract);
+        if (LAN.isClient) completeInteractClient(nearestInteract);
+        else completeInteractHost(nearestInteract);
       }
       if (Math.random() < dt * 6) Sound.hammer();
     }
-  } else {
-    btn.style.display = 'none';
-  }
+  } else btn.style.display = 'none';
 
-  // 敲钟时晃钟
   if (bellEvent.active) {
     bellEvent.time -= dt;
     const it = interactables.find(x => x.type === 'bell' && x.done);
-    if (it && it.group.userData.bellMesh) {
-      const bm = it.group.userData.bellMesh;
-      bm.rotation.z = Math.sin(performance.now() * 0.012) * 0.35;
-    }
-    if (bellEvent.time <= 0) {
-      bellEvent.active = false;
-      for (const e of enemies) e.attractedToBell = false;
-    }
+    if (it && it.group.userData.bellMesh) it.group.userData.bellMesh.rotation.z = Math.sin(performance.now() * 0.012) * 0.35;
+    if (bellEvent.time <= 0) { bellEvent.active = false; for (const e of enemies) e.attractedToBell = false; }
   }
 }
 
-/* ============ 16. 输入绑定 ============ */
+/* ============ 15. 输入绑定 ============ */
 function bindTap(n, fn) {
   if (!n || n.dataset.bound) return;
   n.dataset.bound = '1';
   let last = 0;
   function run(e) {
-    const now = Date.now();
-    if (now - last < 180) return;
-    last = now;
+    const now = Date.now(); if (now - last < 180) return; last = now;
     if (e && e.preventDefault) e.preventDefault();
     if (e && e.stopPropagation) e.stopPropagation();
     fn(e);
   }
-  n.addEventListener('pointerdown', run);
-  n.addEventListener('click', run);
+  n.addEventListener('pointerdown', run); n.addEventListener('click', run);
 }
-
 const joyBase = el('joyBase'), joyKnob = el('joyKnob');
 let joyPointerId = null, joyX = 0, joyY = 0;
 function updateJoy(cx, cy) {
@@ -2263,8 +2006,7 @@ joyBase.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropaga
 joyBase.addEventListener('pointermove', e => { if (e.pointerId !== joyPointerId) return; e.preventDefault(); updateJoy(e.clientX, e.clientY); });
 joyBase.addEventListener('pointerup', e => { if (e.pointerId === joyPointerId) resetJoy(); });
 joyBase.addEventListener('pointercancel', resetJoy);
-
-function jump() { if (gameState !== 'playing' || !player.onGround) return; player.vy = 6.5; player.onGround = false; Sound.jump(); }
+function jump() { if (gameState !== 'playing' || !player.onGround) return; player.vy = 6.6; player.onGround = false; Sound.jump(); }
 
 let camPointerId = null, lastCamX = 0, lastCamY = 0;
 canvas.addEventListener('pointerdown', e => { if (gameState !== 'playing') return; e.preventDefault(); camPointerId = e.pointerId; lastCamX = e.clientX; lastCamY = e.clientY; try { canvas.setPointerCapture(e.pointerId); } catch (err) {} });
@@ -2283,48 +2025,149 @@ window.addEventListener('keydown', e => {
     if (e.code === 'KeyG') interactHeld = true;
   }
 });
-window.addEventListener('keyup', e => {
-  keys[e.code] = false;
-  if (e.code === 'KeyG') interactHeld = false;
-});
+window.addEventListener('keyup', e => { keys[e.code] = false; if (e.code === 'KeyG') interactHeld = false; });
 
-/* 互动按钮按住 */
 const interactBtn = el('btnInteract');
 interactBtn.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); interactHeld = true; });
 interactBtn.addEventListener('pointerup', e => { e.preventDefault(); interactHeld = false; });
-interactBtn.addEventListener('pointercancel', () => { interactHeld = false; });
-interactBtn.addEventListener('pointerleave', () => { interactHeld = false; });
+interactBtn.addEventListener('pointercancel', () => interactHeld = false);
+interactBtn.addEventListener('pointerleave', () => interactHeld = false);
 
-/* ============ 17. 局域网联机与大厅（与 v2.1 Java 兼容） ============ */
-const Room = {
-  mode: 'campaign',
-  map: 'plague_front',
-  players: [],
-  inGame: false,
-  chat: [],
-  maxPlayers: 10
-};
+/* ============ 16. 远端玩家精细模型与动画 ============ */
+function makeNameSprite(text) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 64; const g = c.getContext('2d');
+  g.clearRect(0, 0, 256, 64); g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(0, 10, 256, 44);
+  g.font = 'bold 28px sans-serif'; g.textAlign = 'center'; g.fillStyle = '#ffe8b0'; g.fillText(String(text).slice(0, 10), 128, 42);
+  const tex = new THREE.CanvasTexture(c); const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
+  sp.scale.set(2.4, 0.6, 1); sp.position.y = 3.25; return sp;
+}
+function buildNetMusket() {
+  const g = new THREE.Group();
+  const stock = new THREE.Mesh(boxGeo(.07, .09, 1.0), MAT.wood); stock.position.set(0, -.02, .25);
+  const barrel = new THREE.Mesh(cylGeo(.02, .024, 1.15, 8), MAT.darkSteel); barrel.rotation.x = Math.PI / 2; barrel.position.set(0, .035, .85);
+  const bay = new THREE.Mesh(coneGeo(.016, .3, 4), MAT.steel); bay.rotation.x = Math.PI / 2; bay.position.set(0, .035, 1.55);
+  const lock = new THREE.Mesh(boxGeo(.03, .06, .15), MAT.brass); lock.position.set(.04, .04, .05);
+  g.add(stock, barrel, bay, lock);
+  const muzzle = new THREE.Object3D(); muzzle.position.set(0, .035, 1.68); g.add(muzzle);
+  g.userData.muzzle = muzzle; setShadow(g); return g;
+}
+function buildNetPistol() {
+  const g = new THREE.Group();
+  const grip = new THREE.Mesh(boxGeo(.055, .14, .07), MAT.wood); grip.position.set(0, -.06, .03);
+  const bar = new THREE.Mesh(cylGeo(.018, .022, .45, 8), MAT.darkSteel); bar.rotation.x = Math.PI / 2; bar.position.set(0, .03, .25);
+  g.add(grip, bar);
+  const muzzle = new THREE.Object3D(); muzzle.position.set(0, .03, .5); g.add(muzzle); g.userData.muzzle = muzzle;
+  setShadow(g); return g;
+}
+function buildNetSaber() {
+  const g = new THREE.Group();
+  const grip = new THREE.Mesh(cylGeo(.02, .022, .14, 7), MAT.black); grip.rotation.x = Math.PI / 2; grip.position.set(0, 0, .04);
+  const guard = new THREE.Mesh(boxGeo(.09, .016, .03), MAT.brass); guard.position.set(0, .01, .12);
+  const blade = new THREE.Mesh(boxGeo(.018, .05, .9), MAT.steel); blade.position.set(0, .04, .62); blade.rotation.x = .05;
+  g.add(grip, guard, blade); setShadow(g); return g;
+}
+function buildNetHammer() {
+  const g = new THREE.Group();
+  const h = new THREE.Mesh(cylGeo(.02, .024, .7, 8), MAT.wood); h.rotation.x = Math.PI / 2; h.position.set(0, 0, .32);
+  const head = new THREE.Mesh(boxGeo(.15, .13, .18), MAT.darkSteel); head.position.set(0, .02, .7);
+  const band = new THREE.Mesh(boxGeo(.16, .045, .06), MAT.brass); band.position.set(0, .02, .7);
+  g.add(h, head, band); setShadow(g); return g;
+}
+function createNetAvatar(name) {
+  const g = new THREE.Group(); addShadowDisc(g, 0.45);
 
+  // 躯干军装
+  const pelvis = new THREE.Mesh(boxGeo(0.82, 0.32, 0.5), MAT.navy); pelvis.position.y = 1.04; g.add(pelvis);
+  const torso = new THREE.Mesh(boxGeo(0.98, 1.2, 0.6), MAT.blueCoat); torso.position.y = 1.78; g.add(torso);
+  const coatTail = new THREE.Mesh(boxGeo(1.04, 0.28, 0.66), MAT.blueCoat); coatTail.position.y = 1.14; g.add(coatTail);
+  const collar = new THREE.Mesh(boxGeo(0.64, 0.14, 0.54), MAT.navy); collar.position.y = 2.42; g.add(collar);
+  const belt = new THREE.Mesh(boxGeo(1.02, 0.15, 0.64), MAT.boot); belt.position.y = 1.42; g.add(belt);
+  const buckle = new THREE.Mesh(boxGeo(0.2, 0.18, 0.06), MAT.brass); buckle.position.set(0, 1.42, 0.34); g.add(buckle);
+  const strap = new THREE.Mesh(boxGeo(0.12, 1.4, 0.05), MAT.white); strap.position.set(0.04, 1.8, 0.32); strap.rotation.z = -0.6; g.add(strap);
+  for (let i = 0; i < 3; i++) {
+    const btn = new THREE.Mesh(sphGeo(.038, 6, 5), MAT.brass); btn.position.set(0, 1.62 + i * 0.22, 0.32); g.add(btn);
+  }
+  // 背包 + 铺盖卷
+  const pack = new THREE.Mesh(boxGeo(0.48, 0.78, 0.4), MAT.grayPack); pack.position.set(0, 1.78, -0.5); g.add(pack);
+  const roll = new THREE.Mesh(cylGeo(0.15, 0.15, 0.72, 8), MAT.white); roll.rotation.z = Math.PI / 2; roll.position.set(0, 2.26, -0.5); g.add(roll);
+
+  // 头
+  const headG = new THREE.Group(); headG.position.y = 2.48; g.add(headG);
+  const head = new THREE.Mesh(boxGeo(0.78, 0.78, 0.78), MAT.skin); head.position.y = 0.44; headG.add(head);
+  [-.17, .17].forEach(x => {
+    const eyeW = new THREE.Mesh(boxGeo(.13, .11, .04), MAT.white); eyeW.position.set(x, .5, .4); headG.add(eyeW);
+    const eyeB = new THREE.Mesh(boxGeo(.06, .07, .05), MAT.black); eyeB.position.set(x, .49, .415); headG.add(eyeB);
+  });
+  const shako = new THREE.Mesh(cylGeo(.42, .45, .66, 10), MAT.black); shako.position.y = 1.16; headG.add(shako);
+  const shakoBand = new THREE.Mesh(cylGeo(.46, .46, .13, 10), MAT.brass); shakoBand.position.y = .9; headG.add(shakoBand);
+  const plume = new THREE.Mesh(coneGeo(.07, .26, 6), MAT.redCoat); plume.position.set(0, 1.58, .14); headG.add(plume);
+
+  // 手臂
+  function makeArm(side) {
+    const root = new THREE.Group(); root.position.set(side * 0.64, 2.16, 0);
+    const sleeve = new THREE.Mesh(boxGeo(.3, .56, .32), MAT.blueCoat); sleeve.position.y = -.28; root.add(sleeve);
+    const cuff = new THREE.Mesh(boxGeo(.31, .12, .33), MAT.white); cuff.position.y = -.54; root.add(cuff);
+    const fore = new THREE.Mesh(boxGeo(.25, .44, .26), MAT.skin); fore.position.y = -.78; root.add(fore);
+    const hand = new THREE.Mesh(boxGeo(.24, .22, .24), MAT.skin); hand.position.y = -1.06; root.add(hand);
+    g.add(root); return root;
+  }
+  const armL = makeArm(-1), armR = makeArm(1);
+
+  // 腿
+  function makeLeg(side) {
+    const root = new THREE.Group(); root.position.set(side * .28, 1.0, 0);
+    const thigh = new THREE.Mesh(boxGeo(.34, .46, .38), MAT.navy); thigh.position.y = -.23; root.add(thigh);
+    const shin = new THREE.Mesh(boxGeo(.3, .35, .32), MAT.boot); shin.position.y = -.62; root.add(shin);
+    const boot = new THREE.Mesh(boxGeo(.33, .22, .44), MAT.boot); boot.position.set(0, -.9, .06); root.add(boot);
+    g.add(root); return root;
+  }
+  const legL = makeLeg(-1), legR = makeLeg(1);
+
+  // 武器挂点（右手/身体前方）
+  const weaponRoot = new THREE.Group(); weaponRoot.position.set(.52, 1.68, .32); g.add(weaponRoot);
+  const wMusket = buildNetMusket();
+  const wPistol = buildNetPistol(); wPistol.visible = false;
+  const wSaber = buildNetSaber(); wSaber.visible = false;
+  const wHammer = buildNetHammer(); wHammer.visible = false;
+  weaponRoot.add(wMusket, wPistol, wSaber, wHammer);
+
+  const nameSp = makeNameSprite(name); g.add(nameSp);
+  worldGroup.add(g);
+  return {
+    group: g, legL, legR, armL, armR, headG, weaponRoot,
+    weapons: { musket: wMusket, pistol: wPistol, saber: wSaber, hammer: wHammer },
+    muzzlePoint: wMusket.userData.muzzle,
+    lastShootSeq: 0, lastSwitchSeq: 0, shootAnim: 0, switchAnim: 0, reloading: false, reloadProg: 0
+  };
+}
+
+function playRemoteShootFx(p) {
+  const av = p.mesh; if (!av) return;
+  const w = p.weapon;
+  const mp = new THREE.Vector3();
+  if (w === 2 && av.muzzlePoint) av.muzzlePoint.getWorldPosition(mp);
+  else if (w === 3 && av.weapons.pistol.userData.muzzle) av.weapons.pistol.userData.muzzle.getWorldPosition(mp);
+  else mp.set(p.x, (p.y || 0) + 1.8, p.z);
+  spawnParticles(mp.x, mp.y, mp.z, 0xffd26b, 4, 3);
+  spawnSmoke(mp.x, mp.y, mp.z, 3);
+  const d = Math.hypot(p.x - player.pos.x, p.z - player.pos.z);
+  if (d < 24) { if (w === 2) Sound.musketShot(); else if (w === 3) Sound.pistolShot(); else Sound.slash(); }
+  av.shootAnim = .24;
+}
+
+/* ============ 17. 局域网联机与大厅 ============ */
+const Room = { mode: 'campaign', map: 'plague_front', players: [], inGame: false, chat: [], maxPlayers: 10 };
 const LAN = {
-  ws: null, id: null, hostId: null,
-  isHost: false, isClient: false, connected: false,
+  ws: null, id: null, hostId: null, isHost: false, isClient: false, connected: false,
   name: '民兵', peers: new Map(), ghosts: new Map(),
-  lastStateSend: 0, lastWorldSend: 0,
-  started: false,
-  connectTimer: null,
-  serverIps: [],
-  serverPort: 8080
+  lastStateSend: 0, lastWorldSend: 0, started: false, connectTimer: null, serverIps: [], serverPort: 8080
 };
-
 function normalizeWsAddr(raw) {
-  let s = String(raw || '').trim();
-  if (!s) return '';
+  let s = String(raw || '').trim(); if (!s) return '';
   if (!/^wss?:\/\//i.test(s)) s = 'ws://' + s;
-  const m = s.match(/^(wss?:\/\/)([^\/]+)(.*)$/i);
-  if (!m) return s;
-  let hostPort = m[2].trim();
-  if (!/:\d+$/.test(hostPort)) hostPort += ':8080';
-  return m[1] + hostPort;
+  const m = s.match(/^(wss?:\/\/)([^\/]+)(.*)$/i); if (!m) return s;
+  let hp = m[2].trim(); if (!/:\d+$/.test(hp)) hp += ':8080';
+  return m[1] + hp;
 }
 LAN.setStatus = function(text) { const st = el('lanStatus'); if (st) st.textContent = text; };
 LAN.disconnect = function(stopLocalServer) {
@@ -2338,53 +2181,32 @@ LAN.disconnect = function(stopLocalServer) {
   LAN.ghosts.clear();
   for (let i = enemies.length - 1; i >= 0; i--) if (enemies[i].isGhost) enemies.splice(i, 1);
   Room.players = []; Room.chat = []; Room.inGame = false;
-  if (stopLocalServer && window.Android && typeof window.Android.stopLanServer === 'function') {
-    try { window.Android.stopLanServer(); } catch (e) {}
-  }
+  if (stopLocalServer && window.Android && typeof window.Android.stopLanServer === 'function') { try { window.Android.stopLanServer(); } catch (e) {} }
 };
 LAN.sendRaw = function(obj) { if (LAN.ws && LAN.ws.readyState === 1) { try { LAN.ws.send(JSON.stringify(obj)); } catch (e) {} } };
 LAN.sendData = function(type, data) { LAN.sendRaw({ type, data }); };
-
 LAN.connect = function(addr, name) {
-  const cleanAddr = normalizeWsAddr(addr);
-  if (!cleanAddr) { LAN.setStatus('地址不能为空'); return; }
-  LAN.name = (name || '民兵').trim() || '民兵';
-  LAN.setStatus('连接中：' + cleanAddr);
-  let ws; try { ws = new WebSocket(cleanAddr); } catch (err) { LAN.setStatus('地址格式错误：' + cleanAddr); return; }
+  const clean = normalizeWsAddr(addr); if (!clean) { LAN.setStatus('地址不能为空'); return; }
+  LAN.name = (name || '民兵').trim() || '民兵'; LAN.setStatus('连接中：' + clean);
+  let ws; try { ws = new WebSocket(clean); } catch (err) { LAN.setStatus('地址格式错误：' + clean); return; }
   LAN.ws = ws;
   if (LAN.connectTimer) clearTimeout(LAN.connectTimer);
   LAN.connectTimer = setTimeout(() => { if (LAN.ws === ws && !LAN.connected) { LAN.setStatus('连接超时：检查IP/端口/虚拟局域网'); try { ws.close(); } catch (e) {} } }, 8000);
-  ws.onopen = () => {
-    if (LAN.ws !== ws) return;
-    if (LAN.connectTimer) { clearTimeout(LAN.connectTimer); LAN.connectTimer = null; }
-    LAN.connected = true; LAN.setStatus('已连接，等待房间分配身份...');
-    LAN.sendRaw({ type: 'hello', name: LAN.name });
-  };
+  ws.onopen = () => { if (LAN.ws !== ws) return; if (LAN.connectTimer) { clearTimeout(LAN.connectTimer); LAN.connectTimer = null; } LAN.connected = true; LAN.setStatus('已连接，等待房间分配身份...'); LAN.sendRaw({ type: 'hello', name: LAN.name }); };
   ws.onmessage = ev => { if (LAN.ws !== ws) return; let msg; try { msg = JSON.parse(ev.data); } catch (e) { return; } handleLanMessage(msg); };
   ws.onclose = () => {
     if (LAN.ws !== ws) return;
     if (LAN.connectTimer) { clearTimeout(LAN.connectTimer); LAN.connectTimer = null; }
     LAN.connected = false; LAN.ws = null;
-    if (gameState === 'playing' && LAN.started) {
-      showToast('与房主断开连接');
-      gameState = 'menu'; el('hud').style.display = 'none'; el('mainMenu').style.display = 'flex';
-    }
-    LAN.isHost = false; LAN.isClient = false; LAN.started = false;
-    LAN.setStatus('连接已断开（可重新开房/加入）');
+    if (gameState === 'playing' && LAN.started) { showToast('与房主断开连接'); gameState = 'menu'; el('hud').style.display = 'none'; el('mainMenu').style.display = 'flex'; }
+    LAN.isHost = false; LAN.isClient = false; LAN.started = false; LAN.setStatus('连接已断开（可重新开房/加入）');
   };
   ws.onerror = () => { if (LAN.ws !== ws) return; LAN.setStatus('连接失败：检查IP、端口、是否同一虚拟局域网，或房主未开房'); };
 };
-
 function refreshLobbyMapOptions(preserve) {
-  const mode = el('lobbyMode').value || 'campaign';
-  const sel = el('lobbyMap');
-  const maps = getMapsForMode(mode);
+  const mode = el('lobbyMode').value || 'campaign'; const sel = el('lobbyMap'); const maps = getMapsForMode(mode);
   sel.innerHTML = '';
-  maps.forEach(m => {
-    const o = document.createElement('option');
-    o.value = m.id; o.textContent = m.name;
-    sel.appendChild(o);
-  });
+  maps.forEach(m => { const o = document.createElement('option'); o.value = m.id; o.textContent = m.name; sel.appendChild(o); });
   if (preserve && maps.some(m => m.id === preserve)) sel.value = preserve;
   Room.map = sel.value;
 }
@@ -2392,42 +2214,29 @@ el('lobbyMode').addEventListener('change', () => {
   refreshLobbyMapOptions();
   if (LAN.isHost) { Room.mode = el('lobbyMode').value; Room.map = el('lobbyMap').value; broadcastLobbyState(); renderLobby(); }
 });
-
 function enterLobbyView() {
   el('mainMenu').style.display = 'none'; el('lanPanel').style.display = 'none'; el('helpPanel').style.display = 'none';
-  el('gameOver').style.display = 'none'; el('hud').style.display = 'none';
-  el('lobbyPanel').style.display = 'flex';
-  refreshLobbyMapOptions(Room.map);
-  renderLobby();
+  el('gameOver').style.display = 'none'; el('hud').style.display = 'none'; el('lobbyPanel').style.display = 'flex';
+  refreshLobbyMapOptions(Room.map); renderLobby();
 }
-function broadcastLobbyState() {
-  if (!LAN.isHost) return;
-  LAN.sendRaw({ type: 'lobby', data: { mode: Room.mode, map: Room.map, expanded: true } });
-}
+function broadcastLobbyState() { if (!LAN.isHost) return; LAN.sendRaw({ type: 'lobby', data: { mode: Room.mode, map: Room.map, expanded: true } }); }
 function renderLobby() {
   const countEl = el('lobbyCount'), roleEl = el('lobbyRole'), addrEl = el('lobbyAddr');
   const listEl = el('lobbyPlayers'), modeSel = el('lobbyMode'), mapSel = el('lobbyMap');
   const readyBtn = el('lobbyReadyBtn'), startBtn = el('lobbyStartBtn'), chatList = el('lobbyChatList');
   if (!countEl) return;
   countEl.textContent = Math.min(Room.maxPlayers, Room.players.length) + '/' + Room.maxPlayers;
-  roleEl.textContent = LAN.isHost ? '房主' : '房员';
-  roleEl.className = 'lobby-tag ' + (LAN.isHost ? 'host' : '');
+  roleEl.textContent = LAN.isHost ? '房主' : '房员'; roleEl.className = 'lobby-tag ' + (LAN.isHost ? 'host' : '');
   if (LAN.isHost) {
-    const ips = LAN.serverIps || [];
-    const ports = ips.map(ip => 'ws://' + ip + ':' + (LAN.serverPort || 8080));
+    const ips = LAN.serverIps || []; const ports = ips.map(ip => 'ws://' + ip + ':' + (LAN.serverPort || 8080));
     addrEl.textContent = '房主已开房，队友填以下地址加入：' + (ports.join('  或  ') || '本机局域网IP');
-  } else {
-    addrEl.textContent = '已加入房主房间。当前模式：' + modeSel.options[modeSel.selectedIndex].text + ' · 地图：' + mapSel.options[mapSel.selectedIndex].text;
-  }
+  } else addrEl.textContent = '已加入房主房间。当前模式：' + modeSel.options[modeSel.selectedIndex].text + ' · 地图：' + mapSel.options[mapSel.selectedIndex].text;
   modeSel.disabled = !LAN.isHost; mapSel.disabled = !LAN.isHost;
-  modeSel.value = Room.mode;
-  refreshLobbyMapOptions(Room.map);
-  mapSel.value = Room.map;
+  modeSel.value = Room.mode; refreshLobbyMapOptions(Room.map); mapSel.value = Room.map;
 
   listEl.innerHTML = '';
   Room.players.slice(0, Room.maxPlayers).forEach(p => {
-    const row = document.createElement('div');
-    row.className = 'lobby-player' + (p.id === LAN.id ? ' me' : '');
+    const row = document.createElement('div'); row.className = 'lobby-player' + (p.id === LAN.id ? ' me' : '');
     const left = document.createElement('div'); left.style.display = 'flex'; left.style.alignItems = 'center'; left.style.gap = '6px';
     const nameSpan = document.createElement('span'); nameSpan.textContent = p.name + (p.id === LAN.id ? '（你）' : ''); left.appendChild(nameSpan);
     if (p.isHost) { const tag = document.createElement('span'); tag.className = 'lobby-tag host'; tag.textContent = '房主'; left.appendChild(tag); }
@@ -2440,21 +2249,16 @@ function renderLobby() {
     }
     listEl.appendChild(row);
   });
-
   if (LAN.isHost) {
     readyBtn.style.display = 'none'; startBtn.style.display = 'inline-block';
-    const guests = Room.players.filter(p => !p.isHost);
-    const allReady = guests.every(p => p.ready);
-    startBtn.disabled = !allReady;
-    startBtn.textContent = allReady ? '开始游戏' : '等待全员准备...';
+    const guests = Room.players.filter(p => !p.isHost); const allReady = guests.every(p => p.ready);
+    startBtn.disabled = !allReady; startBtn.textContent = allReady ? '开始游戏' : '等待全员准备...';
   } else {
     readyBtn.style.display = 'inline-block'; startBtn.style.display = 'none';
-    const me = Room.players.find(p => p.id === LAN.id);
-    const isReady = !!(me && me.ready);
+    const me = Room.players.find(p => p.id === LAN.id); const isReady = !!(me && me.ready);
     readyBtn.textContent = isReady ? '取消准备' : '准备';
     readyBtn.classList.toggle('advance', !isReady); readyBtn.classList.toggle('secondary', isReady);
   }
-
   chatList.innerHTML = '';
   Room.chat.forEach(m => {
     const div = document.createElement('div'); div.className = 'chat-msg';
@@ -2463,11 +2267,7 @@ function renderLobby() {
   });
   chatList.scrollTop = chatList.scrollHeight;
 }
-function appendChat(name, text) {
-  Room.chat.push({ name: name || '玩家', text: String(text || '').slice(0, 80) });
-  if (Room.chat.length > 80) Room.chat.shift();
-  if (el('lobbyPanel').style.display === 'flex') renderLobby();
-}
+function appendChat(name, text) { Room.chat.push({ name: name || '玩家', text: String(text || '').slice(0, 80) }); if (Room.chat.length > 80) Room.chat.shift(); if (el('lobbyPanel').style.display === 'flex') renderLobby(); }
 
 function handleLanMessage(msg) {
   if (!msg || !msg.type) return;
@@ -2480,23 +2280,13 @@ function handleLanMessage(msg) {
     else LAN.sendRaw({ type: 'lobbyReq' });
     enterLobbyView(); broadcastLobbyState();
   }
-  else if (msg.type === 'players') {
-    if (msg.players) Room.players = msg.players;
-    if (LAN.isHost) broadcastLobbyState();
-    if (el('lobbyPanel').style.display === 'flex') renderLobby();
-  }
-  else if (msg.type === 'lobby' && msg.data) {
-    Room.mode = msg.data.mode || Room.mode; Room.map = msg.data.map || Room.map;
-    if (el('lobbyPanel').style.display === 'flex') renderLobby();
-  }
-  else if (msg.type === 'lobbyReq' && LAN.isHost) {
-    broadcastLobbyState(); LAN.sendRaw({ type: 'players', players: Room.players });
-  }
+  else if (msg.type === 'players') { if (msg.players) Room.players = msg.players; if (LAN.isHost) broadcastLobbyState(); if (el('lobbyPanel').style.display === 'flex') renderLobby(); }
+  else if (msg.type === 'lobby' && msg.data) { Room.mode = msg.data.mode || Room.mode; Room.map = msg.data.map || Room.map; if (el('lobbyPanel').style.display === 'flex') renderLobby(); }
+  else if (msg.type === 'lobbyReq' && LAN.isHost) { broadcastLobbyState(); LAN.sendRaw({ type: 'players', players: Room.players }); }
   else if (msg.type === 'chat') appendChat(msg.name || '玩家', msg.text || '');
   else if (msg.type === 'kicked' && LAN.isClient) {
     showToast('你已被房主踢出房间'); LAN.disconnect(false);
-    el('lobbyPanel').style.display = 'none'; el('lanPanel').style.display = 'flex';
-    LAN.setStatus('已被房主踢出，可重新加入或自己开房');
+    el('lobbyPanel').style.display = 'none'; el('lanPanel').style.display = 'flex'; LAN.setStatus('已被房主踢出，可重新加入或自己开房');
   }
   else if (msg.type === 'notice') showToast(msg.text || '提示');
   else if (msg.type === 'hostChanged') {
@@ -2512,60 +2302,27 @@ function handleLanMessage(msg) {
   else if (msg.type === 'hitNest' && LAN.isHost) { const n = nests[msg.data.idx]; if (n) __origDamageNest(n, msg.data.dmg); }
   else if (msg.type === 'hitInteract' && LAN.isHost) {
     const it = interactables.find(x => x.id === msg.data.id);
-    if (it && !it.done) completeInteract(it);
+    if (it && !it.done) completeInteractHost(it);
   }
-  else if (msg.type === 'startGame' && LAN.isClient) {
-    startMultiplayerGame(msg.mode || 'campaign', msg.map || 'plague_front');
+  else if (msg.type === 'hitPlayer' && LAN.isClient) {
+    if (msg.data && msg.data.id === LAN.id) hurtPlayer(msg.data.dmg || 8);
   }
+  else if (msg.type === 'startGame' && LAN.isClient) startMultiplayerGame(msg.mode || 'campaign', msg.map || 'plague_front');
   else if (msg.type === 'forceMenu' && LAN.isClient) {
     if (gameState === 'playing') { gameState = 'menu'; el('hud').style.display = 'none'; showToast('房主已结束本局，等待大厅'); }
     Room.inGame = false; Room.players.forEach(p => p.ready = false);
-    el('gameOver').style.display = 'none'; el('mainMenu').style.display = 'none';
-    el('lobbyPanel').style.display = 'flex'; renderLobby();
+    el('gameOver').style.display = 'none'; el('mainMenu').style.display = 'none'; el('lobbyPanel').style.display = 'flex'; renderLobby();
   }
 }
-
 function upsertRemotePeer(id, d) {
   if (!d) return;
   let p = LAN.peers.get(id);
-  if (!p) { p = { id, name: 'Player', x: d.x, y: 0, z: d.z, rot: d.rot || 0, hp: d.hp || 100, weapon: d.weapon || 2, moving: false, mesh: createNetAvatar('Player') }; LAN.peers.set(id, p); }
-  p.targetX = d.x; p.targetZ = d.z; p.targetRot = d.rot || 0; p.hp = d.hp; p.weapon = d.weapon || 2; p.moving = !!d.moving;
-}
-function makeNameSprite(text) {
-  const c = document.createElement('canvas'); c.width = 256; c.height = 64; const g = c.getContext('2d');
-  g.clearRect(0, 0, 256, 64); g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(0, 10, 256, 44);
-  g.font = 'bold 28px sans-serif'; g.textAlign = 'center'; g.fillStyle = '#ffe8b0'; g.fillText(String(text).slice(0, 10), 128, 42);
-  const tex = new THREE.CanvasTexture(c); const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
-  sp.scale.set(2.4, 0.6, 1); sp.position.y = 3.25; return sp;
-}
-function createNetAvatar(name) {
-  const g = new THREE.Group(); addShadowDisc(g, 0.42);
-  const torso = new THREE.Mesh(boxGeo(0.72, 0.88, 0.42), MAT.blueCoat); torso.position.y = 1.46;
-  const tail = new THREE.Mesh(boxGeo(0.76, 0.26, 0.46), MAT.blueCoat); tail.position.y = 1.02;
-  const belt = new THREE.Mesh(boxGeo(0.76, 0.1, 0.46), MAT.boot); belt.position.y = 1.08;
-  const head = new THREE.Mesh(sphGeo(0.26, 9, 7), MAT.skin); head.position.y = 2.14;
-  const hat = new THREE.Mesh(cylGeo(0.29, 0.31, 0.44, 10), MAT.black); hat.position.y = 2.58;
-  g.add(torso, tail, belt, head, hat);
-  const legL = new THREE.Group(); legL.position.set(-0.2, 0.92, 0);
-  const thL = new THREE.Mesh(boxGeo(0.19, 0.4, 0.21), MAT.navy); thL.position.y = -0.2;
-  const shL = new THREE.Mesh(boxGeo(0.17, 0.36, 0.19), MAT.boot); shL.position.y = -0.56;
-  legL.add(thL, shL); g.add(legL);
-  const legR = legL.clone(); legR.position.x = 0.2; g.add(legR);
-  const musket = new THREE.Group();
-  const ms = new THREE.Mesh(boxGeo(0.065, 0.09, 1.05), MAT.wood); ms.position.z = 0.3;
-  const mb = new THREE.Mesh(cylGeo(0.019, 0.023, 1.12, 8), MAT.darkSteel); mb.rotation.x = Math.PI / 2; mb.position.set(0, 0.04, 0.86);
-  musket.add(ms, mb); musket.position.set(0.28, 1.48, 0.32); g.add(musket);
-  const saber = new THREE.Mesh(boxGeo(0.02, 0.05, 0.86), MAT.steel); saber.position.set(0.28, 1.52, 0.55); saber.visible = false; g.add(saber);
-  const hammer = new THREE.Group();
-  const hh = new THREE.Mesh(cylGeo(0.02, 0.024, 0.7, 8), MAT.wood); hh.rotation.x = Math.PI / 2;
-  const hd = new THREE.Mesh(boxGeo(0.14, 0.12, 0.17), MAT.darkSteel); hd.position.z = 0.4;
-  hammer.add(hh, hd); hammer.position.set(0.28, 1.48, 0.32); hammer.visible = false; g.add(hammer);
-  const pistol = new THREE.Group();
-  const pg = new THREE.Mesh(boxGeo(0.06, 0.15, 0.08), MAT.wood); pg.position.set(0, -0.05, 0.06);
-  const pb = new THREE.Mesh(cylGeo(0.018, 0.022, 0.45, 8), MAT.darkSteel); pb.rotation.x = Math.PI / 2; pb.position.z = 0.32;
-  pistol.add(pg, pb); pistol.position.set(0.28, 1.5, 0.36); pistol.visible = false; g.add(pistol);
-  g.add(makeNameSprite(name)); worldGroup.add(g);
-  return { group: g, legL, legR, musket, saber, hammer, pistol };
+  if (!p) { p = { id, name: 'Player', x: d.x, y: d.y || 0, z: d.z, rot: d.rot || 0, aimPitch: d.aimPitch || 0, hp: d.hp || 100, weapon: d.weapon || 2, moving: false, reloading: false, reloadProg: 0, shootSeq: 0, switchSeq: 0, mesh: createNetAvatar('Player') }; LAN.peers.set(id, p); }
+  p.targetX = d.x; p.targetZ = d.z; p.targetRot = d.rot || 0; p.targetAimPitch = d.aimPitch || 0;
+  p.hp = d.hp; p.weapon = d.weapon || 2; p.moving = !!d.moving;
+  p.reloading = !!d.reloading; p.reloadProg = d.reloadProg || 0;
+  if (typeof d.shootSeq === 'number' && d.shootSeq > p.shootSeq) { p.shootSeq = d.shootSeq; playRemoteShootFx(p); }
+  if (typeof d.switchSeq === 'number' && d.switchSeq > p.switchSeq) { p.switchSeq = d.switchSeq; if (p.mesh) p.mesh.switchAnim = .24; }
 }
 
 function buildWorldSnapshot() {
@@ -2576,33 +2333,32 @@ function buildWorldSnapshot() {
     defenseBarricade: defenseBarricade ? { hp: Math.max(0, defenseBarricade.hp), active: defenseBarricade.active } : null,
     nests: nests.map(n => ({ hp: Math.max(0, n.hp), active: n.active })),
     interacts: interactables.map(it => ({ id: it.id, progress: +it.progress.toFixed(2), done: it.done })),
-    mode: gameMode, wave, waveState, prepareTimer, waveRemaining,
-    campaignStage, kills, bossNetId: activeBoss ? activeBoss.netId : null, elapsedPlay, hordeMode, selectedMap,
-    bellActive: bellEvent.active, bellTime: bellEvent.time, rescuedCount
+    mode: gameMode, wave, waveState, prepareTimer, waveRemaining, campaignStage, kills,
+    bossNetId: activeBoss ? activeBoss.netId : null, elapsedPlay, hordeMode, selectedMap, bellActive: bellEvent.active, bellTime: bellEvent.time, rescuedCount
   };
 }
-
 function applyWorldSnapshot(s) {
   if (!s) return;
   if (s.mapId && s.mapId !== selectedMap) {
     selectedMap = s.mapId;
     resetGame(s.mode || 'campaign', selectedMap);
+    while (enemies.length) { worldGroup.remove(enemies[0].group); enemies.shift(); }
+    while (allies.length) { worldGroup.remove(allies[0].mesh.group); allies.shift(); }
+    LAN.ghosts.clear();
   }
-  gameMode = s.mode || gameMode;
-  wave = s.wave || 1; waveState = s.waveState || 'combat'; prepareTimer = s.prepareTimer || 0; waveRemaining = s.waveRemaining || 0;
+  gameMode = s.mode || gameMode; wave = s.wave || 1; waveState = s.waveState || 'combat';
+  prepareTimer = s.prepareTimer || 0; waveRemaining = s.waveRemaining || 0;
   campaignStage = s.campaignStage || 0; kills = s.kills || 0; elapsedPlay = s.elapsedPlay || elapsedPlay;
   if (typeof s.hordeMode === 'boolean') hordeMode = s.hordeMode;
   if (typeof s.rescuedCount === 'number') rescuedCount = s.rescuedCount;
   if (typeof s.bellActive === 'boolean') { bellEvent.active = s.bellActive; bellEvent.time = s.bellTime || 0; }
-
   if (s.campBars) s.campBars.forEach((sb, i) => { const b = campBars[i]; if (!b) return; b.hp = sb.hp; b.active = sb.active; b.group.visible = sb.active; });
   if (s.defenseBarricade && defenseBarricade) { defenseBarricade.hp = s.defenseBarricade.hp; defenseBarricade.active = s.defenseBarricade.active; defenseBarricade.group.visible = s.defenseBarricade.active; }
   if (s.nests) s.nests.forEach((sn, i) => { const n = nests[i]; if (!n) return; n.hp = sn.hp; n.active = sn.active; n.group.visible = sn.active; });
   if (s.interacts) s.interacts.forEach(si => {
     const it = interactables.find(x => x.id === si.id);
-    if (it) { it.progress = si.progress; if (si.done && !it.done) { it.done = true; it.beam.visible = false; } }
+    if (it) { it.progress = si.progress; if (si.done && !it.done) { it.done = true; it.beam.visible = false; if (it.mesh) it.mesh.material = MAT.steel; } }
   });
-
   const aliveIds = new Set();
   (s.enemies || []).forEach(se => {
     aliveIds.add(se.id);
@@ -2621,20 +2377,16 @@ function applyWorldSnapshot(s) {
   if (s.bossNetId && LAN.ghosts.has(s.bossNetId)) activeBoss = LAN.ghosts.get(s.bossNetId); else activeBoss = null;
   updateHUD(true);
 }
-
 function startMultiplayerGame(mode, map) {
   selectedMap = map || (mode === 'campaign' ? 'plague_front' : 'fortress');
   const gm = (mode === 'campaign') ? 'campaign' : 'defense';
   Room.inGame = true; LAN.started = true;
   if (LAN.isClient) {
-    el('lobbyPanel').style.display = 'none'; el('mainMenu').style.display = 'none';
-    el('gameOver').style.display = 'none'; el('hud').style.display = 'block';
-    gameState = 'playing';
-    resetGame(gm, selectedMap);
+    el('lobbyPanel').style.display = 'none'; el('mainMenu').style.display = 'none'; el('gameOver').style.display = 'none'; el('hud').style.display = 'block';
+    gameState = 'playing'; resetGame(gm, selectedMap);
     while (enemies.length) { worldGroup.remove(enemies[0].group); enemies.shift(); }
     while (allies.length) { worldGroup.remove(allies[0].mesh.group); allies.shift(); }
-    LAN.ghosts.clear(); activeBoss = null;
-    hordeMode = mode === 'horde';
+    LAN.ghosts.clear(); activeBoss = null; hordeMode = mode === 'horde';
     showToast('已加入联机：' + (mode === 'campaign' ? '合作战役' : (hordeMode ? '无尽尸潮' : '合作防守')));
   } else {
     startGame(gm, null, { map: selectedMap, horde: mode === 'horde' });
@@ -2645,17 +2397,22 @@ function startMultiplayerGame(mode, map) {
 let __lanLast = performance.now();
 function lanLoop(now) {
   requestAnimationFrame(lanLoop);
-  const dt = Math.min((now - __lanLast) / 1000, 0.05);
-  __lanLast = now;
+  const dt = Math.min((now - __lanLast) / 1000, 0.05); __lanLast = now;
   if (!LAN.connected) return;
   if (gameState === 'playing' && LAN.ws && LAN.ws.readyState === 1) {
-    if (now - LAN.lastStateSend > 70) {
+    if (now - LAN.lastStateSend > 66) {
       LAN.lastStateSend = now;
-      LAN.sendData('state', { x: +player.pos.x.toFixed(2), y: +player.pos.y.toFixed(2), z: +player.pos.z.toFixed(2), rot: +(camYaw + Math.PI).toFixed(2), hp: Math.round(hp), weapon, moving: Math.hypot(joyX, joyY) > 0.1 || keys['KeyW'] || keys['KeyS'] || keys['KeyA'] || keys['KeyD'] });
+      LAN.sendData('state', {
+        x: +player.pos.x.toFixed(2), y: +player.pos.y.toFixed(2), z: +player.pos.z.toFixed(2),
+        rot: +(camYaw + Math.PI).toFixed(2), aimPitch: +camPitch.toFixed(2),
+        hp: Math.round(hp), weapon, moving: Math.hypot(joyX, joyY) > 0.1 || keys['KeyW'] || keys['KeyS'] || keys['KeyA'] || keys['KeyD'],
+        reloading: isReloading, reloadProg: isReloading ? +(1 - reloadTimer / reloadDuration).toFixed(2) : 0,
+        shootSeq: localShootSeq, switchSeq: localSwitchSeq
+      });
     }
   }
   if (LAN.isHost && gameState === 'playing' && LAN.ws && LAN.ws.readyState === 1) {
-    if (now - LAN.lastWorldSend > 110) { LAN.lastWorldSend = now; LAN.sendData('world', buildWorldSnapshot()); }
+    if (now - LAN.lastWorldSend > 105) { LAN.lastWorldSend = now; LAN.sendData('world', buildWorldSnapshot()); }
   }
   for (const [, p] of LAN.peers) {
     if (!p.mesh) continue;
@@ -2663,38 +2420,57 @@ function lanLoop(now) {
       p.x += (p.targetX - p.x) * Math.min(1, dt * 12);
       p.z += (p.targetZ - p.z) * Math.min(1, dt * 12);
       p.rot += (p.targetRot - p.rot) * Math.min(1, dt * 12);
+      p.aimPitch = (p.aimPitch || 0) + ((p.targetAimPitch || 0) - (p.aimPitch || 0)) * Math.min(1, dt * 12);
     }
-    const gy = getTerrainHeight(p.x, p.z);
-    p.y = gy;
+    const gy = getTerrainHeight(p.x, p.z); p.y = gy;
     p.mesh.group.position.set(p.x, p.y, p.z);
     p.mesh.group.rotation.y = p.rot;
-    p.mesh.musket.visible = (p.weapon === 2); p.mesh.pistol.visible = (p.weapon === 3);
-    p.mesh.saber.visible = (p.weapon === 1); p.mesh.hammer.visible = (p.weapon === 4);
-    if (p.moving) { p.mesh.legL.rotation.x = Math.sin(now * 0.01) * 0.4; p.mesh.legR.rotation.x = -Math.sin(now * 0.01) * 0.4; }
-    else { p.mesh.legL.rotation.x *= 0.8; p.mesh.legR.rotation.x *= 0.8; }
+    // 武器可见性
+    p.mesh.weapons.musket.visible = (p.weapon === 2);
+    p.mesh.weapons.pistol.visible = (p.weapon === 3);
+    p.mesh.weapons.saber.visible = (p.weapon === 1);
+    p.mesh.weapons.hammer.visible = (p.weapon === 4);
+    // 动画状态
+    p.mesh.shootAnim = Math.max(0, p.mesh.shootAnim - dt);
+    p.mesh.switchAnim = Math.max(0, p.mesh.switchAnim - dt);
+    const shootK = p.mesh.shootAnim > 0 ? p.mesh.shootAnim / 0.24 : 0;
+    const switchK = p.mesh.switchAnim > 0 ? p.mesh.switchAnim / 0.24 : 0;
+    const reloadDip = p.reloading ? Math.sin(Math.min(1, p.reloadProg) * Math.PI) * 0.45 : 0;
+    // 手臂与武器俯仰
+    p.mesh.weaponRoot.rotation.x = -p.aimPitch - shootK * 0.35 - reloadDip;
+    p.mesh.weaponRoot.position.z = 0.32 - shootK * 0.16;
+    p.mesh.weaponRoot.position.y = 1.68 - switchK * 0.2 - reloadDip * 0.18;
+    if (p.weapon === 1) {
+      p.mesh.weaponRoot.rotation.z = 0.12 + shootK * 1.1;
+      p.mesh.weaponRoot.rotation.y = 0.15 + shootK * 0.6;
+    } else {
+      p.mesh.weaponRoot.rotation.z = switchK * 0.2;
+      p.mesh.weaponRoot.rotation.y = 0.05;
+    }
+    p.mesh.armR.rotation.x = -1.15 - p.aimPitch * 0.9 - shootK * 0.25 - reloadDip * 0.6;
+    p.mesh.armL.rotation.x = -1.25 - p.aimPitch * 0.9 - reloadDip * 0.7;
+    p.mesh.headG.rotation.x = p.aimPitch * 0.45;
+    if (p.moving) {
+      p.mesh.legL.rotation.x = Math.sin(now * 0.012) * 0.45;
+      p.mesh.legR.rotation.x = -Math.sin(now * 0.012) * 0.45;
+    } else { p.mesh.legL.rotation.x *= 0.8; p.mesh.legR.rotation.x *= 0.8; }
   }
   if (LAN.isClient) {
     for (const [, e] of LAN.ghosts) {
       e.x += (e.targetX - e.x) * Math.min(1, dt * 14);
       e.z += (e.targetZ - e.z) * Math.min(1, dt * 14);
-      e.y += (e.targetY - e.y) * Math.min(1, dt * 10);
+      e.y += ((e.targetY || 0) - e.y) * Math.min(1, dt * 10);
       e.group.position.set(e.x, e.y, e.z);
       e.walkPhase += dt * 8;
       const sw = Math.sin(e.walkPhase) * 0.45;
       if (e.parts && e.parts.legL) e.parts.legL.rotation.x = sw;
       if (e.parts && e.parts.legR) e.parts.legR.rotation.x = -sw;
-      const pd = Math.hypot(e.x - player.pos.x, e.z - player.pos.z);
-      if (pd < 1.5 && gameState === 'playing') {
-        e.lanAtkCd -= dt;
-        e.group.rotation.y = Math.atan2(player.pos.x - e.x, player.pos.z - e.z);
-        if (e.lanAtkCd <= 0) { e.lanAtkCd = 1.15; hurtPlayer(e.kind === 'boss' ? 20 : 8); }
-      }
     }
   }
 }
 requestAnimationFrame(lanLoop);
 
-/* 主菜单按钮 */
+/* ============ 18. 主菜单/大厅按钮 ============ */
 bindTap(el('btnStartCampaign'), e => startGame('campaign', e, { map: 'plague_front', horde: false }));
 bindTap(el('btnStartDefense'), e => startGame('defense', e, { map: 'fortress', horde: false }));
 bindTap(el('btnRetry'), e => {
@@ -2702,8 +2478,7 @@ bindTap(el('btnRetry'), e => {
     if (LAN.isHost) {
       LAN.sendRaw({ type: 'leaveGame' });
       Room.inGame = false; Room.players.forEach(p => p.ready = false);
-      el('gameOver').style.display = 'none'; el('hud').style.display = 'none';
-      el('lobbyPanel').style.display = 'flex'; renderLobby();
+      el('gameOver').style.display = 'none'; el('hud').style.display = 'none'; el('lobbyPanel').style.display = 'flex'; renderLobby();
     }
     return;
   }
@@ -2721,16 +2496,8 @@ bindTap(btnQuality, () => {
   applyQuality();
 });
 const btnMenuSound = el('btnMenuSound');
-bindTap(btnMenuSound, () => {
-  Sound.unlock(); const m = Sound.toggleMute();
-  btnMenuSound.textContent = m ? '音效：关' : '音效：开';
-  el('btnSound').textContent = m ? '🔇' : '🔊'; el('btnSound').classList.toggle('muted', m);
-});
-bindTap(el('btnSound'), () => {
-  Sound.unlock(); const m = Sound.toggleMute();
-  el('btnSound').textContent = m ? '🔇' : '🔊'; el('btnSound').classList.toggle('muted', m);
-  btnMenuSound.textContent = m ? '音效：关' : '音效：开';
-});
+bindTap(btnMenuSound, () => { Sound.unlock(); const m = Sound.toggleMute(); btnMenuSound.textContent = m ? '音效：关' : '音效：开'; el('btnSound').textContent = m ? '🔇' : '🔊'; el('btnSound').classList.toggle('muted', m); });
+bindTap(el('btnSound'), () => { Sound.unlock(); const m = Sound.toggleMute(); el('btnSound').textContent = m ? '🔇' : '🔊'; el('btnSound').classList.toggle('muted', m); btnMenuSound.textContent = m ? '音效：关' : '音效：开'; });
 
 async function enterFullscreen() {
   try {
@@ -2738,68 +2505,41 @@ async function enterFullscreen() {
     if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape').catch(() => {});
   } catch (e) {}
 }
-bindTap(el('btnFullscreen'), () => {
-  if (!document.fullscreenElement) enterFullscreen();
-  else if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
-});
-bindTap(el('btnJump'), jump);
-bindTap(el('attackBtn'), doAttack);
-bindTap(el('w1'), () => selectWeapon(1));
-bindTap(el('w2'), () => selectWeapon(2));
-bindTap(el('w3'), () => selectWeapon(3));
-bindTap(el('w4'), () => selectWeapon(4));
+bindTap(el('btnFullscreen'), () => { if (!document.fullscreenElement) enterFullscreen(); else if (document.exitFullscreen) document.exitFullscreen().catch(() => {}); });
+bindTap(el('btnJump'), jump); bindTap(el('attackBtn'), doAttack);
+bindTap(el('w1'), () => selectWeapon(1)); bindTap(el('w2'), () => selectWeapon(2));
+bindTap(el('w3'), () => selectWeapon(3)); bindTap(el('w4'), () => selectWeapon(4));
 bindTap(el('btnMed'), useMed);
 
-/* 联机入口 */
-bindTap(el('btnLanMenu'), () => {
-  el('mainMenu').style.display = 'none'; el('lobbyPanel').style.display = 'none'; el('lanPanel').style.display = 'flex';
-});
+bindTap(el('btnLanMenu'), () => { el('mainMenu').style.display = 'none'; el('lobbyPanel').style.display = 'none'; el('lanPanel').style.display = 'flex'; });
 bindTap(el('lanCloseBtn'), () => { LAN.disconnect(false); el('lanPanel').style.display = 'none'; el('mainMenu').style.display = 'flex'; });
-
 bindTap(el('lanHostBtn'), () => {
   const name = (el('lanName').value || '房主').trim() || '房主';
   LAN.disconnect(false); LAN.setStatus('正在启动本机服务器...');
-  if (typeof window.Android === 'undefined' || typeof window.Android.startLanServer !== 'function') {
-    LAN.setStatus('开房失败：当前 APK 未内置服务器桥接（请安装最新编译APK）'); return;
-  }
+  if (typeof window.Android === 'undefined' || typeof window.Android.startLanServer !== 'function') { LAN.setStatus('开房失败：当前 APK 未内置服务器桥接'); return; }
   let raw; try { raw = window.Android.startLanServer(); } catch (err) { LAN.setStatus('调用内置服务器异常：' + err.message); return; }
   let res; try { res = JSON.parse(raw); } catch (err) { LAN.setStatus('服务器返回异常：' + raw); return; }
   if (!res || !res.ok) { LAN.setStatus('开房失败：' + ((res && res.error) || '未知错误')); return; }
-  const port = res.port;
-  const ips = (Array.isArray(res.ips) && res.ips.length) ? res.ips : (res.ip ? [res.ip] : []);
+  const port = res.port; const ips = (Array.isArray(res.ips) && res.ips.length) ? res.ips : (res.ip ? [res.ip] : []);
   const sorted = ips.slice().sort((a, b) => {
     const score = ip => { if (/^(10\.|26\.|25\.|172\.|100\.)/.test(ip)) return 0; if (/^192\.168\./.test(ip)) return 1; return 2; };
     return score(a) - score(b);
   });
   LAN.serverIps = sorted.length ? sorted : ['127.0.0.1']; LAN.serverPort = port;
-  LAN.setStatus('本机已开房，正在进入大厅...');
-  LAN.connect('ws://127.0.0.1:' + port, name);
+  LAN.setStatus('本机已开房，正在进入大厅...'); LAN.connect('ws://127.0.0.1:' + port, name);
 });
 bindTap(el('lanJoinBtn'), () => {
-  const rawAddr = (el('lanAddr').value || '').trim();
-  const name = (el('lanName').value || '民兵').trim() || '民兵';
-  const addr = normalizeWsAddr(rawAddr);
-  if (!addr) { LAN.setStatus('请输入房主IP或完整 ws:// 地址'); return; }
+  const rawAddr = (el('lanAddr').value || '').trim(); const name = (el('lanName').value || '民兵').trim() || '民兵';
+  const addr = normalizeWsAddr(rawAddr); if (!addr) { LAN.setStatus('请输入房主IP或完整 ws:// 地址'); return; }
   LAN.disconnect(false); LAN.setStatus('正在加入：' + addr); LAN.connect(addr, name);
 });
-
-/* 大厅事件 */
-bindTap(el('lobbyReadyBtn'), () => {
-  if (LAN.isHost) return;
-  const me = Room.players.find(p => p.id === LAN.id);
-  const next = !(me && me.ready);
-  LAN.sendRaw({ type: 'ready', ready: next });
-});
+bindTap(el('lobbyReadyBtn'), () => { if (LAN.isHost) return; const me = Room.players.find(p => p.id === LAN.id); LAN.sendRaw({ type: 'ready', ready: !(me && me.ready) }); });
 bindTap(el('lobbyStartBtn'), () => {
   if (!LAN.isHost) return;
-  const guests = Room.players.filter(p => !p.isHost);
-  const allReady = guests.every(p => p.ready);
-  if (!allReady) { showToast('还有房员未准备，不能开始'); return; }
-  const mode = el('lobbyMode').value || Room.mode;
-  const map = el('lobbyMap').value || Room.map;
+  const guests = Room.players.filter(p => !p.isHost); if (!guests.every(p => p.ready)) { showToast('还有房员未准备，不能开始'); return; }
+  const mode = el('lobbyMode').value || Room.mode; const map = el('lobbyMap').value || Room.map;
   Room.mode = mode; Room.map = map;
-  LAN.sendRaw({ type: 'startGame', mode, map, expanded: true });
-  startMultiplayerGame(mode, map);
+  LAN.sendRaw({ type: 'startGame', mode, map, expanded: true }); startMultiplayerGame(mode, map);
 });
 bindTap(el('lobbyLeaveBtn'), () => {
   if (LAN.isHost) { LAN.sendRaw({ type: 'leaveGame' }); LAN.disconnect(true); } else LAN.disconnect(false);
@@ -2809,38 +2549,21 @@ bindTap(el('lobbyChatSend'), () => {
   const inp = el('lobbyChatInput'); const text = (inp.value || '').trim(); if (!text) return; inp.value = '';
   if (LAN.connected) LAN.sendRaw({ type: 'chat', text }); else appendChat(LAN.name, text);
 });
-el('lobbyChatInput').addEventListener('keydown', e => {
-  if (e.key === 'Enter') { e.preventDefault(); el('lobbyChatSend').dispatchEvent(new PointerEvent('pointerdown')); }
-});
+el('lobbyChatInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); el('lobbyChatSend').dispatchEvent(new PointerEvent('pointerdown')); } });
 
-/* ============ 18. 推进与防守主逻辑 ============ */
-let MAX_WAVES = 12;
-
+/* ============ 19. 推进与防守逻辑 ============ */
 function updateCampaignImpl(dt) {
-  const sts = getStages(selectedMap);
-  if (!sts.length) return;
-  const st = sts[campaignStage];
-  if (!st) return;
-
-  // 阶段完成检查
+  const sts = getStages(selectedMap); if (!sts.length) return;
+  const st = sts[campaignStage]; if (!st) return;
   if (st.check && st.check()) {
-    if (campaignStage < sts.length - 1) {
-      campaignStage++;
-      showToast('阶段完成！进入下一阶段');
-      Sound.horn();
-      updateHUD(true);
-    }
+    if (campaignStage < sts.length - 1) { campaignStage++; showToast('阶段完成！进入下一阶段'); Sound.horn(); updateHUD(true); }
   }
-
-  // 阶段生成/触发 Boss
   if (st.name.includes('主教') && !activeBoss && !bossDefeated) {
-    const bx = 0, bz = selectedMap === 'plague_front' ? -156 : -140;
-    activeBoss = spawnEnemy('boss', bx, bz);
-    spawnEnemy('elite', bx - 6, bz + 3); spawnEnemy('elite', bx + 6, bz + 3);
+    const bz = selectedMap === 'plague_front' ? -158 : -148;
+    activeBoss = spawnEnemy('boss', 0, bz);
+    spawnEnemy('elite', -6, bz + 3); spawnEnemy('elite', 6, bz + 3);
     Sound.zombieScream(); showToast('瘟疫主教出现了！');
   }
-
-  // 持续刷怪
   const realEnemies = enemies.filter(e => !e.isGhost).length;
   const playerBonus = Math.max(0, Room.players.length - 1);
   const maxE = 10 + playerBonus * 2;
@@ -2856,9 +2579,9 @@ function updateCampaignImpl(dt) {
       sz = Math.max(worldBound.zMin + 2, Math.min(player.pos.z + 4, sz));
       const roll = Math.random(); let kind = 'shambler';
       if (campaignStage >= 1 && roll < .25) kind = 'runner';
-      else if (campaignStage >= 1 && roll < .40) kind = 'sapper';
+      else if (campaignStage >= 1 && roll < .4) kind = 'sapper';
       else if (campaignStage >= 2 && roll < .55) kind = 'bomber';
-      else if (campaignStage >= 3 && roll < .70) kind = 'igniter';
+      else if (campaignStage >= 3 && roll < .7) kind = 'igniter';
       else if (campaignStage >= 4 && roll < .78) kind = 'elite';
       spawnEnemy(kind, sx, sz);
     }
@@ -2872,7 +2595,7 @@ function spawnWaveEnemyDef() {
   else if (wave >= 4 && roll < .68) kind = 'igniter';
   else if (wave >= 8 && roll < .74) kind = 'elite';
   const sx = worldBound.xMin + 4 + Math.random() * (worldBound.xMax - worldBound.xMin - 8);
-  spawnEnemy(kind, sx, worldBound.zMin + 6 + Math.random() * 12);
+  spawnEnemy(kind, sx, worldBound.zMin + 8 + Math.random() * 12);
 }
 function updateDefenseImpl(dt) {
   if (!defenseBarricade) return;
@@ -2881,8 +2604,7 @@ function updateDefenseImpl(dt) {
     if (prepareTimer <= 0) {
       waveState = 'combat'; Sound.horn();
       const bonus = Math.max(0, Room.players.length - 1) * 2;
-      waveRemaining = 6 + wave * 3 + bonus;
-      if (wave === MAX_WAVES) waveRemaining = 12 + bonus;
+      waveRemaining = 6 + wave * 3 + bonus; if (wave === MAX_WAVES) waveRemaining = 12 + bonus;
       waveEliteSpawned = false; spawnCooldown = .3;
     }
   } else {
@@ -2892,12 +2614,8 @@ function updateDefenseImpl(dt) {
       spawnCooldown -= dt;
       if (spawnCooldown <= 0) { spawnWaveEnemyDef(); waveRemaining--; spawnCooldown = Math.max(.36, 1.08 - wave * .06); }
     }
-    if (wave === 6 && !waveEliteSpawned && waveRemaining === 0 && realEnemies <= 5) {
-      waveEliteSpawned = true; activeBoss = spawnEnemy('elite', 0, -30); Sound.zombieScream(); showToast('精英瘟疫军官出现！'); updateHUD(true);
-    }
-    if (wave === MAX_WAVES && !waveEliteSpawned && waveRemaining === 0 && realEnemies <= 7 && !bossDefeated) {
-      waveEliteSpawned = true; activeBoss = spawnEnemy('boss', 0, -32); Sound.zombieScream(); Sound.horn(); showToast('瘟疫尸王出现！'); updateHUD(true);
-    }
+    if (wave === 6 && !waveEliteSpawned && waveRemaining === 0 && realEnemies <= 5) { waveEliteSpawned = true; activeBoss = spawnEnemy('elite', 0, -30); Sound.zombieScream(); showToast('精英瘟疫军官出现！'); updateHUD(true); }
+    if (wave === MAX_WAVES && !waveEliteSpawned && waveRemaining === 0 && realEnemies <= 7 && !bossDefeated) { waveEliteSpawned = true; activeBoss = spawnEnemy('boss', 0, -32); Sound.zombieScream(); Sound.horn(); showToast('瘟疫尸王出现！'); updateHUD(true); }
     if (waveRemaining <= 0 && realEnemies === 0) {
       if (wave >= MAX_WAVES) { endGame(true, '成功守住要塞'); return; }
       wave++; waveState = 'prepare'; prepareTimer = 9; repairBarricade(defenseBarricade, 35); Sound.reloadDone(); updateHUD(true);
@@ -2907,7 +2625,7 @@ function updateDefenseImpl(dt) {
 function updateCampaign(dt) { if (LAN.isClient) return; return updateCampaignImpl(dt); }
 function updateDefense(dt) { if (LAN.isClient) return; return updateDefenseImpl(dt); }
 
-/* ============ 19. 自适应与主循环 ============ */
+/* ============ 20. 自适应与主循环 ============ */
 function resize() { const w = window.innerWidth || 800, h = window.innerHeight || 400; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w > h ? 68 : 76; camera.updateProjectionMatrix(); }
 window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => setTimeout(resize, 120)); resize(); applyQuality();
 
@@ -2930,19 +2648,17 @@ function animate() {
 
   if (gameState === 'menu') {
     const a = elapsed * .12;
-    camera.position.set(Math.sin(a) * 10, 4.8, 10 + Math.cos(a) * 8);
+    camera.position.set(Math.sin(a) * 10, 5.0, 10 + Math.cos(a) * 8);
     camera.lookAt(0, 2, -10);
-    fpRoot.visible = false; updateHUD(false);
-    renderer.render(scene, camera); return;
+    fpRoot.visible = false; renderer.render(scene, camera); return;
   }
   if (gameState !== 'playing') { renderer.render(scene, camera); return; }
 
-  fpRoot.visible = true;
-  elapsedPlay += dt;
-
+  fpRoot.visible = true; elapsedPlay += dt;
   drumTimer -= dt; if (drumTimer <= 0) { Sound.drum(); drumTimer = 1.25; }
   attackCd = Math.max(0, attackCd - dt); recoil = Math.max(0, recoil - dt * 2.4);
   slashAnim = Math.max(0, slashAnim - dt); hurtCd = Math.max(0, hurtCd - dt); player.shake = Math.max(0, player.shake - dt * 1.8);
+  switchAnimTimer = Math.max(0, switchAnimTimer - dt);
 
   if (isReloading && weapon !== 1 && weapon !== 4) {
     const maxA = weapon === 2 ? 1 : 2;
@@ -2950,7 +2666,7 @@ function animate() {
     else { reloadTimer -= dt; if (reloadTimer <= 0) { ammo[weapon]++; if (ammo[weapon] >= maxA) { isReloading = false; Sound.reloadDone(); } else reloadTimer = reloadDuration; } }
   }
 
-  // 移动输入
+  // 移动
   let inX = joyX, inY = -joyY;
   if (keys['KeyA'] || keys['ArrowLeft']) inX -= 1;
   if (keys['KeyD'] || keys['ArrowRight']) inX += 1;
@@ -2966,11 +2682,9 @@ function animate() {
       dx /= dl; dz /= dl; const speed = 5.4 * Math.min(1, mag);
       const nextX = player.pos.x + dx * speed * dt;
       const nextZ = player.pos.z + dz * speed * dt;
-      // 地形台阶阻挡：如果目标点地形比当前脚高太多且不是坡道，不能上
       const targetH = getTerrainHeight(nextX, nextZ);
       const stepUp = targetH - player.pos.y;
-      let blockedTerrain = (stepUp > 1.15 && !isOnRamp(nextX, nextZ) && !isOnRamp(player.pos.x, player.pos.z));
-      // 碰撞解算
+      let blockedTerrain = (stepUp > 0.6 && !isOnRamp(nextX, nextZ) && !isOnRamp(player.pos.x, player.pos.z));
       let pos = { x: nextX, z: nextZ };
       const col = resolveCircleCollision(pos, 0.46, player.pos.y);
       pos.x = col.x; pos.z = col.z;
@@ -2980,32 +2694,29 @@ function animate() {
         player.pos.x = pos.x; player.pos.z = pos.z;
         player.yaw = Math.atan2(dx, dz); moving = true;
       } else {
-        // 尝试仅 X 或仅 Z 滑动
-        const colX = resolveCircleCollision({ x: nextX, z: player.pos.z }, 0.46, player.pos.y);
-        if (Math.abs(getTerrainHeight(colX.x, player.pos.z) - player.pos.y) < 1.15) player.pos.x = Math.max(worldBound.xMin, Math.min(worldBound.xMax, colX.x));
-        const colZ = resolveCircleCollision({ x: player.pos.x, z: nextZ }, 0.46, player.pos.y);
-        if (Math.abs(getTerrainHeight(player.pos.x, colZ.z) - player.pos.y) < 1.15) player.pos.z = Math.max(worldBound.zMin, Math.min(worldBound.zMax, colZ.z));
+        // 沿墙滑动
+        const tx = player.pos.x + dx * speed * dt;
+        const tz = player.pos.z;
+        const hX = getTerrainHeight(tx, tz);
+        const colX = resolveCircleCollision({ x: tx, z: tz }, 0.46, player.pos.y);
+        if (Math.abs(hX - player.pos.y) < 0.6) player.pos.x = Math.max(worldBound.xMin, Math.min(worldBound.xMax, colX.x));
+        const tz2 = player.pos.z + dz * speed * dt;
+        const hZ = getTerrainHeight(player.pos.x, tz2);
+        const colZ = resolveCircleCollision({ x: player.pos.x, z: tz2 }, 0.46, player.pos.y);
+        if (Math.abs(hZ - player.pos.y) < 0.6) player.pos.z = Math.max(worldBound.zMin, Math.min(worldBound.zMax, colZ.z));
       }
     }
   }
 
-  // 地形高度与跳跃/重力
+  // 地形高度与重力
   const gh = getTerrainHeight(player.pos.x, player.pos.z);
   if (player.onGround) {
-    if (gh < player.pos.y - 0.12) {
-      // 走出高台边缘 -> 开始下落
-      player.onGround = false;
-      player.vy = 0;
-    } else {
-      player.pos.y = gh;
-    }
+    if (gh < player.pos.y - 0.15) { player.onGround = false; player.vy = 0; }
+    else player.pos.y = gh;
   }
   if (!player.onGround) {
-    player.vy -= 15.5 * dt;
-    player.pos.y += player.vy * dt;
-    if (player.pos.y <= gh) {
-      player.pos.y = gh; player.vy = 0; player.onGround = true; Sound.land();
-    }
+    player.vy -= 15.5 * dt; player.pos.y += player.vy * dt;
+    if (player.pos.y <= gh) { player.pos.y = gh; player.vy = 0; player.onGround = true; Sound.land(); }
   }
 
   // 补给
@@ -3016,7 +2727,6 @@ function animate() {
     }
   }
 
-  // 交互
   updateInteractions(dt);
   if (!LAN.isClient) updateRescueNpcs(dt);
 
@@ -3052,7 +2762,7 @@ function animate() {
   if (gameMode === 'campaign') updateCampaign(dt); else updateDefense(dt);
   if (gameState !== 'playing') { renderer.render(scene, camera); return; }
 
-  // 防守火炮
+  // 防守火炮（多角度俯仰射击）
   if (gameMode === 'defense' && !LAN.isClient) {
     for (const c of cannons) {
       c.cooldown -= dt;
@@ -3060,14 +2770,17 @@ function animate() {
         let target = null, bestZ = 999;
         for (const e of enemies) if (!e.isGhost && e.z < bestZ) { bestZ = e.z; target = e; }
         if (target) {
-          c.cooldown = 6.5 + Math.random() * 2.5; Sound.cannonShot();
+          c.cooldown = 5.5 + Math.random() * 2.2; Sound.cannonShot();
           const mp = new THREE.Vector3(); c.muzzlePoint.getWorldPosition(mp);
+          const to = new THREE.Vector3(target.x, (target.y || 0) + 1.2, target.z).sub(mp);
+          const dir = to.clone().normalize();
+          const horiz = Math.hypot(dir.x, dir.z) || .001;
+          c.pivot.rotation.x = Math.atan2(dir.y, horiz) + .05;
           spawnSmoke(mp.x, mp.y, mp.z, 7); spawnParticles(mp.x, mp.y, mp.z, 0xffc86a, 8, 5.5); addScreenShake(.32);
-          const tx = target.x + (Math.random() - .5) * 2.2, tz = target.z + (Math.random() - .5) * 2.2;
           const ball = new THREE.Mesh(sphGeo(.16, 6, 6), new THREE.MeshBasicMaterial({ color: 0x1d1d1d }));
           ball.position.copy(mp); worldGroup.add(ball);
-          projectiles.push({ mesh: ball, dir: new THREE.Vector3(tx - mp.x, -.1, tz - mp.z).normalize(), speed: 26, dmg: 140, isCannon: true, fromPlayer: true, fromAlly: true, pierce: 99, hitSet: new Set(), life: 2.6 });
-        } else c.cooldown = 1.2;
+          projectiles.push({ mesh: ball, dir, speed: 30, dmg: 140, isCannon: true, fromPlayer: true, fromAlly: true, pierce: 99, hitSet: new Set(), life: 2.8, gravity: 2.0, vy: dir.y * 30 });
+        } else c.cooldown = 1.0;
       }
     }
   }
@@ -3080,27 +2793,29 @@ function animate() {
     if (e.stunTimer > 0) e.stunTimer -= dt;
 
     e.retargetCd -= dt;
-    if (e.retargetCd <= 0 || (e.targetType === 'ally' && e.targetRef && e.targetRef.down)) {
+    if (e.retargetCd <= 0 || (e.targetType === 'ally' && e.targetRef && e.targetRef.down) || (e.targetType === 'remote' && e.targetRef && e.targetRef.hp <= 0)) {
       e.retargetCd = .65 + Math.random() * .45;
-      let bt = 'player', br = null, bd = Math.hypot(player.pos.x - e.x, player.pos.z - e.z);
-      for (const a of allies) { if (a.down) continue; const ad = Math.hypot(a.x - e.x, a.z - e.z); if (!e.isBoss && ad < bd * .92) { bd = ad; bt = 'ally'; br = a; } }
+      let bt = 'player', br = null;
+      let bd = Math.hypot(player.pos.x - e.x, player.pos.z - e.z);
+      for (const a of allies) { if (a.down) continue; const ad = Math.hypot(a.x - e.x, a.z - e.z); if (!e.isBoss && ad < bd * .94) { bd = ad; bt = 'ally'; br = a; } }
+      // 房主将客机也加入目标池
+      if (LAN.isHost) {
+        for (const [, peer] of LAN.peers) {
+          if (peer.hp <= 0) continue;
+          const pd = Math.hypot(peer.x - e.x, peer.z - e.z);
+          if (pd < bd * .95) { bd = pd; bt = 'remote'; br = peer; }
+        }
+      }
       e.targetType = bt; e.targetRef = br;
     }
 
-    // 钟声吸引：优先走向钟楼方向
     let tx, tz;
     if (bellEvent.active && (e.kind === 'shambler' || e.kind === 'runner' || e.kind === 'sapper') && Math.hypot(e.x - bellEvent.x, e.z - bellEvent.z) < 48) {
       tx = bellEvent.x; tz = bellEvent.z;
-    } else {
-      tx = e.targetType === 'player' ? player.pos.x : e.targetRef.x;
-      tz = e.targetType === 'player' ? player.pos.z : e.targetRef.z;
-    }
+    } else if (e.targetType === 'player') { tx = player.pos.x; tz = player.pos.z; }
+    else { tx = e.targetRef.x; tz = e.targetRef.z; }
 
-    // 简单碰撞解算（避免卡进建筑/高台）
-    const gh = getTerrainHeight(e.x, e.z);
-    e.y += (gh - e.y) * Math.min(1, dt * 10);
-
-    // 被路障阻挡
+    // 路障阻挡
     let blockingBar = null;
     for (const b of campBars) {
       if (!b.active) continue;
@@ -3115,7 +2830,7 @@ function animate() {
       else { e.attackCd -= dt; if (e.attackCd <= 0) { e.attackCd = 1.1; damageBarricade(blockingBar, e.kind === 'bomber' ? 16 : 8); Sound.hitWood(); spawnParticles(e.x, e.y + .95, blockingBar.z - .1, 0xb9864e, 4, 2.4); } }
       e.group.rotation.y = Math.atan2(dx, dz); e.walkPhase += dt * 7.5;
       e.parts.legL.rotation.x = Math.sin(e.walkPhase) * .45; e.parts.legR.rotation.x = -Math.sin(e.walkPhase) * .45;
-      e.group.position.set(e.x, e.y, e.z); continue;
+      e.y = getTerrainHeight(e.x, e.z); e.group.position.set(e.x, e.y, e.z); continue;
     }
 
     const dx = tx - e.x, dz = tz - e.z, dist = Math.hypot(dx, dz) || 1, nx = dx / dist, nz = dz / dist;
@@ -3124,13 +2839,18 @@ function animate() {
     if (e.stunTimer <= 0) {
       if (e.isRanged) {
         e.shootCd -= dt;
-        if (dist > 13) { e.x += nx * e.speed * dt; e.z += nz * e.speed * dt; } else if (dist < 7) { e.x -= nx * e.speed * .7 * dt; e.z -= nz * e.speed * .7 * dt; }
+        if (dist > 13) { e.x += nx * e.speed * dt; e.z += nz * e.speed * dt; }
+        else if (dist < 7) { e.x -= nx * e.speed * .7 * dt; e.z -= nz * e.speed * .7 * dt; }
         e.walkPhase += dt * 5; e.parts.legL.rotation.x = Math.sin(e.walkPhase) * .28; e.parts.legR.rotation.x = -Math.sin(e.walkPhase) * .28;
-        if (e.shootCd <= 0 && dist < 21) {
+        if (e.shootCd <= 0 && dist < 22) {
           e.shootCd = 2.6 + Math.random() * 1.4; Sound.fireWhoosh();
-          const ball = new THREE.Mesh(sphGeo(.13, 6, 5), new THREE.MeshBasicMaterial({ color: 0xff6a1e }));
-          ball.position.set(e.x + nx * .6, e.y + 1.65, e.z + nz * .6); worldGroup.add(ball);
-          projectiles.push({ mesh: ball, dir: new THREE.Vector3(nx, .22, nz).normalize(), speed: 16, dmg: 14, fromPlayer: false, isFire: true, targetType: e.targetType, targetRef: e.targetRef, life: 2.6, gravity: 6.5 });
+          const from = new THREE.Vector3(e.x, e.y + 1.65, e.z);
+          const ty = (e.targetType === 'player' ? player.pos.y + 1.1 : (e.targetRef.y || 0) + 1.2);
+          const to = new THREE.Vector3(tx, ty, tz);
+          const dir = to.sub(from).normalize();
+          const ball = new THREE.Mesh(sphGeo(.14, 6, 5), new THREE.MeshBasicMaterial({ color: 0xff6a1e }));
+          ball.position.copy(from); worldGroup.add(ball);
+          projectiles.push({ mesh: ball, dir, speed: 17, dmg: 14, fromPlayer: false, isFire: true, targetType: e.targetType, targetRef: e.targetRef, life: 2.6, gravity: 5.0, vy: dir.y * 17 });
         }
       } else {
         if (dist > 1.15) { e.x += nx * e.speed * dt; e.z += nz * e.speed * dt; }
@@ -3145,30 +2865,35 @@ function animate() {
           if (e.attackCd <= 0 && dist < 6.5) {
             e.attackCd = 2.3; Sound.explode(); spawnExplosionRing(e.x, e.z, 5.2); addScreenShake(.45);
             if (Math.hypot(player.pos.x - e.x, player.pos.z - e.z) < 5.2 && Math.abs(player.pos.y - e.y) < 3) hurtPlayer(22);
+            if (LAN.isHost) for (const [, peer] of LAN.peers) if (peer.hp > 0 && Math.hypot(peer.x - e.x, peer.z - e.z) < 5.2) LAN.sendData('hitPlayer', { id: peer.id, dmg: 20 });
             for (const a of allies) if (!a.down && Math.hypot(a.x - e.x, a.z - e.z) < 5.2) damageAlly(a, 34);
           }
           e.summonCd = (e.summonCd || 6) - dt;
           if (e.summonCd <= 0) { e.summonCd = 7; spawnEnemy('runner', e.x + 2, e.z + 1); spawnEnemy('sapper', e.x - 2, e.z + 1); showToast('瘟疫主教召唤感染者！'); }
         } else {
           e.attackCd -= dt;
-          if (dist < 1.55 && e.attackCd <= 0 && Math.abs((e.targetType === 'player' ? player.pos.y : e.targetRef.y) - e.y) < 2.2) {
-            e.attackCd = e.kind === 'runner' ? .85 : 1.15;
-            if (e.targetType === 'player') hurtPlayer(e.dmg);
-            else if (e.targetRef && !e.targetRef.down) damageAlly(e.targetRef, e.dmg);
+          if (dist < 1.6 && e.attackCd <= 0) {
+            const targetY = e.targetType === 'player' ? player.pos.y : (e.targetRef.y || 0);
+            if (Math.abs(targetY - e.y) < 2.2) {
+              e.attackCd = e.kind === 'runner' ? .85 : 1.15;
+              if (e.targetType === 'player') hurtPlayer(e.dmg);
+              else if (e.targetType === 'ally' && e.targetRef && !e.targetRef.down) damageAlly(e.targetRef, e.dmg);
+              else if (e.targetType === 'remote' && e.targetRef && LAN.isHost) LAN.sendData('hitPlayer', { id: e.targetRef.id, dmg: e.dmg });
+            }
           }
         }
       }
     }
 
-    // 敌人碰撞解算
-    const col = resolveCircleCollision({ x: e.x, z: e.z }, 0.35, e.y);
+    const col = resolveCircleCollision({ x: e.x, z: e.z }, 0.34, e.y);
     e.x = Math.max(worldBound.xMin + .5, Math.min(worldBound.xMax - .5, col.x));
     e.z = Math.max(worldBound.zMin + .5, Math.min(worldBound.zMax - .5, col.z));
-    e.y = getTerrainHeight(e.x, e.z);
+    const egh = getTerrainHeight(e.x, e.z);
+    if (Math.abs(egh - e.y) < 1.2) e.y += (egh - e.y) * Math.min(1, dt * 10);
     e.group.position.set(e.x, e.y, e.z);
   }
 
-  // 单人友军 AI
+  // 单人友军 AI（多角度俯仰）
   if (!LAN.isClient) {
     for (const a of allies) {
       if (a.down) {
@@ -3180,22 +2905,29 @@ function animate() {
       let ne = null, nd = 999;
       for (const e of enemies) { if (e.isGhost) continue; const d = Math.hypot(e.x - a.x, e.z - a.z); if (d < nd) { nd = d; ne = e; } }
       let moveX = 0, moveZ = 0;
-      if (ne && nd < 24) {
+      if (ne && nd < 26) {
         const dx = ne.x - a.x, dz = ne.z - a.z, len = Math.hypot(dx, dz) || 1, nx = dx / len, nz = dz / len;
         if (nd > 14) { moveX = nx * .6; moveZ = nz * .6; } else if (nd < 6) { moveX = -nx * .5; moveZ = -nz * .5; }
         a.mesh.group.rotation.y = Math.atan2(nx, nz);
+        // 3D 俯仰瞄准
+        const from = new THREE.Vector3(a.x, a.y + 1.55, a.z);
+        const to = new THREE.Vector3(ne.x, (ne.y || 0) + 1.25, ne.z);
+        const dir3 = to.clone().sub(from).normalize();
+        const horiz = Math.hypot(dir3.x, dir3.z) || .001;
+        a.mesh.armGroup.rotation.x = -Math.atan2(dir3.y, horiz);
         a.shootCd -= dt;
         if (a.shootCd <= 0) {
           a.shootCd = 2.2 + Math.random() * 1.2; Sound.allyShot();
-          const mp = new THREE.Vector3(a.x, (a.y || 0) + 1.5, a.z);
+          spawnParticles(from.x, from.y, from.z, 0xffd26b, 3, 3); spawnSmoke(from.x, from.y, from.z, 2);
           const ball = new THREE.Mesh(sphGeo(.055, 5, 5), new THREE.MeshBasicMaterial({ color: 0x222222 }));
-          ball.position.copy(mp); worldGroup.add(ball);
-          projectiles.push({ mesh: ball, dir: new THREE.Vector3(nx, .025, nz).normalize(), speed: 38, dmg: 44, pierce: 1, hitSet: new Set(), fromPlayer: true, fromAlly: true, life: 1.3 });
+          ball.position.copy(from); worldGroup.add(ball);
+          projectiles.push({ mesh: ball, dir: dir3.clone(), speed: 40, dmg: 44, pierce: 1, hitSet: new Set(), fromPlayer: true, fromAlly: true, life: 1.4 });
         }
       } else {
         const fx = player.pos.x + a.ox, fz = player.pos.z + a.oz;
         const dx = fx - a.x, dz = fz - a.z, dist = Math.hypot(dx, dz);
         if (dist > 1.5) { moveX = dx / dist; moveZ = dz / dist; }
+        a.mesh.armGroup.rotation.x *= .85;
       }
       if (moveX || moveZ) {
         const len = Math.hypot(moveX, moveZ) || 1; moveX /= len; moveZ /= len;
@@ -3204,12 +2936,13 @@ function animate() {
         a.walkPhase += dt * 8.5;
         a.mesh.legL.rotation.x = Math.sin(a.walkPhase) * .45; a.mesh.legR.rotation.x = -Math.sin(a.walkPhase) * .45;
       } else { a.mesh.legL.rotation.x *= .8; a.mesh.legR.rotation.x *= .8; }
-      a.y = getTerrainHeight(a.x, a.z);
+      const gh2 = getTerrainHeight(a.x, a.z);
+      a.y += (gh2 - a.y) * Math.min(1, dt * 10);
       a.mesh.group.position.set(a.x, a.y, a.z);
     }
   }
 
-  // 投射物
+  // 投射物（客机也允许命中 ghost！）
   for (let i = projectiles.length - 1; i >= 0; i--) {
     const b = projectiles[i];
     if (b.gravity) { b.vy = (b.vy || 0) - b.gravity * dt; b.mesh.position.y += b.vy * dt; b.mesh.position.x += b.dir.x * b.speed * dt; b.mesh.position.z += b.dir.z * b.speed * dt; }
@@ -3219,33 +2952,36 @@ function animate() {
 
     if (b.fromPlayer) {
       for (let j = enemies.length - 1; j >= 0; j--) {
-        const e = enemies[j]; if (!e || e.isGhost || b.hitSet.has(e)) continue;
+        const e = enemies[j]; if (!e || b.hitSet.has(e)) continue;
         const dx = b.mesh.position.x - e.x, dz = b.mesh.position.z - e.z;
-        if (Math.hypot(dx, dz) < .85 && b.mesh.position.y > e.y + .4 && b.mesh.position.y < e.y + 3.1) {
+        if (Math.hypot(dx, dz) < .9 && b.mesh.position.y > e.y + .35 && b.mesh.position.y < e.y + 3.15) {
           b.hitSet.add(e);
           if (b.isCannon) { triggerCannonImpact(b.mesh.position.x, b.mesh.position.z); removed = true; break; }
           if (!LAN.isClient) __origDamageEnemy(e, b.dmg);
-          else if (e.netId) LAN.sendData('hitEnemy', { id: e.netId, dmg: b.dmg });
+          else damageEnemy(e, b.dmg);
           if (b.pierce <= 1) { removed = true; break; } else b.pierce--;
         }
       }
       if (!removed && !b.fromAlly && !b.isCannon) {
         for (const bar of campBars) {
           if (!bar.active || removed) continue;
-          if (Math.abs(b.mesh.position.z - bar.z) < .5 && Math.abs(b.mesh.position.x - bar.x) < bar.width / 2 + .3 && Math.abs(b.mesh.position.y - (bar.y || 0) - .9) < 1.4) { damageBarricade(bar, b.dmg * .55); Sound.hitWood(); removed = true; }
+          if (Math.abs(b.mesh.position.z - bar.z) < .55 && Math.abs(b.mesh.position.x - bar.x) < bar.width / 2 + .3 && Math.abs(b.mesh.position.y - (bar.y || 0) - .9) < 1.4) { damageBarricade(bar, b.dmg * .55); Sound.hitWood(); removed = true; }
         }
         if (!removed) for (const n of nests) { if (!n.active || removed) continue; if (Math.hypot(b.mesh.position.x - n.x, b.mesh.position.z - n.z) < 1.35 && Math.abs(b.mesh.position.y - (n.y || 0) - 1.2) < 1.8) { damageNest(n, b.dmg * .9); removed = true; } }
       }
     } else {
-      if (b.targetType === 'ally' && b.targetRef && !b.targetRef.down) {
+      if (b.targetType === 'remote' && b.targetRef && LAN.isHost) {
+        const dx = b.mesh.position.x - b.targetRef.x, dz = b.mesh.position.z - b.targetRef.z;
+        if (Math.hypot(dx, dz) < .9 && b.mesh.position.y < (b.targetRef.y || 0) + 2.5) { LAN.sendData('hitPlayer', { id: b.targetRef.id, dmg: b.dmg }); removed = true; }
+      } else if (b.targetType === 'ally' && b.targetRef && !b.targetRef.down) {
         const dx = b.mesh.position.x - b.targetRef.x, dz = b.mesh.position.z - b.targetRef.z;
         if (Math.hypot(dx, dz) < .85 && b.mesh.position.y < (b.targetRef.y || 0) + 2.5) { damageAlly(b.targetRef, b.dmg); removed = true; }
       } else {
         const dx = b.mesh.position.x - player.pos.x, dz = b.mesh.position.z - player.pos.z;
-        if (Math.hypot(dx, dz) < .78 && b.mesh.position.y > player.pos.y + .4 && b.mesh.position.y < player.pos.y + 2.5) { hurtPlayer(b.dmg); removed = true; }
+        if (Math.hypot(dx, dz) < .8 && b.mesh.position.y > player.pos.y + .4 && b.mesh.position.y < player.pos.y + 2.6) { hurtPlayer(b.dmg); removed = true; }
       }
     }
-    if (!removed && (b.mesh.position.y < -2 || b.life <= 0)) {
+    if (!removed && (b.mesh.position.y < -1.5 || b.life <= 0)) {
       if (b.isCannon) triggerCannonImpact(b.mesh.position.x, b.mesh.position.z);
       else if (b.onLand || b.isFire) { spawnFireZone(b.mesh.position.x, b.mesh.position.z); spawnExplosionRing(b.mesh.position.x, b.mesh.position.z, 2); }
       removed = true;
@@ -3253,7 +2989,8 @@ function animate() {
     if (removed) { worldGroup.remove(b.mesh); projectiles.splice(i, 1); }
   }
   function triggerCannonImpact(x, z) {
-    Sound.explode(); spawnExplosionRing(x, z, 4.5); spawnParticles(x, getTerrainHeight(x, z) + 1, z, 0xff8a2a, 18, 6.5); spawnParticles(x, getTerrainHeight(x, z) + 1, z, 0x333333, 10, 4.5); addScreenShake(.4);
+    const y = getTerrainHeight(x, z);
+    Sound.explode(); spawnExplosionRing(x, z, 4.5); spawnParticles(x, y + 1, z, 0xff8a2a, 18, 6.5); spawnParticles(x, y + 1, z, 0x333333, 10, 4.5); addScreenShake(.4);
     for (let j = enemies.length - 1; j >= 0; j--) { const e = enemies[j]; if (e.isGhost) continue; const d = Math.hypot(e.x - x, e.z - z); if (d < 4.4) __origDamageEnemy(e, 150 * (1 - d / 6.2)); }
   }
 
@@ -3276,7 +3013,7 @@ function animate() {
     p.group.position.y = (p.y || 0) + .1 + Math.sin(p.phase) * .1; p.group.rotation.y += dt * 1.6;
     const dx = player.pos.x - p.x, dz = player.pos.z - p.z, d = Math.hypot(dx, dz);
     if (d < 3.2 && d > .6 && Math.abs(player.pos.y - (p.y || 0)) < 2.2) { p.x += dx / d * 5.2 * dt; p.z += dz / d * 5.2 * dt; p.group.position.x = p.x; p.group.position.z = p.z; }
-    if (d < 1.35 && Math.abs(player.pos.y - (p.y || 0)) < 2.2) {
+    if (d < 1.4 && Math.abs(player.pos.y - (p.y || 0)) < 2.2) {
       if (p.type === 'ammo') { ammo[2] = 1; ammo[3] = Math.min(2, ammo[3] + 1); if (isReloading) { isReloading = false; reloadTimer = 0; } }
       else { medkits = Math.min(5, medkits + 1); hp = Math.min(100, hp + 15); }
       Sound.pickup(); worldGroup.remove(p.group); pickups.splice(i, 1); updateHUD(true); continue;
