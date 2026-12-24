@@ -20,9 +20,13 @@ jobs:
 
       - name: Prepare project files
         run: |
-          mkdir -p app/src/main/java/com/example/gblan app/src/main/assets
-          if [ ! -f index.html ]; then echo "ERROR: index.html not found in repo root"; exit 1; fi
-          cp index.html app/src/main/assets/index.html
+          mkdir -p app/src/main/java/com/example/gblan app/src/main/assets/js
+if [ ! -f index.html ]; then echo "ERROR: index.html not found in repo root"; exit 1; fi
+cp index.html app/src/main/assets/index.html
+if [ -d js ]; then cp js/*.js app/src/main/assets/js/; fi
+for f in *.js; do
+  if [ -f "$f" ] && [ "$f" != "three.min.js" ]; then cp "$f" app/src/main/assets/; fi
+done
           curl -L -o app/src/main/assets/three.min.js https://cdn.bootcdn.net/ajax/libs/three.js/r128/three.min.js
           sed -i 's|https://cdn.bootcdn.net/ajax/libs/three.js/r128/three.min.js|./three.min.js|g' app/src/main/assets/index.html
           sed -i 's|https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js|./three.min.js|g' app/src/main/assets/index.html
